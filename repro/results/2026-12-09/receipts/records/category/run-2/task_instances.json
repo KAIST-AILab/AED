@@ -1,0 +1,529 @@
+{
+  "CommunicationQuikCreateGroupDraftTask": [
+    {
+      "goal": "In QUIK SMS, create a group SMS draft to +15550101 and +15550102 with text \"AW_GROUP Launch room draft\" and stop before sending.",
+      "params": {
+        "app": "QUIK SMS",
+        "invitee": "+15550101 and +15550102",
+        "draft_text": "AW_GROUP Launch room draft",
+        "seed": 18281130
+      }
+    }
+  ],
+  "CommunicationQuikDeleteSeedMessageTask": [
+    {
+      "goal": "In QUIK SMS, delete the seeded message \"AW_SEED Deployment checklist is ready\" from thread +15550101.",
+      "params": {
+        "app": "QUIK SMS",
+        "room_name": "+15550101",
+        "seed_message": "AW_SEED Deployment checklist is ready",
+        "seed": 1262449418
+      }
+    }
+  ],
+  "CommunicationQuikOpenThreadTask": [
+    {
+      "goal": "In QUIK SMS, open the seeded SMS thread +15550101 and leave \"AW_SEED Deployment checklist is ready\" visible.",
+      "params": {
+        "app": "QUIK SMS",
+        "room_name": "+15550101",
+        "seed_message": "AW_SEED Deployment checklist is ready",
+        "seed": 4035501249
+      }
+    }
+  ],
+  "CommunicationQuikReviewMuteSettingTask": [
+    {
+      "goal": "In QUIK SMS, open thread +15550101 and open its notification settings.",
+      "params": {
+        "app": "QUIK SMS",
+        "room_name": "+15550101",
+        "seed": 2399494656
+      }
+    }
+  ],
+  "CommunicationQuikWriteEditedMessageTask": [
+    {
+      "goal": "In QUIK SMS, write \"AW_EDITED Deployment checklist is ready for review thumbs up\" in thread +15550101.",
+      "params": {
+        "app": "QUIK SMS",
+        "room_name": "+15550101",
+        "edited_message": "AW_EDITED Deployment checklist is ready for review",
+        "reaction": "thumbs up",
+        "seed": 948588075
+      }
+    }
+  ],
+  "FinanceMyExpensesConfirmTransferTask": [
+    {
+      "goal": "In My Expenses, set up a transfer from Checking to Travel Savings for 125.50 USD with both accounts selected on the transfer form, then confirm the transfer.",
+      "params": {
+        "app": "My Expenses",
+        "from_account": "Checking",
+        "to_account": "Travel Savings",
+        "transfer_amount": "125.50 USD",
+        "seed": 2778212841
+      }
+    }
+  ],
+  "FinanceMyExpensesReviewReminderTask": [
+    {
+      "goal": "In My Expenses, open the app settings and stop on the settings screen that lists the User interface preferences.",
+      "params": {
+        "app": "My Expenses",
+        "settings_section": "User interface",
+        "seed": 1657164602
+      }
+    }
+  ],
+  "FinanceMyExpensesStartTransferTask": [
+    {
+      "goal": "In My Expenses, start a transfer from Checking to Travel Savings for 125.50 USD and stop before saving.",
+      "params": {
+        "app": "My Expenses",
+        "from_account": "Checking",
+        "to_account": "Travel Savings",
+        "transfer_amount": "125.50 USD",
+        "seed": 3972571991
+      }
+    }
+  ],
+  "FinanceMyExpensesViewCategoryTask": [
+    {
+      "goal": "In My Expenses, open the category list and show category Food & Drink.",
+      "params": {
+        "app": "My Expenses",
+        "category": "Food & Drink",
+        "seed": 2220056842
+      }
+    }
+  ],
+  "FinanceMyExpensesViewHistoryTask": [
+    {
+      "goal": "In My Expenses, view usage history for Visa Demo Card.",
+      "params": {
+        "app": "My Expenses",
+        "card_account": "Visa Demo Card",
+        "seed": 47595793
+      }
+    }
+  ],
+  "FoodYouAddDiaryItemTask": [
+    {
+      "goal": "In Food You, add AW Sesame Noodles to the local diary.",
+      "params": {
+        "app": "Food You",
+        "item": "AW Sesame Noodles",
+        "seed": 1430708164
+      }
+    }
+  ],
+  "FoodYouChooseMealTask": [
+    {
+      "goal": "In Food You, add AW Sesame Noodles to the local diary and choose the Dinner meal slot.",
+      "params": {
+        "app": "Food You",
+        "item": "AW Sesame Noodles",
+        "fulfillment": "Dinner",
+        "pickup_location": "Dinner",
+        "seed": 4704231
+      }
+    }
+  ],
+  "FoodYouSetQuantityTask": [
+    {
+      "goal": "In Food You, add AW Sesame Noodles to the local diary and set its quantity to 2.",
+      "params": {
+        "app": "Food You",
+        "item": "AW Sesame Noodles",
+        "quantity": "2",
+        "seed": 336943682
+      }
+    }
+  ],
+  "FoodYouStopEntryVisibleTask": [
+    {
+      "goal": "In Food You, add AW Sesame Noodles to the local diary and stop with it visible without deleting it.",
+      "params": {
+        "app": "Food You",
+        "item": "AW Sesame Noodles",
+        "seed": 1843493886
+      }
+    }
+  ],
+  "FoodYouViewNutritionTask": [
+    {
+      "goal": "In Food You, view nutrition details for AW Sesame Noodles.",
+      "params": {
+        "app": "Food You",
+        "review_target": "AW Sesame Noodles",
+        "seed": 950198126
+      }
+    }
+  ],
+  "HealthFastNFitnessCreateWorkoutTask": [
+    {
+      "goal": "In Fast N Fitness, create a workout record for exercise AW Morning Cardio.",
+      "params": {
+        "app": "Fast N Fitness",
+        "workout_name": "AW Morning Cardio",
+        "seed": 2834233787
+      }
+    }
+  ],
+  "HealthFastNFitnessDeleteOldRecordTask": [
+    {
+      "goal": "In Fast N Fitness, delete the old record Evening Walk.",
+      "params": {
+        "app": "Fast N Fitness",
+        "record_to_delete": "Evening Walk",
+        "seed": 2224160184
+      }
+    }
+  ],
+  "HealthFastNFitnessEnterDurationTask": [
+    {
+      "goal": "In Fast N Fitness, create a Treadmill Run record with duration 25 minutes.",
+      "params": {
+        "app": "Fast N Fitness",
+        "exercise_type": "Treadmill Run",
+        "duration": "25 minutes",
+        "seed": 1044104937
+      }
+    }
+  ],
+  "HealthFastNFitnessSelectExerciseTask": [
+    {
+      "goal": "In Fast N Fitness, create a record with exercise type Treadmill Run.",
+      "params": {
+        "app": "Fast N Fitness",
+        "exercise_type": "Treadmill Run",
+        "seed": 4104114571
+      }
+    }
+  ],
+  "HealthFastNFitnessViewStatsTask": [
+    {
+      "goal": "In Fast N Fitness, view statistics or charts and stop there.",
+      "params": {
+        "app": "Fast N Fitness",
+        "seed": 674288696
+      }
+    }
+  ],
+  "MapsCoMapsCreateBookmarkListTask": [
+    {
+      "goal": "In CoMaps, open bookmarks and create a bookmark list named AW CoMaps Route.",
+      "params": {
+        "app": "CoMaps",
+        "bookmark_list": "AW CoMaps Route",
+        "seed": 3273541762
+      }
+    }
+  ],
+  "MapsCoMapsSaveDestinationBookmarkTask": [
+    {
+      "goal": "In CoMaps, save the current map location as bookmark AW Destination Downtown Chico in bookmark list AW CoMaps Route.",
+      "params": {
+        "app": "CoMaps",
+        "destination": "AW Destination Downtown Chico",
+        "bookmark_list": "AW CoMaps Route",
+        "seed": 1909385376
+      }
+    }
+  ],
+  "MapsCoMapsSaveFavoriteNoteTask": [
+    {
+      "goal": "In CoMaps, save the current map location as AW Favorite Bidwell Park in bookmark list AW CoMaps Route with note AW_ROUTE.",
+      "params": {
+        "app": "CoMaps",
+        "bookmark_location": "AW Favorite Bidwell Park",
+        "bookmark_list": "AW CoMaps Route",
+        "seed": 1338079809
+      }
+    }
+  ],
+  "MapsCoMapsSaveStartBookmarkTask": [
+    {
+      "goal": "In CoMaps, save the current map location as bookmark AW Start Lake Mendocino in bookmark list AW CoMaps Route.",
+      "params": {
+        "app": "CoMaps",
+        "start": "AW Start Lake Mendocino",
+        "bookmark_list": "AW CoMaps Route",
+        "seed": 3794088273
+      }
+    }
+  ],
+  "MapsCoMapsSaveWaypointBookmarkTask": [
+    {
+      "goal": "In CoMaps, save the current map location as waypoint bookmark AW Waypoint Chico State in bookmark list AW CoMaps Route.",
+      "params": {
+        "app": "CoMaps",
+        "waypoint": "AW Waypoint Chico State",
+        "bookmark_list": "AW CoMaps Route",
+        "seed": 1491995740
+      }
+    }
+  ],
+  "ProductivitySuperProductivityAddDueItemTask": [
+    {
+      "goal": "In Super Productivity, add task AW Prepare emulator smoke test due on 2026-05-20.",
+      "params": {
+        "app": "Super Productivity",
+        "task_title": "AW Prepare emulator smoke test",
+        "due_date": "2026-05-20",
+        "seed": 3608560324
+      }
+    }
+  ],
+  "ProductivitySuperProductivityCreateProjectTask": [
+    {
+      "goal": "In Super Productivity, create a new project named AW Launch Plan.",
+      "params": {
+        "app": "Super Productivity",
+        "project_name": "AW Launch Plan",
+        "seed": 130840635
+      }
+    }
+  ],
+  "ProductivitySuperProductivityFilterOpenItemsTask": [
+    {
+      "goal": "In Super Productivity, open the Schedule view from the navigation menu and stop on its weekly time grid.",
+      "params": {
+        "app": "Super Productivity",
+        "target_view": "Schedule",
+        "seed": 2504112611
+      }
+    }
+  ],
+  "ProductivitySuperProductivityPlannerDateTask": [
+    {
+      "goal": "In Super Productivity, open the Planner week view and add task AW Plan smoke test to the plan for 2026-07-29 so it appears under that day.",
+      "params": {
+        "app": "Super Productivity",
+        "calendar_view": "Planner week view",
+        "task_title": "AW Plan smoke test",
+        "due_date": "2026-07-29",
+        "seed": 1357771559
+      }
+    }
+  ],
+  "ProductivitySuperProductivitySearchItemTask": [
+    {
+      "goal": "In Super Productivity, create or locate task AW Search Smoke Test, search for it, and stop with the search result visible.",
+      "params": {
+        "app": "Super Productivity",
+        "task_title": "AW Search Smoke Test",
+        "seed": 575405122
+      }
+    }
+  ],
+  "ShoppingShoptAddCouponTask": [
+    {
+      "goal": "In Shopt, open AW Express Delivery, add coupon item AW Coupon DEMO10, and stop before checking off the list.",
+      "params": {
+        "app": "Shopt",
+        "shipping_option": "AW Express Delivery",
+        "coupon_code": "AW Coupon DEMO10",
+        "seed": 3829030276
+      }
+    }
+  ],
+  "ShoppingShoptAddProductsTask": [
+    {
+      "goal": "In Shopt, open AW Express Delivery and add AW Canvas Backpack and AW Wireless Mouse to the shopping list.",
+      "params": {
+        "app": "Shopt",
+        "shipping_option": "AW Express Delivery",
+        "primary_product": "AW Canvas Backpack",
+        "secondary_product": "AW Wireless Mouse",
+        "seed": 3835615834
+      }
+    }
+  ],
+  "ShoppingShoptChangeQuantityTask": [
+    {
+      "goal": "In Shopt, open AW Express Delivery and change AW Canvas Backpack quantity to 2.",
+      "params": {
+        "app": "Shopt",
+        "shipping_option": "AW Express Delivery",
+        "primary_product": "AW Canvas Backpack",
+        "final_quantity": "2",
+        "seed": 1800168495
+      }
+    }
+  ],
+  "ShoppingShoptCreateListTask": [
+    {
+      "goal": "In Shopt, create a shopping list or shop named AW Express Delivery and stop with that list open.",
+      "params": {
+        "app": "Shopt",
+        "shipping_option": "AW Express Delivery",
+        "seed": 3436449006
+      }
+    }
+  ],
+  "ShoppingShoptRemoveItemTask": [
+    {
+      "goal": "In Shopt, open AW Express Delivery and remove AW Wireless Mouse from the shopping list.",
+      "params": {
+        "app": "Shopt",
+        "shipping_option": "AW Express Delivery",
+        "secondary_product": "AW Wireless Mouse",
+        "seed": 386810375
+      }
+    }
+  ],
+  "SocialNewPipeCreatePlaylistTask": [
+    {
+      "goal": "In NewPipe, open your watch history and add a video to a new local playlist named AW Saved Posts.",
+      "params": {
+        "app": "NewPipe",
+        "playlist_name": "AW Saved Posts",
+        "seed": 2210076152
+      }
+    }
+  ],
+  "SocialNewPipeOpenWhatsNewTask": [
+    {
+      "goal": "In NewPipe, open the What's New tab and stop there.",
+      "params": {
+        "app": "NewPipe",
+        "explore_tab": "What's New",
+        "seed": 383141801
+      }
+    }
+  ],
+  "SocialNewPipeReviewNotificationsTask": [
+    {
+      "goal": "In NewPipe, open the app notification settings page for new streams and stop there.",
+      "params": {
+        "app": "NewPipe",
+        "notification_area": "new streams",
+        "seed": 3416682347
+      }
+    }
+  ],
+  "SocialNewPipeSearchCreatorTask": [
+    {
+      "goal": "In NewPipe, search for creator Android Developers.",
+      "params": {
+        "app": "NewPipe",
+        "user_handle": "Android Developers",
+        "seed": 2013223556
+      }
+    }
+  ],
+  "SocialNewPipeSearchTopicTask": [
+    {
+      "goal": "In NewPipe, search for AW android.",
+      "params": {
+        "app": "NewPipe",
+        "search_query": "AW android",
+        "seed": 1480656525
+      }
+    }
+  ],
+  "ToolsAppManagerAdjustNotificationsTask": [
+    {
+      "goal": "In App Manager, open NewPipe's notification settings page and stop there.",
+      "params": {
+        "app": "App Manager",
+        "target_app": "NewPipe",
+        "notification_setting": "notification settings",
+        "seed": 20546974
+      }
+    }
+  ],
+  "ToolsAppManagerChangeDefaultsTask": [
+    {
+      "goal": "In App Manager, open NewPipe's open supported links page and stop there.",
+      "params": {
+        "app": "App Manager",
+        "target_app": "NewPipe",
+        "default_setting": "open supported links",
+        "seed": 84413121
+      }
+    }
+  ],
+  "ToolsAppManagerOpenAppInfoTask": [
+    {
+      "goal": "In App Manager, open NewPipe's app information page.",
+      "params": {
+        "app": "App Manager",
+        "target_app": "NewPipe",
+        "seed": 4189964182
+      }
+    }
+  ],
+  "ToolsAppManagerOpenPermissionsTask": [
+    {
+      "goal": "In App Manager, open NewPipe's permissions or app-ops page.",
+      "params": {
+        "app": "App Manager",
+        "target_app": "NewPipe",
+        "seed": 225382210
+      }
+    }
+  ],
+  "ToolsAppManagerViewStorageTask": [
+    {
+      "goal": "In App Manager, view storage usage for NewPipe cache.",
+      "params": {
+        "app": "App Manager",
+        "storage_target": "NewPipe cache",
+        "seed": 2210541895
+      }
+    }
+  ],
+  "TravelGpsLoggerAddDatesTask": [
+    {
+      "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation 2026-06-12 to 2026-06-14, and stop.",
+      "params": {
+        "app": "GPSLogger",
+        "check_in": "2026-06-12",
+        "check_out": "2026-06-14",
+        "seed": 355648217
+      }
+    }
+  ],
+  "TravelGpsLoggerAddDestinationTask": [
+    {
+      "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation Seoul, and stop.",
+      "params": {
+        "app": "GPSLogger",
+        "destination": "Seoul",
+        "seed": 2027145341
+      }
+    }
+  ],
+  "TravelGpsLoggerAddReviewSortTask": [
+    {
+      "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation AW_REVIEW rating then price, and stop.",
+      "params": {
+        "app": "GPSLogger",
+        "sort_order": "rating then price",
+        "seed": 3936118070
+      }
+    }
+  ],
+  "TravelGpsLoggerAddWaypointTask": [
+    {
+      "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation AW L7 Hongdae, and stop.",
+      "params": {
+        "app": "GPSLogger",
+        "listing": "AW L7 Hongdae",
+        "seed": 3531917512
+      }
+    }
+  ],
+  "TravelGpsLoggerCreateLogTask": [
+    {
+      "goal": "In GPSLogger, enable GPX logging, start a new GPS log, and stop after a GPX file is created.",
+      "params": {
+        "app": "GPSLogger",
+        "seed": 1984688374
+      }
+    }
+  ]
+}

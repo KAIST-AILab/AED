@@ -1,0 +1,20 @@
+[
+  {
+    "filename": "World.mwm",
+    "url": "https://mapgen-fi-1.comaps.app/maps/2026.04.05/260504/World.mwm",
+    "sha256": "16932c4ced7d0f413c2837837cf1e27e407217aed28f450da2ce640c11efc83a",
+    "bytes": 53158055,
+    "map_version": 260504,
+    "map_series": "2026.04.05",
+    "apk_manifest_sha1_base64": "y9oV3vx7Fl88tErikI5tuVkCJbU="
+  },
+  {
+    "filename": "WorldCoasts.mwm",
+    "url": "https://mapgen-fi-1.comaps.app/maps/2026.04.05/260504/WorldCoasts.mwm",
+    "sha256": "179e0c17cc95601cd5636afe2450ff593b2eb7ee738b049a701180fca656f8ff",
+    "bytes": 8492987,
+    "map_version": 260504,
+    "map_series": "2026.04.05",
+    "apk_manifest_sha1_base64": "/bQP43eYB26CbFm1+yoQP8B3U0o="
+  }
+]

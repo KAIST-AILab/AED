@@ -1,0 +1,12 @@
+[
+  {
+    "goal": "In Shopt, create a shopping list or shop named AW Express Delivery and stop with that list open.",
+    "task_template": "ShoppingShoptCreateListTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 9,
+    "run_time": 108.15207958221436,
+    "exception_info": null,
+    "aux_data": null
+  }
+]

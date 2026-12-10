@@ -1,0 +1,657 @@
+[
+  {
+    "path": "paper_runtime/android_world/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/__init__.py",
+    "sha256": "37318acaf58f6ab18ea11ca0065956715bd46a66b477d990070f984a4b22583e"
+  },
+  {
+    "path": "paper_runtime/android_world/checkpointer.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/checkpointer.py",
+    "sha256": "a3445dd2e0b5d2f8333dc8c75d747e6e6e6848003baba1929159b906338d7ede"
+  },
+  {
+    "path": "paper_runtime/android_world/constants.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/constants.py",
+    "sha256": "1e5546d9d82415894c85958f53d24ce7667de836699cbed15e389e1a3ab0cc13"
+  },
+  {
+    "path": "paper_runtime/android_world/episode_runner.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/episode_runner.py",
+    "sha256": "c576dcbc45e0dc4e8c5e4e9cc7e5a93b3b40b0b140dfa92c869f4fa8721b5a75"
+  },
+  {
+    "path": "paper_runtime/android_world/registry.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/registry.py",
+    "sha256": "3aa803353c671f5a3e019ab873d2c57b3749d98617e7f6c54152d844382247dc"
+  },
+  {
+    "path": "paper_runtime/android_world/task_metadata.json",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_metadata.json",
+    "sha256": "197ab01b40b99e3cbf63241596c3164930eccc90dab4fd7d96b3534dd6959702"
+  },
+  {
+    "path": "paper_runtime/android_world/suite_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/suite_utils.py",
+    "sha256": "6eff6ffc2997ad26e650601b396ba07c7d4ecc3a3ea68196f89d064fba947f8a"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/README.md",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/README.md",
+    "sha256": "c602ea03988872244e46c249b51f994ba7eafb1991404d760d126c4e92e3e5e6"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/__init__.py",
+    "sha256": "bb95dcf64b757bc18dbdbb62e17b0d220add64b2bb018a72152f9cf384b3e653"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/agent_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/agent_utils.py",
+    "sha256": "50603eb6795ce7ad462a046f2ff179d1b7f4a90f3985d1e1de0fc9d1b7409ddb"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/base_agent.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/base_agent.py",
+    "sha256": "92704263af1024b3953f2ee169dbeacaa3b03b4b138053fa1284de5f65b22fbe"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/human_agent.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/human_agent.py",
+    "sha256": "39b49c9d0c5fb0ad003ea991c5800e2d7be0860f0adf187664ca15c8e09d4569"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/infer.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/infer.py",
+    "sha256": "b275857a141441f225cf4370047d3242d880e98d865157850a6aaa718dd23810"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/m3a.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/m3a.py",
+    "sha256": "e069805a644890433fe3270b102f805a1e930af150adb9a455299b22034040c6"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/m3a_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/m3a_utils.py",
+    "sha256": "0368af816bfac8ab139bb2507ac7f981b3c39e9f805759caaa650276d09cb3bb"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/random_agent.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/random_agent.py",
+    "sha256": "c084ed966d9dcc6ee06220dec42488d802cb0d8caeaf1f822b177804b8c7f1a5"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/seeact.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/seeact.py",
+    "sha256": "904aa307149b8c6630299d03afb321749a210688480f62aefa6467d57c371a2f"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/seeact_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/seeact_utils.py",
+    "sha256": "72603454205f5cd9cf4011b3956d36c1eb2cfef899934cd5aebb385698cef061"
+  },
+  {
+    "path": "paper_runtime/android_world/agents/t3a.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/agents/t3a.py",
+    "sha256": "734c6f9e65477f8611c8324cb5f502b1458da6d0dc0a983713012cff5f14e2eb"
+  },
+  {
+    "path": "paper_runtime/android_world/env/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/__init__.py",
+    "sha256": "1cb8fdedd768b8016bb55733b1077301ecfe9b801b28fbcb028addbbc0981239"
+  },
+  {
+    "path": "paper_runtime/android_world/env/actuation.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/actuation.py",
+    "sha256": "6be679b15544a713279aeaad3f4864757747accda1bd00185ae7f67b22623725"
+  },
+  {
+    "path": "paper_runtime/android_world/env/adb_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/adb_utils.py",
+    "sha256": "f64c056ad8c65c1ad45c8cad16c3964851f14aea6530858cebb0a446799868c9"
+  },
+  {
+    "path": "paper_runtime/android_world/env/android_world_controller.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/android_world_controller.py",
+    "sha256": "88fbbd0181e67d4730ca3ccf169a0a55c1f7d3649991d35bfc671f3da26f2001"
+  },
+  {
+    "path": "paper_runtime/android_world/env/device_constants.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/device_constants.py",
+    "sha256": "259b41e545a2887e734991c389b0c85db8ff4824149a9e2458e93ec7741a731c"
+  },
+  {
+    "path": "paper_runtime/android_world/env/env_launcher.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/env_launcher.py",
+    "sha256": "87a51268a4bcecb3960f6d559d4c6c583bc7b6dfc8894134d2ed5e96481ce695"
+  },
+  {
+    "path": "paper_runtime/android_world/env/interface.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/interface.py",
+    "sha256": "55dff937eb2cd345b74e90a75ff48e02f7fabb250aa8d87bc2152ad0294daae3"
+  },
+  {
+    "path": "paper_runtime/android_world/env/json_action.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/json_action.py",
+    "sha256": "b907eccbc72c9a73bf91db76c46c0cf273227b9881aa2b5903b68018bb11199d"
+  },
+  {
+    "path": "paper_runtime/android_world/env/representation_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/representation_utils.py",
+    "sha256": "10b2775c96882a09e9977096f1faf016a610e23f2b9d4a81d2bfddfc0f945077"
+  },
+  {
+    "path": "paper_runtime/android_world/env/tools.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/tools.py",
+    "sha256": "987f97ffdc76ba4745ea1401044a11f23fc79b49ac642e7a6c8cbef3ae9b5b9a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/__init__.py",
+    "sha256": "d99873f57aa5a9e5598581e873ab497f6e3cc2fcb9800de4a2896169fcfc0f0a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/task_eval.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/task_eval.py",
+    "sha256": "e359e11f9f8874af9dc17311f58c11eb1169672826f43e582d91b95f205008eb"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/__init__.py",
+    "sha256": "9edbb8eb66e5175a40f26ff4424d2b62dc66077ab81f78768e1da879e866a69a"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/app_snapshot.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/app_snapshot.py",
+    "sha256": "9689192d31ffd29298c3f740ac29783bb03294faebdd5c1964a2904fdb3bddd4"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/contacts_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/contacts_utils.py",
+    "sha256": "a7876c38029ebbaeeae4156447a440b5bf74aaefa34c1139555215ad3c782843"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/datetime_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/datetime_utils.py",
+    "sha256": "32594fcd09e038467166678c7894b649f32c3a815f054b5d85c0fdb69b9d6e81"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/fake_adb_responses.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/fake_adb_responses.py",
+    "sha256": "cb1d4fe84baa5ee5052dcfcbff7130ac95d6c0069501607196a66adad5550e91"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/file_test_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/file_test_utils.py",
+    "sha256": "79d859a62a57bd6c306ef8b5e4d27872a7ae25c4f0720c5b5c63ed375b00b4f2"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/file_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/file_utils.py",
+    "sha256": "43d76948e9f90d1390aa87a6cf74a733eb3e3692683abd4b2165f111a7e22e3e"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/fuzzy_match_lib.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/fuzzy_match_lib.py",
+    "sha256": "e7376554fd9a413ff00d71656e09609c9070d0b384028b89fd931e32fcfb2969"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/plotting.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/plotting.py",
+    "sha256": "e45cb3d7ef562991c78d4b25e1c818fd751565c734f590a27fcaec125bfebe8f"
+  },
+  {
+    "path": "paper_runtime/android_world/utils/test_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/utils/test_utils.py",
+    "sha256": "e0d5d554ffd1bdd3815705caa57ba120cafd38d62420f80c8d6a89e9fbb94757"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/common_validators/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/common_validators/__init__.py",
+    "sha256": "5a5942e515bf7fafc12f799e1f569109193ea59b912daf7ffd6d484f422ea3da"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/common_validators/contacts_validators.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/common_validators/contacts_validators.py",
+    "sha256": "54b610ed54d40f7d3bbf31ca5291482bd2debbfdf2d06615896f2c7e06850a87"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/common_validators/file_validators.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/common_validators/file_validators.py",
+    "sha256": "c5f5d4bd2c50369cdb22ea3f5522bc6d59847a9879e4cdb4c33501064c679177"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/common_validators/phone_validators.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/common_validators/phone_validators.py",
+    "sha256": "b94bb3ff13f64bb2ac39c0532b98567b5d50de6eced267549ed51a64f437731c"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/common_validators/sms_validators.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/common_validators/sms_validators.py",
+    "sha256": "ca149d45611e6990b84291c0622ab08f22456d17c90e5b77b5ef7ef35d16ec82"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/common_validators/sqlite_validators.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/common_validators/sqlite_validators.py",
+    "sha256": "5c107b155910aafe590c88967f47ae069f5f68eb62319e7928ee7c5988dee1f5"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/composite/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/composite/__init__.py",
+    "sha256": "2db2b3871b40af06c617cae582adf2bd5345ab72daaf2ffed58fbde9fa799701"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/composite/markor_sms.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/composite/markor_sms.py",
+    "sha256": "dfd5d280988f8d7ae581b2faabf2f3ec2407a55273a8389e68ce98eb8f7b30dc"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/composite/system.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/composite/system.py",
+    "sha256": "bc2a2b5a02083cce68711aa4afb3693e6ceb0df6a0ed89c68172ab158c3fec85"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/__init__.py",
+    "sha256": "e3b356b9bc0d1f8d3e3edbdf1c0d25dc59aacd02118d59302fdb8624cd345aa4"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/activity_app_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/activity_app_utils.py",
+    "sha256": "75be8f45ec8cb77b6b190464346c8ba8da13a5c789d1feb6f456673974c1f49a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/calendar_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/calendar_utils.py",
+    "sha256": "ffd4ea91a5c6a9f9331612d4dfa04e4b4b2ca2f3b4c6e0d8c991d7560e043cd8"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/datetime_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/datetime_utils.py",
+    "sha256": "6812cb1dedc17914eb3c89678fedaacb360a4f71bf3cc5bd8849a986f9f5ba90"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/information_retrieval.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/information_retrieval.py",
+    "sha256": "c222532161018cc3523d9f481f1d8c1ce65c2aa7c44066ff2f51892284c4f75b"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/information_retrieval_registry.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/information_retrieval_registry.py",
+    "sha256": "e62ccb1446078c8a549029895b1be2ffe01a79bdfd2a47d0a1248d7f3561dd08"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/joplin_app_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/joplin_app_utils.py",
+    "sha256": "fceb231218c9b59dbdfa35dabb8713e9700338cf3787ae7c69f565d959ba18fe"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto_utils.py",
+    "sha256": "301f83956b1b2ac2ce5bca0f75357f7a31d2a9a8a8145da737efa1539d6961cb"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/task_app_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/task_app_utils.py",
+    "sha256": "5ddfd3889c10a71ea8107ff195f1b29a2dbac6a720e80d72a4ab8d97e9c4d57e"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/miniwob/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/miniwob/__init__.py",
+    "sha256": "a223b8ffcd422f1dea1b09de3d0047efc96a81c5d8e3ac94b2cda8fc877005ea"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/miniwob/miniwob_base.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/miniwob/miniwob_base.py",
+    "sha256": "64779ecd364e7202de9146c4c998f9eaa2404283a9e121286b544d811a873337"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/miniwob/miniwob_registry.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/miniwob/miniwob_registry.py",
+    "sha256": "6a68c6058b5d13c41c30452741c29d7f6e4f905b51f04478af567fe7d8ce7be9"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/robustness_study/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/robustness_study/__init__.py",
+    "sha256": "f901fb5128f295fc185c7c86181e4a9cc0713cbc58b29f7a5f18d4d636871deb"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/robustness_study/goal_template_variation.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/robustness_study/goal_template_variation.py",
+    "sha256": "15aaebc595deefe618afdabc23c790c45670385dc1778e10eda6d656136328ff"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/robustness_study/screen_variation.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/robustness_study/screen_variation.py",
+    "sha256": "eac11c739e4073a24970e29f0e462fed7236417951e3af454acb23827282756a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/__init__.py",
+    "sha256": "0e729f0e95f492b6a43633282558277861d6876c3d6be51fd1d1e06f74e31cbc"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/audio_recorder.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/audio_recorder.py",
+    "sha256": "8f0f48f51577a831ba5a7e52dc5e4b9ad1c90d41fbcb456c640e5a14add340cb"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/browser.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/browser.py",
+    "sha256": "bbc47cf333351b071984c00135fde8cd522a2e409e1a15cb4bb5e9feda95212b"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/camera.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/camera.py",
+    "sha256": "9cbeb7c43adc42f5b4edadc280359371bda8759c392e41f20564f9dc741a7944"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/clock.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/clock.py",
+    "sha256": "8761bec39aeeea2bbc2e2924e965a50ce57d6d724c0b0e15806ca3e2d4b9be0d"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/contacts.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/contacts.py",
+    "sha256": "bd8802eef0667f56449c1a769af00600d25862d9afa4200fe6ae960aeb435630"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/expense.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/expense.py",
+    "sha256": "facab47c4db013fdcf3630deb71efc1a119cbae472d02e573c0a8d57d02a7794"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/files.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/files.py",
+    "sha256": "b763d38477cb88419b9c0153af8d78fea0b5468509f2868c44fb1765080f22a7"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/generic.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/generic.py",
+    "sha256": "d0ed7e9aa3b1f6e586a80c55b2ae42ca43bc728366c24c1f01c03fe11c818996"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/markor.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/markor.py",
+    "sha256": "5113c78e4b7dbcb252a5a0df7831c527c61083c36b030edeeed2d528fb0309ba"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/osmand.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/osmand.py",
+    "sha256": "04d39ee7658e0c2f520f7d25475cd5e3d0a4e8fbcd45b52fb2764855bd4d0b19"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/phone.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/phone.py",
+    "sha256": "c89fe3a6f6ec69a4644c95a6b78d1f24e28797ce1a0e1bea910d4dfde8f747e9"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/recipe.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/recipe.py",
+    "sha256": "3c3f389e510bef1f45ed192bbc1e57531dfd92fcb3fdec5f576091b434f21674"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/retro_music.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/retro_music.py",
+    "sha256": "cf47bd35fc6741561019e9163ec5246c96987f9f26f4e76177bc8392d9c10117"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/simple_draw_pro.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/simple_draw_pro.py",
+    "sha256": "b23bda609a5933e5e22e90cc2af5bc6be58eb43346e9e360fae21abbf6ba990d"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/simple_gallery_pro.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/simple_gallery_pro.py",
+    "sha256": "0d78ef0bafc615c6b7a34507b0243b2003eebfd2bc44a9d92beae9885b7cb0c5"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/sms.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/sms.py",
+    "sha256": "1510f9677cf3d959062ffdc43bb74d735b56b726dba35d739525417ad17cc2d9"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/system.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/system.py",
+    "sha256": "cea0c735f61fd6a42d3cec6e9837218073b01ebf5ec9086c7981ad485f867e1c"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/vlc.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/vlc.py",
+    "sha256": "9d5fe919e084c4e49406cca12ff52a045dab430f8fa1ca5ac939d5d350ff98fb"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/category_apps.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/category_apps.py",
+    "sha256": "61748304748d3010a6c8387494a784e6d77e0cb7bb7127a4e6392936a093b768"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/__init__.py",
+    "sha256": "761fd2724b3525c58df44e4b0ab36953c60aa8b9af8bf12460bd508ff2d3ba1b"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/receipt_generator.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/receipt_generator.py",
+    "sha256": "59f86bd0df8e34296107bb612e327825dbaad16038d3eb77fa3e6e3d69a18db9"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/schema.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/schema.py",
+    "sha256": "2c0e5b40366719f44e7738ea4d2ad5f0c3ca7f9e01cd55cf2c0d38ae5b3d6e35"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/sqlite_schema_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/sqlite_schema_utils.py",
+    "sha256": "0e995bbc182e2ea35f3c68200a766cd288a60a597d71082f3ba5617b665366ed"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/sqlite_test_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/sqlite_test_utils.py",
+    "sha256": "bca88bcf53237b97629d1f1e320afd6d0013b9bcf5a8125309dbbbd8754d872d"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/sqlite_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/sqlite_utils.py",
+    "sha256": "61cab2a77135b47915843b4202b98be735af1cdd4220908f9f35da4265098c8a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/utils/user_data_generation.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/utils/user_data_generation.py",
+    "sha256": "11353199f41b9a8102f1ac434fdd2f1e0b30c1e84fbb84fb384166c5b362b7a0"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/calendar/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/calendar/__init__.py",
+    "sha256": "5f65b84304b8d15f58871be761f7b624ec9ad389fe08848a41d2a4ab7395b08a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/calendar/calendar.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/calendar/calendar.py",
+    "sha256": "0383b2b0646649c1b6d4f1ffec9b1aca5fb3a7f1ff83279177409e92c622824f"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/calendar/calendar_evaluators.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/calendar/calendar_evaluators.py",
+    "sha256": "ad25b8064ee5d5341f97a902ff222342456e9932a431ee06945f5f8992d53273"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/calendar/calendar_utils.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/calendar/calendar_utils.py",
+    "sha256": "14ff8d7db0d1ffaf7c45307f79ed7b6bc200c62143d5892833f7fe88706fc315"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/single/calendar/events_generator.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/single/calendar/events_generator.py",
+    "sha256": "0b894783493407dfffff4b7e02b68e778f7d2667358965e5bb4f9a78a7fb5963"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/__init__.py",
+    "sha256": "0a303e72ba0eacbf79ad584c605af6205d6e5f3c176c722b14d4e0ce990ca89b"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/state.proto",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/state.proto",
+    "sha256": "17bbf2880baace87b35c4fcf8729b44414d53e07c623ad8705742012ad8661ab"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/state_pb2.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/state_pb2.py",
+    "sha256": "7fcc0e0c1cd8c1d03d644e23a2c2d3e17709d6f1cddc4b04655be9bda035cde4"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/state_pb2_grpc.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/state_pb2_grpc.py",
+    "sha256": "d0e6c85813268da7b989e6034cca76e56d73fe1aa279a1db2a98930bb8d75ed3"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/task.proto",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/task.proto",
+    "sha256": "c8c25f9034abe201055e4e8a457e3101b1a64cbd876323f22eca47fc5f5b9d8a"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/task_pb2.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/task_pb2.py",
+    "sha256": "1cc5638cf6dc51463dffd7ca9ee3c85cbabcb66e89815ee4bf53f61dc7c7e84c"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/task_pb2_grpc.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/task_pb2_grpc.py",
+    "sha256": "0136cd56ec38ead7eb274d988c550a31d051963f45d4ee5693f0ce5bd4beaee6"
+  },
+  {
+    "path": "paper_runtime/android_world/task_evals/information_retrieval/proto/tasks.textproto",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/task_evals/information_retrieval/proto/tasks.textproto",
+    "sha256": "953ccec9987c4bd3a23178f13c77b28f315ce66f3dd57cbdbdaa1497a83403d0"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityForwarder.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityForwarder.kt",
+    "sha256": "93d81083596dc05cfa23883deedf81d74c85122ea12ca49f923767a30352ba22"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityForwarderTest.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityForwarderTest.kt",
+    "sha256": "4aece7f87c7db103a000e1693651ab92a03dfe3e283d5d3e38d2369ee79ef066"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityTreeCreator.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityTreeCreator.kt",
+    "sha256": "b50bd1e523d979baf80db721515c0eb74f2216a8e50c99c703f61c6aea789321"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityTreeCreatorTest.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AccessibilityTreeCreatorTest.kt",
+    "sha256": "9274c17e1187d3dbef58552cd89a82f1bd55ad0b9bd83473b46a6d19ece2baa5"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AndroidManifest.xml",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AndroidManifest.xml",
+    "sha256": "c9288563c41c6d29d9f550865b11c9c5ceab01f99cb718a46165c5961fba7ef1"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AndroidManifest_lite.xml",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/AndroidManifest_lite.xml",
+    "sha256": "7d43d43b100960c5eaefec135c491819e6cc65d348de478de4117c75164d302d"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/FlagsBroadcastReceiver.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/FlagsBroadcastReceiver.kt",
+    "sha256": "ad51a0694189bcde720c159199831e9e22a5e66afec7be209897d99e725212e3"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/FlagsBroadcastReceiverTest.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/FlagsBroadcastReceiverTest.kt",
+    "sha256": "e8d46e2da20480415a7ef1cac4bd4032fd123c2f0e4a84ccf246e2e8a990e33e"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/LogFlags.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/LogFlags.kt",
+    "sha256": "dd395ac50dc2ac0ca32822c9d53aa79698dcc28300bc16a99c4b732234afa480"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/ParentChildNodePair.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/ParentChildNodePair.kt",
+    "sha256": "e3210ba7e65f0b6ee3b29c5254e67c7573ff3a3068d03660032b951cb8dbe721"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/UniqueIdsGenerator.kt",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/UniqueIdsGenerator.kt",
+    "sha256": "fb923accdc8ca42defdd8c9dc13dfabf724901d801d1740ba9742b9636f31bb5"
+  },
+  {
+    "path": "paper_runtime/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/res/xml/accessibility_forwarder_service.xml",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/google/apps/java/com/google/androidenv/accessibilityforwarder/res/xml/accessibility_forwarder_service.xml",
+    "sha256": "00a1c268f4409e085df03f9e1426e90f424895a0756fc7dc85713ec75b4c71e9"
+  },
+  {
+    "path": "paper_runtime/android_world/env/setup_device/__init__.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/setup_device/__init__.py",
+    "sha256": "55029b4439d73a294227fe467ee2b3c3d7ad9820b61bfd58bf5b39af1601a87e"
+  },
+  {
+    "path": "paper_runtime/android_world/env/setup_device/apps.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/setup_device/apps.py",
+    "sha256": "0baf49ee784ea084f97d534f109b1eca31911163d5ac3fae2b6e077f281cbf9f"
+  },
+  {
+    "path": "paper_runtime/android_world/env/setup_device/setup.py",
+    "source": "reports/_homestart_runtime_source_loki1_20260726/android_world/env/setup_device/setup.py",
+    "sha256": "1874126ccc2ca48265c6803c2b420f77ae6a2a4193ba9d7279cd96d84f571de6"
+  },
+  {
+    "path": "paper_runtime/qwen3vl/__init__.py",
+    "source": "reports/uedgrpo_amex_pbrs_v32r12_step100_loki1_20260728/setup/runtime_source/qwen3vl/__init__.py",
+    "sha256": "fab44199e0f535b851739f70100daa3d8dc269c615ce5ea7691b6f6c9f67b40d"
+  },
+  {
+    "path": "paper_runtime/qwen3vl/model.py",
+    "source": "reports/uedgrpo_amex_pbrs_v32r12_step100_loki1_20260728/setup/runtime_source/qwen3vl/model.py",
+    "sha256": "b1a319ecee682b6137d0d8f7f469f423bf122342c677524072ed0cbf99c03343"
+  },
+  {
+    "path": "paper_runtime/qwen3vl/adapters/__init__.py",
+    "source": "reports/uedgrpo_amex_pbrs_v32r12_step100_loki1_20260728/setup/runtime_source/qwen3vl/adapters/__init__.py",
+    "sha256": "96ea03efcd7060f9a5a7a6c16af4459373a3cad16c3ae61aa4f89924a822b3da"
+  },
+  {
+    "path": "paper_runtime/qwen3vl/adapters/android_world.py",
+    "source": "reports/uedgrpo_amex_pbrs_v32r12_step100_loki1_20260728/setup/runtime_source/qwen3vl/adapters/android_world.py",
+    "sha256": "2ce38612e5a957339988a9f75dc7f9f3541b5505b97cdd4d4eab09bf540a9035"
+  },
+  {
+    "path": "paper_runtime/mobilerl_adapter/__init__.py",
+    "source": "mobilerl_adapter/__init__.py",
+    "sha256": "caccb910bb887144a9024f61073be5eb70f8ae1ccb6a16cabcf799087f5487b5"
+  },
+  {
+    "path": "paper_runtime/mobilerl_adapter/upstream.py",
+    "source": "mobilerl_adapter/upstream.py",
+    "sha256": "21015019db4a55f32be2c4ba9d3b9dccf9c923e7b9aa5e319f7192dfd90d3bfa"
+  },
+  {
+    "path": "paper_runtime/mobilerl_adapter/actions.py",
+    "source": "mobilerl_adapter/actions.py",
+    "sha256": "9c79f9f03e989df931ca758f5b0b20ebe830e28946934c6d646f1a46afa3ca34"
+  },
+  {
+    "path": "paper_runtime/mobilerl_adapter/runtime.py",
+    "source": "mobilerl_adapter/runtime.py",
+    "sha256": "7d86e72f7e7eda49557b4133b0bea35db627c178ab6bbadec765e03a00733811"
+  },
+  {
+    "path": "exact_system_prompt.txt",
+    "source": "reports/uedgrpo_amex_pbrs_v32r12_step100_loki1_20260728/setup/exact_system_prompt.txt",
+    "sha256": "59ac91119c8b6f2aa92395b6a8507f5a6a82e407799b5104a7d3b82368f8caba"
+  },
+  {
+    "path": "paper_runtime/onboarding.py",
+    "source": "scripts/android_onboarding_action.py (Tien run tree)",
+    "sha256": "dfffe7ed5420bfa6d2248abbc51987cc62e0e7f7928ba6c95b6885f6c95b2714"
+  },
+  {
+    "path": "paper_runtime/LICENSE-APACHE-2.0",
+    "source": "benchmark/LICENSE-APACHE-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+]

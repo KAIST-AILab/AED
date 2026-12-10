@@ -1,0 +1,82 @@
+[
+  {
+    "filename": "eu.domob.shopt2_5.apk",
+    "url": "https://f-droid.org/repo/eu.domob.shopt2_5.apk",
+    "sha256": "35bd38f06262f84d1a942143561f0be3b33ddc7bf115c1bd4e7434e0e322e2ba",
+    "package": "eu.domob.shopt2",
+    "version_code": 5,
+    "aapt_package_line": "package: name='eu.domob.shopt2' versionCode='5' versionName='2.3.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  {
+    "filename": "app.comaps.fdroid_26050611.apk",
+    "url": "https://f-droid.org/repo/app.comaps.fdroid_26050611.apk",
+    "sha256": "20d441e9ab6cf49e55224532ba6c93e1937322eb9094fe2c3f52db920583ccca",
+    "package": "app.comaps.fdroid",
+    "version_code": 26050611,
+    "aapt_package_line": "package: name='app.comaps.fdroid' versionCode='26050611' versionName='2026.05.06-11-FDroid' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  },
+  {
+    "filename": "dev.octoshrimpy.quik.fdroid_2238.apk",
+    "url": "https://f-droid.org/repo/dev.octoshrimpy.quik.fdroid_2238.apk",
+    "sha256": "92a3dc72f15f41c99dd660964762b11ad1d570449cb8b4c5ced11c52d7cebba9",
+    "package": "dev.octoshrimpy.quik.fdroid",
+    "version_code": 2238,
+    "aapt_package_line": "package: name='dev.octoshrimpy.quik.fdroid' versionCode='2238' versionName='4.3.6' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'"
+  },
+  {
+    "filename": "org.schabi.newpipe_1010_cb84069.apk",
+    "url": "https://f-droid.org/repo/org.schabi.newpipe_1010_cb84069.apk",
+    "sha256": "12e28bdeeec5a9512ec550ba233dc890276f4e73e757ca0e787acede42dc6c1c",
+    "package": "org.schabi.newpipe",
+    "version_code": 1010,
+    "aapt_package_line": "package: name='org.schabi.newpipe' versionCode='1010' versionName='0.28.5' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  },
+  {
+    "filename": "com.superproductivity.superproductivity_1804049000.apk",
+    "url": "https://f-droid.org/repo/com.superproductivity.superproductivity_1804049000.apk",
+    "sha256": "c11a3a7a49571271b3534fa1e86b2b9b2f4b4ca23d7ba149f3d0906011348981",
+    "package": "com.superproductivity.superproductivity",
+    "version_code": 1804049000,
+    "aapt_package_line": "package: name='com.superproductivity.superproductivity' versionCode='1804049000' versionName='18.4.4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  {
+    "filename": "org.totschnig.myexpenses_851.apk",
+    "url": "https://f-droid.org/repo/org.totschnig.myexpenses_851.apk",
+    "sha256": "25c09f56b84e19cca1b45bdee91afb09ff9c4122a1bc39627d186768b1b3f41b",
+    "package": "org.totschnig.myexpenses",
+    "version_code": 851,
+    "aapt_package_line": "package: name='org.totschnig.myexpenses' versionCode='851' versionName='4.0.8' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  },
+  {
+    "filename": "com.maksimowiczm.foodyou_122.apk",
+    "url": "https://f-droid.org/repo/com.maksimowiczm.foodyou_122.apk",
+    "sha256": "391535a58b4a5e7b832bd936cf5b583ce68a51f0a3f7f458c37bc91c6ec6be7a",
+    "package": "com.maksimowiczm.foodyou",
+    "version_code": 122,
+    "aapt_package_line": "package: name='com.maksimowiczm.foodyou' versionCode='122' versionName='3.4.8' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  },
+  {
+    "filename": "com.mendhak.gpslogger_135.apk",
+    "url": "https://f-droid.org/repo/com.mendhak.gpslogger_135.apk",
+    "sha256": "ab835e13119583b2b9048302866ce6a8063a798ec676fd66a4efadd0dbc134a1",
+    "package": "com.mendhak.gpslogger",
+    "version_code": 135,
+    "aapt_package_line": "package: name='com.mendhak.gpslogger' versionCode='135' versionName='135' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  {
+    "filename": "com.easyfitness_67.apk",
+    "url": "https://f-droid.org/repo/com.easyfitness_67.apk",
+    "sha256": "0c8fbfa2586a04a5d6d31a12e1a30ecd3d6d18648fe9e4dbd675d4a435b33740",
+    "package": "com.easyfitness",
+    "version_code": 67,
+    "aapt_package_line": "package: name='com.easyfitness' versionCode='67' versionName='0.20.6.2' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'"
+  },
+  {
+    "filename": "io.github.muntashirakon.AppManager_445.apk",
+    "url": "https://f-droid.org/repo/io.github.muntashirakon.AppManager_445.apk",
+    "sha256": "91b19687e389a50f13cbcb024627417716b3ec6309575007a4444c127f61e150",
+    "package": "io.github.muntashirakon.AppManager",
+    "version_code": 445,
+    "aapt_package_line": "package: name='io.github.muntashirakon.AppManager' versionCode='445' versionName='4.0.5' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  }
+]

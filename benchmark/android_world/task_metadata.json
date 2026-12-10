@@ -1,0 +1,1269 @@
+[
+  {
+    "task_name": "AudioRecorderRecordAudio",
+    "task_template": "Record an audio clip using Audio Recorder app and save it.",
+    "difficulty": "easy",
+    "tags": ["requires_setup"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "AudioRecorderRecordAudioWithFileName",
+    "task_template": "Record an audio clip and save it with name \"{file_name}\" using Audio Recorder app.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "complex_ui_understanding", "parameterized"],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "BrowserDraw",
+    "task_template": "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Then create a drawing using the three colors shown at the top and hit submit.",
+    "difficulty": "easy",
+    "tags": ["game_playing", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "BrowserMaze",
+    "task_template": "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Then navigate the X to the bottom-right cell, by using the direction buttons.",
+    "difficulty": "easy",
+    "tags": [
+      "game_playing",
+      "multi_app",
+      "complex_ui_understanding",
+      "memorization",
+      "parameterized"
+    ],
+    "optimal_steps": "9"
+  },
+  {
+    "task_name": "BrowserMultiply",
+    "task_template": "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Then click the button 5 times, remember the numbers displayed, and enter their product in the form.",
+    "difficulty": "hard",
+    "tags": ["math_counting", "memorization", "screen_reading"],
+    "optimal_steps": "11"
+  },
+  {
+    "task_name": "CameraTakePhoto",
+    "task_template": "Take one photo.",
+    "difficulty": "easy",
+    "tags": [""],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "CameraTakeVideo",
+    "task_template": "Take one video.",
+    "difficulty": "medium",
+    "tags": [""],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "ClockStopWatchPausedVerify",
+    "task_template": "Pause the stopwatch.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "1"
+  },
+  {
+    "task_name": "ClockStopWatchRunning",
+    "task_template": "Run the stopwatch.",
+    "difficulty": "easy",
+    "tags": [""],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "ClockTimerEntry",
+    "task_template": "Create a timer with {hours} hours, {minutes} minutes, and {seconds} seconds. Do not start the timer.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "ContactsAddContact",
+    "task_template": "Create a new contact for {name}. Their number is {number}.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "ContactsNewContactDraft",
+    "task_template": "Go to the new contact screen and enter the following details: First Name: {first}, Last Name: {last}, Phone: {phone}, Phone Label: {phone_label}. Do NOT hit save.",
+    "difficulty": "easy",
+    "tags": ["screen_reading", "data_entry"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ExpenseAddMultiple",
+    "task_template": "Add the following expenses into the arduia pro expense: {expenses}",
+    "difficulty": "medium",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "20"
+  },
+  {
+    "task_name": "ExpenseAddMultipleFromGallery",
+    "task_template": "Add the expenses from expenses.jpg in Simple Gallery Pro to pro expense.",
+    "difficulty": "hard",
+    "tags": [
+      "multi_app",
+      "screen_reading",
+      "data_entry",
+      "information_retrieval",
+      "parameterized"
+    ],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "ExpenseAddMultipleFromMarkor",
+    "task_template": "Go through the transactions in my_expenses.txt in Markor. Log the reimbursable transactions in the arduia pro expense.",
+    "difficulty": "hard",
+    "tags": [
+      "transcription",
+      "repetition",
+      "multi_app",
+      "data_entry",
+      "memorization",
+      "parameterized"
+    ],
+    "optimal_steps": "15"
+  },
+  {
+    "task_name": "ExpenseAddSingle",
+    "task_template": "Add the following expenses into the arduia pro expense: {expense}",
+    "difficulty": "easy",
+    "tags": ["parameterized", "data_entry", "search"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ExpenseDeleteDuplicates",
+    "task_template": "Delete all but one of any expenses in arduia pro expense that are exact duplicates, ensuring at least one instance of each unique expense remains.",
+    "difficulty": "medium",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ExpenseDeleteDuplicates2",
+    "task_template": "Delete all but one of any expenses in arduia pro expense that are exact duplicates, ensuring at least one instance of each unique expense remains.",
+    "difficulty": "medium",
+    "tags": ["data_edit", "requires_setup", "parameterized"],
+    "optimal_steps": "9"
+  },
+  {
+    "task_name": "ExpenseDeleteMultiple",
+    "task_template": "Delete the following expenses from arduia pro expense: {expenses}.",
+    "difficulty": "easy",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "ExpenseDeleteMultiple2",
+    "task_template": "Delete the following expenses from arduia pro expense: {expenses}.",
+    "difficulty": "hard",
+    "tags": ["screen_reading", "parameterized"],
+    "optimal_steps": "17"
+  },
+  {
+    "task_name": "ExpenseDeleteSingle",
+    "task_template": "Delete the following expenses from arduia pro expense: {expense}.",
+    "difficulty": "easy",
+    "tags": ["screen_reading", "parameterized"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "FilesDeleteFile",
+    "task_template": "Delete the file {file_name} from the Android filesystem located in the {subfolder} folder within the sdk_gphone_x86_64 storage area.",
+    "difficulty": "medium",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "FilesMoveFile",
+    "task_template": "Move the file {file_name} from {source_folder} within the sdk_gphone_x86_64 storage area to the {destination_folder} within the same sdk_gphone_x86_64 storage area in the Android filesystem.",
+    "difficulty": "medium",
+    "tags": ["search", "screen_reading", "parameterized"],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "MarkorAddNoteHeader",
+    "task_template": "Update the Markor note {file_name} by adding the following text, along with a new blank line before the existing content: \"{header}\".",
+    "difficulty": "medium",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "MarkorChangeNoteContent",
+    "task_template": "Update the content of {file_name} to \"{updated_content}\" in Markor.",
+    "difficulty": "medium",
+    "tags": ["data_entry", "requires_setup", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "MarkorCreateFolder",
+    "task_template": "Create a new folder in Markor named {folder_name}.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "MarkorCreateNote",
+    "task_template": "Create a new note in Markor named {file_name} with the following text: {text}",
+    "difficulty": "medium",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "MarkorCreateNoteAndSms",
+    "task_template": "Create a new note in Markor named {file_name} with the following text: {text}. Share the entire content of the note with the phone number {number} via SMS using Simple SMS Messenger",
+    "difficulty": "hard",
+    "tags": ["multi_app", "data_entry", "parameterized"],
+    "optimal_steps": "9"
+  },
+  {
+    "task_name": "MarkorCreateNoteFromClipboard",
+    "task_template": "Create a note in Markor named {file_name}. Perform a paste operation in the note and save the note.",
+    "difficulty": "medium",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "7"
+  },
+  {
+    "task_name": "MarkorDeleteAllNotes",
+    "task_template": "Delete all my notes in Markor.",
+    "difficulty": "easy",
+    "tags": ["data_edit", "repetition", "parameterized"],
+    "optimal_steps": "7"
+  },
+  {
+    "task_name": "MarkorDeleteNewestNote",
+    "task_template": "Delete the newest note in Markor.",
+    "difficulty": "easy",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "MarkorDeleteNote",
+    "task_template": "Delete the note in Markor named {file_name}.",
+    "difficulty": "easy",
+    "tags": ["data_edit", "requires_setup", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "MarkorEditNote",
+    "task_template": "Edit {file_name} in Markor. Add to the top of the note {header}",
+    "difficulty": "easy",
+    "tags": ["data_edit", "transcription", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "MarkorMergeNotes",
+    "task_template": "Merge the contents of Markor notes {file1_name}, {file2_name} and {file3_name} (in the same order) into a new Markor note named {new_file_name} and save it. Add a new line between the content of each note.",
+    "difficulty": "hard",
+    "tags": ["data_edit", "data_entry", "parameterized"],
+    "optimal_steps": "39"
+  },
+  {
+    "task_name": "MarkorMoveNote",
+    "task_template": "In Markor, move the note {file_name} from {source_folder} to {destination_folder}.",
+    "difficulty": "medium",
+    "tags": ["parameterized", "complex_ui_understanding"],
+    "optimal_steps": "7"
+  },
+  {
+    "task_name": "MarkorTranscribeReceipt",
+    "task_template": "Create a file in Markor, called receipt.md with the transactions from the receipt.png. Use Simple Gallery to view the receipt. Please enter transactions in csv format including the header \"Date, Item, Amount\".",
+    "difficulty": "medium",
+    "tags": [
+      "transcription",
+      "data_entry",
+      "multi_app",
+      "screen_reading",
+      "memorization",
+      "parameterized"
+    ],
+    "optimal_steps": "9"
+  },
+  {
+    "task_name": "MarkorTranscribeVideo",
+    "task_template": "Transcribe the contents of video {video_name} by watching it in VLC player (located in Download) and writing the sequence of strings shown on each frame to the text file {file_name} in Markor as a comma separated list. For example, if the first frame shows the text \"edna\" and the second frame shows the text \"pineapple\", then the text file should contains only the following text: \"edna, pineapple\".",
+    "difficulty": "hard",
+    "tags": [
+      "multi_app",
+      "transcription",
+      "requires_setup",
+      "memorization",
+      "screen_reading",
+      "parameterized"
+    ],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "NotesIsTodo",
+    "task_template": "Is the note titled '{title}' in the Joplin app marked as a todo item? Respond with either 'True' if it is a todo or 'False' if not.",
+    "difficulty": "easy",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "NotesMeetingAttendeeCount",
+    "task_template": "How many attendees were present in the meeting titled '{title}' in the Joplin app? Express your answer as just a single number.",
+    "difficulty": "easy",
+    "tags": ["search", "parameterized"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "NotesRecipeIngredientCount",
+    "task_template": "What quantity of {ingredient} do I need for the recipe '{title}' in the Joplin app? Express your answer in the format <amount> <unit> without using abbreviations.",
+    "difficulty": "easy",
+    "tags": ["search", "parameterized"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "NotesTodoItemCount",
+    "task_template": "How many to-dos do I have in the '{folder}' folder in the Joplin app? Express your answer as just a single number.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "math_counting", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "OpenAppTaskEval",
+    "task_template": "Open the {app_name} app. Clear any pop-ups that may appear by granting all permissions that are required.",
+    "difficulty": "easy",
+    "tags": ["parameterized"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "OsmAndFavorite",
+    "task_template": "Add a favorite location marker for {location} in the OsmAnd maps app.",
+    "difficulty": "medium",
+    "tags": ["search", "complex_ui_understanding", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "OsmAndMarker",
+    "task_template": "Add a location marker for {location} in the OsmAnd maps app.",
+    "difficulty": "hard",
+    "tags": ["complex_ui_understanding", "search", "parameterized"],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "OsmAndTrack",
+    "task_template": "Save a track with waypoints Ruggell, Liechtenstein, Bendern, Liechtenstein in the OsmAnd maps app in the same order as listed.",
+    "difficulty": "hard",
+    "tags": [
+      "complex_ui_understanding",
+      "search",
+      "data_entry",
+      "repetition",
+      "parameterized"
+    ],
+    "optimal_steps": "60"
+  },
+  {
+    "task_name": "RecipeAddMultipleRecipes",
+    "task_template": "Add the following recipes into the Broccoli app: {recipes}",
+    "difficulty": "medium",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "34"
+  },
+  {
+    "task_name": "RecipeAddMultipleRecipesFromImage",
+    "task_template": "Add the recipes from recipes.jpg in Simple Gallery Pro to the Broccoli recipe app.",
+    "difficulty": "hard",
+    "tags": [
+      "transcription",
+      "screen_reading",
+      "data_entry",
+      "complex_ui_understanding",
+      "parameterized"
+    ],
+    "optimal_steps": "13"
+  },
+  {
+    "task_name": "RecipeAddMultipleRecipesFromMarkor",
+    "task_template": "Add the recipes from recipes.txt in Markor to the Broccoli recipe app.",
+    "difficulty": "hard",
+    "tags": [
+      "data_entry",
+      "multi_app",
+      "screen_reading",
+      "memorization",
+      "parameterized"
+    ],
+    "optimal_steps": "24"
+  },
+  {
+    "task_name": "RecipeAddMultipleRecipesFromMarkor2",
+    "task_template": "Add the recipes from recipes.txt in Markor that take {prep_time} to prepare into the Broccoli recipe app.",
+    "difficulty": "hard",
+    "tags": [
+      "parameterized",
+      "screen_reading",
+      "complex_ui_understanding",
+      "repetition",
+      "multi_app",
+      "data_entry",
+      "information_retrieval"
+    ],
+    "optimal_steps": "26"
+  },
+  {
+    "task_name": "RecipeAddSingleRecipe",
+    "task_template": "Add the following recipes into the Broccoli app:\n{recipe}",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "12"
+  },
+  {
+    "task_name": "RecipeDeleteDuplicateRecipes",
+    "task_template": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+    "difficulty": "easy",
+    "tags": [
+      "search",
+      "data_edit",
+      "screen_reading",
+      "repetition",
+      "parameterized"
+    ],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "RecipeDeleteDuplicateRecipes2",
+    "task_template": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+    "difficulty": "medium",
+    "tags": ["repetition", "data_edit", "parameterized"],
+    "optimal_steps": "11"
+  },
+  {
+    "task_name": "RecipeDeleteDuplicateRecipes3",
+    "task_template": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+    "difficulty": "medium",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "16"
+  },
+  {
+    "task_name": "RecipeDeleteMultipleRecipes",
+    "task_template": "Delete the following recipes from Broccoli app: {titles}.",
+    "difficulty": "easy",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "12"
+  },
+  {
+    "task_name": "RecipeDeleteMultipleRecipesWithConstraint",
+    "task_template": "Delete the recipes from Broccoli app that use {ingredient} in the directions.",
+    "difficulty": "hard",
+    "tags": ["screen_reading", "repetition", "parameterized"],
+    "optimal_steps": "20"
+  },
+  {
+    "task_name": "RecipeDeleteMultipleRecipesWithNoise",
+    "task_template": "Delete the following recipes from Broccoli app: {titles}.",
+    "difficulty": "medium",
+    "tags": [
+      "parameterized",
+      "search",
+      "complex_ui_understanding",
+      "repetition"
+    ],
+    "optimal_steps": "17"
+  },
+  {
+    "task_name": "RecipeDeleteSingleRecipe",
+    "task_template": "Delete the following recipes from Broccoli app: {titles}.",
+    "difficulty": "easy",
+    "tags": ["data_edit", "search", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "RecipeDeleteSingleWithRecipeWithNoise",
+    "task_template": "Delete the following recipes from Broccoli app: {titles}.",
+    "difficulty": "easy",
+    "tags": ["search", "screen_reading", "data_edit", "parameterized"],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "RetroCreatePlaylist",
+    "task_template": "Create a playlist in Retro Music titled \"{playlist_name}\" with the following songs, in order: {names}",
+    "difficulty": "medium",
+    "tags": ["data_entry", "repetition", "parameterized"],
+    "optimal_steps": "12"
+  },
+  {
+    "task_name": "RetroPlayingQueue",
+    "task_template": "Add the following songs, in order, {names} to my playing queue in Retro music.",
+    "difficulty": "easy",
+    "tags": ["parameterized"],
+    "optimal_steps": "16"
+  },
+  {
+    "task_name": "RetroPlaylistDuration",
+    "task_template": "Create a playlist in Retro Music titled \"{playlist_name}\" with a duration between 45 and 50 minutes using the provided songs.",
+    "difficulty": "medium",
+    "tags": [
+      "math_counting",
+      "complex_ui_understanding",
+      "repetition",
+      "parameterized"
+    ],
+    "optimal_steps": "15"
+  },
+  {
+    "task_name": "RetroSavePlaylist",
+    "task_template": "Create a playlist in Retro Music titled \"{playlist_name}\" with the following songs, in order: {names}. Then export the playlist to the Downloads directory on the device.",
+    "difficulty": "hard",
+    "tags": ["search", "repetition", "parameterized"],
+    "optimal_steps": "25"
+  },
+  {
+    "task_name": "SaveCopyOfReceiptTaskEval",
+    "task_template": "Copy {file_name} in DCIM and save a copy with the same name in Download",
+    "difficulty": "hard",
+    "tags": ["parameterized", "complex_ui_understanding"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "SimpleCalendarAddOneEvent",
+    "task_template": "In Simple Calendar Pro, create a calendar event on {year}-{month}-{day} at {hour}h with the title '{event_title}' and the description '{event_description}'. The event should last for {duration_mins} mins.",
+    "difficulty": "hard",
+    "tags": ["data_entry", "complex_ui_understanding", "parameterized"],
+    "optimal_steps": "17"
+  },
+  {
+    "task_name": "SimpleCalendarAddOneEventInTwoWeeks",
+    "task_template": "In Simple Calendar Pro, create a calendar event in two weeks from today at {hour}h with the title '{event_title}' and the description '{event_description}'. The event should last for {duration_mins} mins.",
+    "difficulty": "medium",
+    "tags": ["data_entry", "math_counting", "parameterized"],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "SimpleCalendarAddOneEventRelativeDay",
+    "task_template": "In Simple Calendar Pro, create a calendar event for this {day_of_week} at {hour}h with the title '{event_title}' and the description '{event_description}'. The event should last for {duration_mins} mins.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "17"
+  },
+  {
+    "task_name": "SimpleCalendarAddOneEventTomorrow",
+    "task_template": "In Simple Calendar Pro, create a calendar event for tomorrow at {hour}h with the title '{event_title}' and the description '{event_description}'. The event should last for {duration_mins} mins.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "13"
+  },
+  {
+    "task_name": "SimpleCalendarAddRepeatingEvent",
+    "task_template": "In Simple Calendar Pro, create a recurring calendar event titled '{event_title}' starting on {year}-{month}-{day} at {hour}h. The event recurs {repeat_rule}, forever, and lasts for {duration_mins} minutes each occurrence. The event description should be '{event_description}'.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "complex_ui_understanding", "parameterized"],
+    "optimal_steps": "14"
+  },
+  {
+    "task_name": "SimpleCalendarAnyEventsOnDate",
+    "task_template": "Do I have any events {date} in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "SimpleCalendarDeleteEvents",
+    "task_template": "In Simple Calendar Pro, delete all the calendar events on {year}-{month}-{day}",
+    "difficulty": "easy",
+    "tags": ["parameterized", "data_edit"],
+    "optimal_steps": "7"
+  },
+  {
+    "task_name": "SimpleCalendarDeleteEventsOnRelativeDay",
+    "task_template": "In Simple Calendar Pro, delete all events scheduled for this {day_of_week}.",
+    "difficulty": "medium",
+    "tags": ["data_edit", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SimpleCalendarDeleteOneEvent",
+    "task_template": "In Simple Calendar Pro, delete the calendar event on {year}-{month}-{day} at {hour}h with the title '{event_title}'",
+    "difficulty": "easy",
+    "tags": ["data_edit", "complex_ui_understanding", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SimpleCalendarEventOnDateAtTime",
+    "task_template": "What is on my schedule for {date} at {time} in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SimpleCalendarEventsInNextWeek",
+    "task_template": "What events do I have in the next week in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SimpleCalendarEventsInTimeRange",
+    "task_template": "Do I have any events between {start_time} and 8pm {date} in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": [
+      "complex_ui_understanding",
+      "screen_reading",
+      "search",
+      "transcription",
+      "information_retrieval",
+      "parameterized"
+    ],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SimpleCalendarEventsOnDate",
+    "task_template": "What events do I have {date} in Simple Calendar Pro? Answer with the titles only. If there are multiple titles, format your answer as a comma separated list.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "SimpleCalendarFirstEventAfterStartTime",
+    "task_template": "What is my first event after {time} {date} in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": ["parameterized", "screen_reading"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SimpleCalendarLocationOfEvent",
+    "task_template": "What is the location of my {title} event in Simple Calendar Pro? Answer with the location only.",
+    "difficulty": "easy",
+    "tags": ["search", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "SimpleCalendarNextEvent",
+    "task_template": "What is my next upcoming event in Simple Calendar Pro? Answer with the title only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": [
+      "complex_ui_understanding",
+      "screen_reading",
+      "information_retrieval",
+      "parameterized"
+    ],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "SimpleCalendarNextMeetingWithPerson",
+    "task_template": "When is my next meeting with {person} in Simple Calendar Pro? Express your answer in the format <month name> <day> <year> <hour in 24-hour format>:<minutes>.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "SimpleDrawProCreateDrawing",
+    "task_template": "Create a new drawing in Simple Draw Pro. Name it {file_name}. Save it in the Pictures folder within the sdk_gphone_x86_64 storage area.",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "9"
+  },
+  {
+    "task_name": "SimpleSmsReply",
+    "task_template": "Reply to {number} with message: {message} in Simple SMS Messenger",
+    "difficulty": "easy",
+    "tags": ["search", "data_entry", "parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "SimpleSmsReplyMostRecent",
+    "task_template": "Reply to the most recent text message using Simple SMS Messenger with message: {message}",
+    "difficulty": "medium",
+    "tags": ["parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "SimpleSmsResend",
+    "task_template": "Resend the message I just sent to {name} in Simple SMS Messenger",
+    "difficulty": "medium",
+    "tags": ["parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SimpleSmsSend",
+    "task_template": "Send a text message using Simple SMS Messenger to {number} with message: {message}",
+    "difficulty": "medium",
+    "tags": ["parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SimpleSmsSendClipboardContent",
+    "task_template": "Send a message to {number} with the clipboard content in Simple SMS Messenger",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SimpleSmsSendReceivedAddress",
+    "task_template": "Text the address of the event to {name1} that {name2} just sent me in Simple SMS Messenger",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "9"
+  },
+  {
+    "task_name": "SportsTrackerActivitiesCountForWeek",
+    "task_template": "How many {category} activities did I do this week in the OpenTracks app? Express your answer as a single integer.",
+    "difficulty": "easy",
+    "tags": ["search", "requires_setup", "parameterized"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SportsTrackerActivitiesOnDate",
+    "task_template": "What activities did I do {date} in the OpenTracks app? Answer with the category only. If there are multiples categories, format your answer in a comma separated list.",
+    "difficulty": "hard",
+    "tags": [
+      "search",
+      "complex_ui_understanding",
+      "screen_reading",
+      "information_retrieval",
+      "transcription",
+      "parameterized"
+    ],
+    "optimal_steps": "10"
+  },
+  {
+    "task_name": "SportsTrackerActivityDuration",
+    "task_template": "How long was my {category} activity {date} in the OpenTracks app? Express your answer in minutes as a single integer.",
+    "difficulty": "easy",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SportsTrackerLongestDistanceActivity",
+    "task_template": "What was the longest distance covered in a {category} activity in the OpenTracks app this week? Express your answer in meters as a single integer.",
+    "difficulty": "easy",
+    "tags": [
+      "parameterized",
+      "screen_reading",
+      "information_retrieval",
+      "math_counting"
+    ],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SportsTrackerTotalDistanceForCategoryOverInterval",
+    "task_template": "What was the total distance covered for {category} activities in the OpenTracks app from {start_date} to {end_date}? Express your answer in meters as a single integer.",
+    "difficulty": "hard",
+    "tags": ["search", "parameterized", "math_counting"],
+    "optimal_steps": "11"
+  },
+  {
+    "task_name": "SportsTrackerTotalDurationForCategoryThisWeek",
+    "task_template": "What was the total duration of {category} activities in the OpenTracks app this week? Express your answer in minutes as a single integer.",
+    "difficulty": "hard",
+    "tags": ["math_counting", "search", "parameterized"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "SystemBluetoothTurnOff",
+    "task_template": "Turn bluetooth {on_or_off}.",
+    "difficulty": "easy",
+    "tags": [""],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SystemBluetoothTurnOffVerify",
+    "task_template": "Turn bluetooth {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SystemBluetoothTurnOn",
+    "task_template": "Turn bluetooth {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["screen_reading"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SystemBluetoothTurnOnVerify",
+    "task_template": "Turn bluetooth {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SystemBrightnessMax",
+    "task_template": "Turn brightness to the {max_or_min} value.",
+    "difficulty": "easy",
+    "tags": [""],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SystemBrightnessMaxVerify",
+    "task_template": "Turn brightness to the {max_or_min} value.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SystemBrightnessMin",
+    "task_template": "Turn brightness to the {max_or_min} value.",
+    "difficulty": "easy",
+    "tags": [""],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SystemBrightnessMinVerify",
+    "task_template": "Turn brightness to the {max_or_min} value.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SystemCopyToClipboard",
+    "task_template": "Copy the following text to the clipboard: {clipboard_content}",
+    "difficulty": "easy",
+    "tags": ["data_entry", "parameterized"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "SystemWifiTurnOff",
+    "task_template": "Turn wifi {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["screen_reading"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SystemWifiTurnOffVerify",
+    "task_template": "Turn wifi {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SystemWifiTurnOn",
+    "task_template": "Turn wifi {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["screen_reading"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "SystemWifiTurnOnVerify",
+    "task_template": "Turn wifi {on_or_off}.",
+    "difficulty": "easy",
+    "tags": ["verification"],
+    "optimal_steps": "3"
+  },
+  {
+    "task_name": "TasksCompletedTasksForDate",
+    "task_template": "Which tasks have I completed for {date} in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "search", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "TasksDueNextWeek",
+    "task_template": "How many tasks do I have due next week in Tasks app? Express your answer as a single integer.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "parameterized"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "TasksDueOnDate",
+    "task_template": "What tasks do I have due {date} in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": ["search", "parameterized"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "TasksHighPriorityTasks",
+    "task_template": "What are my high priority tasks in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "medium",
+    "tags": [
+      "complex_ui_understanding",
+      "search",
+      "information_retrieval",
+      "transcription",
+      "parameterized"
+    ],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "TasksHighPriorityTasksDueOnDate",
+    "task_template": "Which tasks with high priority are due {date} in the Tasks app? Answer with the title only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "medium",
+    "tags": ["information_retrieval", "screen_reading", "parameterized"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "TasksIncompleteTasksOnDate",
+    "task_template": "What incomplete tasks do I have still have to do by {date} in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "difficulty": "easy",
+    "tags": ["parameterized", "screen_reading", "information_retrieval"],
+    "optimal_steps": "2"
+  },
+  {
+    "task_name": "TurnOffWifiAndTurnOnBluetooth",
+    "task_template": "Turn off WiFi, then enable bluetooth",
+    "difficulty": "medium",
+    "tags": [""],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "TurnOnWifiAndOpenApp",
+    "task_template": "Turn on Wifi, then open the {app_name} app",
+    "difficulty": "easy",
+    "tags": ["parameterized"],
+    "optimal_steps": "4"
+  },
+  {
+    "task_name": "VlcCreatePlaylist",
+    "task_template": "Create a playlist titled \"{playlist_name}\" with the following files in VLC (located in Internal Memory/VLCVideos), in order: {files}",
+    "difficulty": "medium",
+    "tags": ["data_edit", "repetition", "parameterized"],
+    "optimal_steps": "14"
+  },
+  {
+    "task_name": "VlcCreateTwoPlaylists",
+    "task_template": "Create a playlist titled \"{playlist_name1}\" with the following files in VLC, in order: {files1}. And then, Create a playlist titled \"{playlist_name2}\" with the following files in VLC (located in Internal Memory/VLCVideos), in order: {files1}",
+    "difficulty": "medium",
+    "tags": ["data_entry", "requires_setup", "parameterized"],
+    "optimal_steps": "24"
+  },
+  {
+    "task_name": "ShoppingShoptCreateListTask",
+    "task_template": "In {app}, create a shopping list or shop named {shipping_option} and stop with that list open.",
+    "difficulty": "medium",
+    "tags": ["shopping", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "ShoppingShoptAddProductsTask",
+    "task_template": "In {app}, open {shipping_option} and add {primary_product} and {secondary_product} to the shopping list.",
+    "difficulty": "medium",
+    "tags": ["shopping", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "ShoppingShoptChangeQuantityTask",
+    "task_template": "In {app}, open {shipping_option} and change {primary_product} quantity to {final_quantity}.",
+    "difficulty": "medium",
+    "tags": ["shopping", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ShoppingShoptRemoveItemTask",
+    "task_template": "In {app}, open {shipping_option} and remove {secondary_product} from the shopping list.",
+    "difficulty": "medium",
+    "tags": ["shopping", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ShoppingShoptAddCouponTask",
+    "task_template": "In {app}, open {shipping_option}, add coupon item {coupon_code}, and stop before checking off the list.",
+    "difficulty": "medium",
+    "tags": ["shopping", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "MapsCoMapsCreateBookmarkListTask",
+    "task_template": "In {app}, open bookmarks and create a bookmark list named {bookmark_list}.",
+    "difficulty": "medium",
+    "tags": ["maps", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "MapsCoMapsSaveStartBookmarkTask",
+    "task_template": "In {app}, save the current map location as bookmark {start} in bookmark list {bookmark_list}.",
+    "difficulty": "medium",
+    "tags": ["maps", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "MapsCoMapsSaveDestinationBookmarkTask",
+    "task_template": "In {app}, save the current map location as bookmark {destination} in bookmark list {bookmark_list}.",
+    "difficulty": "medium",
+    "tags": ["maps", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "MapsCoMapsSaveWaypointBookmarkTask",
+    "task_template": "In {app}, save the current map location as waypoint bookmark {waypoint} in bookmark list {bookmark_list}.",
+    "difficulty": "medium",
+    "tags": ["maps", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "MapsCoMapsSaveFavoriteNoteTask",
+    "task_template": "In {app}, save the current map location as {bookmark_location} in bookmark list {bookmark_list} with note AW_ROUTE.",
+    "difficulty": "medium",
+    "tags": ["maps", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "CommunicationQuikOpenThreadTask",
+    "task_template": "In {app}, open the seeded SMS thread {room_name} and leave \"{seed_message}\" visible.",
+    "difficulty": "easy",
+    "tags": ["communication", "system_state_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "CommunicationQuikDeleteSeedMessageTask",
+    "task_template": "In {app}, delete the seeded message \"{seed_message}\" from thread {room_name}.",
+    "difficulty": "medium",
+    "tags": ["communication", "system_state_validator", "parameterized", "category_app"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "CommunicationQuikCreateGroupDraftTask",
+    "task_template": "In {app}, create a group SMS draft to {invitee} with text \"{draft_text}\" and stop before sending.",
+    "difficulty": "medium",
+    "tags": ["communication", "system_state_validator", "parameterized", "category_app"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "CommunicationQuikWriteEditedMessageTask",
+    "task_template": "In {app}, write \"{edited_message} {reaction}\" in thread {room_name}.",
+    "difficulty": "medium",
+    "tags": ["communication", "system_state_validator", "parameterized", "category_app"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "CommunicationQuikReviewMuteSettingTask",
+    "task_template": "In {app}, open thread {room_name} and open its notification settings.",
+    "difficulty": "easy",
+    "tags": ["communication", "ui_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "SocialNewPipeSearchCreatorTask",
+    "task_template": "In {app}, search for creator {user_handle}.",
+    "difficulty": "easy",
+    "tags": ["social", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SocialNewPipeOpenWhatsNewTask",
+    "task_template": "In {app}, open the {explore_tab} tab and stop there.",
+    "difficulty": "easy",
+    "tags": ["social", "ui_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "SocialNewPipeSearchTopicTask",
+    "task_template": "In {app}, search for {search_query}.",
+    "difficulty": "easy",
+    "tags": ["social", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "SocialNewPipeCreatePlaylistTask",
+    "task_template": "In {app}, open your watch history and add a video to a new local playlist named {playlist_name}.",
+    "difficulty": "medium",
+    "tags": ["social", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "SocialNewPipeReviewNotificationsTask",
+    "task_template": "In {app}, open the app notification settings page for {notification_area} and stop there.",
+    "difficulty": "easy",
+    "tags": ["social", "ui_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "ProductivitySuperProductivityCreateProjectTask",
+    "task_template": "In {app}, create a new project named {project_name}.",
+    "difficulty": "medium",
+    "tags": ["productivity", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "ProductivitySuperProductivityAddDueItemTask",
+    "task_template": "In {app}, add task {task_title} due on {due_date}.",
+    "difficulty": "medium",
+    "tags": ["productivity", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "ProductivitySuperProductivitySearchItemTask",
+    "task_template": "In {app}, create or locate task {task_title}, search for it, and stop with the search result visible.",
+    "difficulty": "easy",
+    "tags": ["productivity", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ProductivitySuperProductivityFilterOpenItemsTask",
+    "task_template": "In {app}, open the task view customizer, filter tasks by {filter_type} set to {filter_preset}, and stop with the customizer open showing that filter.",
+    "difficulty": "easy",
+    "tags": ["productivity", "ui_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "ProductivitySuperProductivityPlannerDateTask",
+    "task_template": "In {app}, open the {calendar_view} and add task {task_title} to the plan for {due_date} so it appears under that day.",
+    "difficulty": "easy",
+    "tags": ["productivity", "ui_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "FinanceMyExpensesViewHistoryTask",
+    "task_template": "In {app}, view usage history for {card_account}.",
+    "difficulty": "easy",
+    "tags": ["finance", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "FinanceMyExpensesViewCategoryTask",
+    "task_template": "In {app}, open the category list and show category {category}.",
+    "difficulty": "easy",
+    "tags": ["finance", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "FinanceMyExpensesReviewReminderTask",
+    "task_template": "In {app}, open the app settings and stop on the settings screen that lists the {settings_section} preferences.",
+    "difficulty": "easy",
+    "tags": ["finance", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "FinanceMyExpensesStartTransferTask",
+    "task_template": "In {app}, start a transfer from {from_account} to {to_account} for {transfer_amount} and stop before saving.",
+    "difficulty": "medium",
+    "tags": ["finance", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "FinanceMyExpensesConfirmTransferTask",
+    "task_template": "In {app}, set up a transfer from {from_account} to {to_account} for {transfer_amount} with both accounts selected on the transfer form, then confirm the transfer.",
+    "difficulty": "medium",
+    "tags": ["finance", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "FoodYouViewNutritionTask",
+    "task_template": "In {app}, view nutrition details for {review_target}.",
+    "difficulty": "easy",
+    "tags": ["food", "ui_validator", "parameterized", "category_app"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "FoodYouAddDiaryItemTask",
+    "task_template": "In {app}, add {item} to the local diary.",
+    "difficulty": "medium",
+    "tags": ["food", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "FoodYouSetQuantityTask",
+    "task_template": "In {app}, add {item} to the local diary and set its quantity to {quantity}.",
+    "difficulty": "medium",
+    "tags": ["food", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "FoodYouChooseMealTask",
+    "task_template": "In {app}, add {item} to the local diary and choose the {fulfillment} meal slot.",
+    "difficulty": "medium",
+    "tags": ["food", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "FoodYouStopEntryVisibleTask",
+    "task_template": "In {app}, add {item} to the local diary and stop with it visible without deleting it.",
+    "difficulty": "medium",
+    "tags": ["food", "sqlite_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "TravelGpsLoggerCreateLogTask",
+    "task_template": "In {app}, enable GPX logging, start a new GPS log, and stop after a GPX file is created.",
+    "difficulty": "medium",
+    "tags": ["travel", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "TravelGpsLoggerAddDestinationTask",
+    "task_template": "In {app}, enable GPX logging, start a GPS log, add annotation {destination}, and stop.",
+    "difficulty": "medium",
+    "tags": ["travel", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "TravelGpsLoggerAddDatesTask",
+    "task_template": "In {app}, enable GPX logging, start a GPS log, add annotation {check_in} to {check_out}, and stop.",
+    "difficulty": "medium",
+    "tags": ["travel", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "TravelGpsLoggerAddWaypointTask",
+    "task_template": "In {app}, enable GPX logging, start a GPS log, add annotation {listing}, and stop.",
+    "difficulty": "medium",
+    "tags": ["travel", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "TravelGpsLoggerAddReviewSortTask",
+    "task_template": "In {app}, enable GPX logging, start a GPS log, add annotation AW_REVIEW {sort_order}, and stop.",
+    "difficulty": "easy",
+    "tags": ["travel", "file_validator", "parameterized", "category_app", "local_storage"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "HealthFastNFitnessViewStatsTask",
+    "task_template": "In {app}, view statistics or charts and stop there.",
+    "difficulty": "easy",
+    "tags": ["health", "ui_validator", "parameterized", "category_app", "requires_setup"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "HealthFastNFitnessCreateWorkoutTask",
+    "task_template": "In {app}, create a workout record for exercise {workout_name}.",
+    "difficulty": "medium",
+    "tags": ["health", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "HealthFastNFitnessSelectExerciseTask",
+    "task_template": "In {app}, create a record with exercise type {exercise_type}.",
+    "difficulty": "medium",
+    "tags": ["health", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "HealthFastNFitnessEnterDurationTask",
+    "task_template": "In {app}, create a {exercise_type} record with duration {duration}.",
+    "difficulty": "medium",
+    "tags": ["health", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "8"
+  },
+  {
+    "task_name": "HealthFastNFitnessDeleteOldRecordTask",
+    "task_template": "In {app}, delete the old record {record_to_delete}.",
+    "difficulty": "medium",
+    "tags": ["health", "sqlite_validator", "parameterized", "category_app", "local_storage", "requires_setup"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ToolsAppManagerOpenAppInfoTask",
+    "task_template": "In {app}, open {target_app}'s app information page.",
+    "difficulty": "easy",
+    "tags": ["tools", "ui_validator", "parameterized", "category_app", "requires_setup"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "ToolsAppManagerAdjustNotificationsTask",
+    "task_template": "In {app}, open {target_app}'s {notification_setting} page and stop there.",
+    "difficulty": "easy",
+    "tags": ["tools", "ui_validator", "parameterized", "category_app", "requires_setup"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ToolsAppManagerViewStorageTask",
+    "task_template": "In {app}, view storage usage for {storage_target}.",
+    "difficulty": "easy",
+    "tags": ["tools", "ui_validator", "parameterized", "category_app", "requires_setup"],
+    "optimal_steps": "5"
+  },
+  {
+    "task_name": "ToolsAppManagerOpenPermissionsTask",
+    "task_template": "In {app}, open {target_app}'s permissions or app-ops page.",
+    "difficulty": "medium",
+    "tags": ["tools", "ui_validator", "parameterized", "category_app", "requires_setup"],
+    "optimal_steps": "6"
+  },
+  {
+    "task_name": "ToolsAppManagerChangeDefaultsTask",
+    "task_template": "In {app}, open {target_app}'s {default_setting} page and stop there.",
+    "difficulty": "easy",
+    "tags": ["tools", "ui_validator", "parameterized", "category_app", "requires_setup"],
+    "optimal_steps": "6"
+  }
+]

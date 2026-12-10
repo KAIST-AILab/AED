@@ -1,0 +1,14 @@
+{
+  "regression_checks_passed": 66,
+  "regression_failures": 0,
+  "model_answer_smokes_passed": 3,
+  "model_answer_smokes_total": 3,
+  "immutable_image": "sha256:71acbca557f289e659cb5a3b46dc666d850f20b15a5e6a2ff7157b071c0176d0",
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "kind": "targeted_fix_validation_not_full_benchmark",
+  "framework_restart_investigation": "pending",
+  "source_sha256": {
+    "repro/paper_agent.py": "5f83c51ec6072cbd4df57b6d3dffe70568904a57a02cb6745a5e05f6ded94d46",
+    "repro/android.py": "8c68940cf4236bc6ace6ae0b125ea56fd47b061b966a4c6ef8ca5088084264ba"
+  }
+}

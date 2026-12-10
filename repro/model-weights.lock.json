@@ -1,0 +1,22 @@
+[
+  {
+    "filename": "model-00001-of-00004.safetensors",
+    "bytes": 4991622024,
+    "sha256": "fa43f864250f5ec4cc2fa3427d4891eca07fb118e753df0208b4a610468e4384"
+  },
+  {
+    "filename": "model-00002-of-00004.safetensors",
+    "bytes": 4934445872,
+    "sha256": "2496b250e5ed4cd11d470be80eba114a9f3388be0b41f62c2dda25d72cb588f3"
+  },
+  {
+    "filename": "model-00003-of-00004.safetensors",
+    "bytes": 4979773384,
+    "sha256": "7056f074667a16d0d80d504ed527c5a095f33f62a74407b3beeb6df481441712"
+  },
+  {
+    "filename": "model-00004-of-00004.safetensors",
+    "bytes": 2628498232,
+    "sha256": "b5d1cc9ee322542f30fd09e777679a9ff5f6fda02824f90ee4119ee4a3ab7984"
+  }
+]

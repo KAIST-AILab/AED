@@ -1,0 +1,12 @@
+[
+  {
+    "goal": "Create a new contact for Hugo Pereira. Their number is +13920741751.",
+    "task_template": "ContactsAddContact",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 10,
+    "run_time": 81.58071374893188,
+    "exception_info": null,
+    "aux_data": null
+  }
+]

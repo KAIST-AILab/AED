@@ -1,0 +1,6 @@
+<tool_call>
+{"name": "mobile_use", "arguments": {"action": "open_app", "app_name": "Browser"}}
+</tool_call>
+
+[Action] JSONAction(action_type='open_app', app_name='Browser')
+ERROR:absl:Failed to execute ADB command (try 1 of 3): [adb -P 5037 -s emulator-5554 shell monkey -p Browser 1]

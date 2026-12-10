@@ -1,0 +1,28 @@
+ARG APPGEN_EVAL_IMAGE=appgen-aaai27:local
+FROM ${APPGEN_EVAL_IMAGE} AS sdk
+RUN mkdir -p /root/.android/avd \
+    && echo no | avdmanager create avd --name AAAI27 --device pixel_6 \
+       --package 'system-images;android-33;google_apis;x86_64'
+
+# Keep the Android device in its own image; no host SDK is mounted.
+# The launcher fixes its file-descriptor limit to prevent emulator boot stalls.
+FROM rockylinux:9@sha256:03303863808e9cd79f0c58c833db3e5f9cde9f2abe16804a267b05dc54af86e4
+RUN dnf install -y --allowerasing \
+      libX11 libXext libXdamage libXfixes libXcomposite libXcursor libXi \
+      libXrender libXrandr libXtst libxkbcommon libxshmfence \
+      mesa-libgbm libdrm alsa-lib nss pulseaudio-libs dbus-libs \
+      fontconfig freetype zlib procps-ng \
+    && dnf clean all
+ENV ANDROID_HOME=/opt/android ANDROID_SDK_ROOT=/opt/android \
+    ANDROID_EMULATOR_USE_SYSTEM_LIBS=0 \
+    PATH=/opt/android/platform-tools:/opt/android/emulator:$PATH
+COPY --from=sdk /opt/android/emulator /opt/android/emulator
+COPY --from=sdk /opt/android/platform-tools /opt/android/platform-tools
+COPY --from=sdk /opt/android/system-images /opt/android/system-images
+COPY --from=sdk /root/.android/avd /opt/avd-template
+COPY repro/emulator.sh /opt/repro/emulator.sh
+RUN dnf install -y libX11-xcb && dnf clean all \
+    && rpm -qa | sort > /opt/repro/system-packages.txt
+HEALTHCHECK --interval=5s --timeout=5s --start-period=900s \
+    CMD test -f /tmp/emulator-ready && adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1
+ENTRYPOINT ["bash", "/opt/repro/emulator.sh"]

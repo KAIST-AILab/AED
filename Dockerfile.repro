@@ -1,0 +1,61 @@
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 AS runtime
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    HF_HOME=/cache/huggingface HF_HUB_DISABLE_IMPLICIT_TOKEN=1 \
+    TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4 \
+    NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    ANDROID_HOME=/opt/android ANDROID_SDK_ROOT=/opt/android \
+    JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+    PYTHONPATH=/opt/android_world:/app
+ENV PATH="/opt/android/platform-tools:/opt/android/emulator:/opt/android/cmdline-tools/latest/bin:${PATH}"
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl git unzip openjdk-17-jre-headless sqlite3 aapt \
+    libgl1 libegl1 libxkbcommon0 libnss3 libasound2 libpulse0 libxcomposite1 \
+    libxcursor1 libxi6 libxtst6 libxrandr2 libxdamage1 libgbm1 libglib2.0-0 \
+    libdbus-1-3 libfontconfig1 libfreetype6 procps \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY repro/bootstrap.lock /app/repro/bootstrap.lock
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install --timeout 120 --retries 10 --require-hashes -r repro/bootstrap.lock
+COPY repro/requirements.lock /app/repro/requirements.lock
+RUN --mount=type=cache,id=appgen-aaai27-uv,target=/root/.cache/uv \
+    UV_HTTP_TIMEOUT=120 UV_HTTP_RETRIES=10 UV_CONCURRENT_DOWNLOADS=8 \
+    uv pip install --system --require-hashes --link-mode=copy -r repro/requirements.lock \
+    && python -m pip check
+FROM runtime AS release
+COPY repro/__init__.py repro/fetch.py repro/sdk.lock.json \
+    repro/apks.lock.json repro/android-world-assets.lock.json /app/repro/
+COPY .repro/downloads/*.zip .repro/downloads/android-world.tar.gz /tmp/sdk/
+RUN python -m repro.fetch repro/sdk.lock.json /tmp/sdk \
+    && mkdir -p /opt/android/cmdline-tools /opt/android/system-images/android-33/google_apis /opt/android_world \
+    && unzip -q /tmp/sdk/commandlinetools.zip -d /opt/android/cmdline-tools \
+    && mv /opt/android/cmdline-tools/cmdline-tools /opt/android/cmdline-tools/latest \
+    && unzip -q /tmp/sdk/emulator.zip -d /opt/android \
+    && unzip -q /tmp/sdk/platform-tools.zip -d /opt/android \
+    && unzip -q /tmp/sdk/system-image.zip -d /opt/android/system-images/android-33/google_apis \
+    && tar -xzf /tmp/sdk/android-world.tar.gz --strip-components=1 -C /opt/android_world \
+    && rm -rf /tmp/sdk
+COPY .repro/assets/apks /app/third_party_apks
+COPY .repro/assets/android-world /opt/android-world-assets
+RUN python -m repro.fetch repro/apks.lock.json /app/third_party_apks \
+    && python -m repro.fetch repro/android-world-assets.lock.json /opt/android-world-assets
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+COPY benchmark/android_world /opt/android_world/android_world
+COPY benchmark/LICENSE-APACHE-2.0 /opt/android_world/LICENSE-APPGEN-OVERLAY
+COPY eval /app/eval
+COPY prompts /app/prompts
+COPY data /app/data
+COPY scripts/setup_aw_category_emulator.sh scripts/stage_aw_category_snapshots.sh /app/scripts/
+COPY repro /app/repro
+COPY .repro/assets/comaps /opt/comaps-assets
+ENV PYTHONPATH=/app/repro/paper_runtime:/opt/android_world:/app PYTHONUTF8=1
+RUN python -m repro.sdk_metadata /opt/android \
+    && python -m repro.fetch repro/comaps-assets.lock.json /opt/comaps-assets \
+    && mkdir -p /opt/repro \
+    && python -m pip freeze > /opt/repro/python-packages.txt \
+    && dpkg-query -W > /opt/repro/system-packages.txt \
+    && python -c 'from transformers import Qwen3VLForConditionalGeneration; from android_world import registry; print("Evaluation imports OK")'
+ENTRYPOINT ["bash", "/app/repro/entrypoint.sh"]
+CMD ["help"]

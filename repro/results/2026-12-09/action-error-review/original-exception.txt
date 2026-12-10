@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/android_env/components/adb_controller.py", line 122, in execute_command
+    cmd_output = subprocess.check_output(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/android/platform-tools/adb', '-P', '5037', '-s', 'emulator-5554', 'shell', 'monkey', '-p', 'Browser', '1']' returned non-zero exit status 252.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/repro/paper_runtime/android_world/suite_utils.py", line 281, in _run_task
+    interaction_results = run_episode(task)
+                          ^^^^^^^^^^^^^^^^^
+  File "/app/repro/paper_runtime/android_world/suite_utils.py", line 501, in run_episode
+    return episode_runner.run_episode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/repro/paper_runtime/android_world/episode_runner.py", line 81, in run_episode
+    result = agent.step(goal)
+             ^^^^^^^^^^^^^^^^
+  File "/app/repro/paper_agent.py", line 53, in step
+    result = super().step(goal)
+             ^^^^^^^^^^^^^^^^^^
+  File "/app/repro/paper_runtime/qwen3vl/adapters/android_world.py", line 2618, in step
+    self.env.execute_action(json_act)
+  File "/app/repro/paper_agent.py", line 42, in execute_action
+    return actuation.execute_adb_action(action, state.ui_elements,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/repro/paper_runtime/android_world/env/actuation.py", line 196, in execute_adb_action
+    adb_utils.launch_app(app_name, env)
+  File "/app/repro/paper_runtime/android_world/env/adb_utils.py", line 725, in launch_app
+    response = issue_generic_request(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/repro/paper_runtime/android_world/env/adb_utils.py", line 599, in issue_generic_request
+    response = env.execute_adb_call(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/repro/android.py", line 65, in execute_adb_call
+    response = self.controller.execute_adb_call(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/repro/android.py", line 56, in execute_adb_call
+    return check_adb_response(request, self._env.execute_adb_call(request))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/android_env/environment.py", line 150, in execute_adb_call
+    return self._coordinator.execute_adb_call(call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/android_env/components/coordinator.py", line 180, in execute_adb_call
+    return self._adb_call_parser.parse(call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/android_env/components/adb_call_parser.py", line 111, in parse
+    return self._handlers[command_type](request, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/android_env/components/adb_call_parser.py", line 765, in _handle_generic
+    response, command_output = self._execute_command(
+                               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/android_env/components/adb_call_parser.py", line 81, in _execute_command
+    command_output = self._adb_controller.execute_command(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/android_env/components/adb_controller.py", line 147, in execute_command
+    raise errors.AdbControllerError(
+android_env.components.errors.AdbControllerError: Error executing adb command: [adb -P 5037 -s emulator-5554 shell monkey -p Browser 1]
+Caused by: Command '['/opt/android/platform-tools/adb', '-P', '5037', '-s', 'emulator-5554', 'shell', 'monkey', '-p', 'Browser', '1']' returned non-zero exit status 252.
+adb stdout: [b'  bash arg: -p\n  bash arg: Browser\n  bash arg: 1\nargs: [-p, Browser, 1]\n arg: "-p"\n arg: "Browser"\n arg: "1"\ndata="Browser"\n** No activities found to run, monkey aborted.\n']
+adb stderr: [None]

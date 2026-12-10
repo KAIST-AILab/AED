@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "source_revision": "df9691efca8665af093fdcb3b014743e359119ac",
+  "model": {
+    "repo": "luca0621/appgen-qwen3-uedgrpo-ngc-amex-pbrs-v32r12-step100",
+    "revision": "58be2eec39b1f31291347b9153e55d7ccec91b5d",
+    "prompt_sha256": "59ac91119c8b6f2aa92395b6a8507f5a6a82e407799b5104a7d3b82368f8caba"
+  },
+  "android_world_revision": "d9c569f764b3a5629321858de03ff653d0f24056",
+  "static_protocol": {
+    "implementation": "eval/eval_*_aw.py",
+    "prompt": "checkpoint appgen_system_prompt.txt",
+    "guided": false,
+    "coordinate_denominator": 1000,
+    "max_new_tokens": 220,
+    "pixel_budget": 2629536,
+    "note": "Existing evaluators preserved. Paper-score equivalence must be established by completed reruns; MoTIF uses the existing point-in-box metric and includes unscoreable rows in its denominator."
+  },
+  "category_protocol": {
+    "task_generation_seed": 30,
+    "task_combinations": 1,
+    "tasks": 50,
+    "repetitions": 3,
+    "screen": [
+      1080,
+      2400
+    ],
+    "paper_mean_percent": 53.3,
+    "paper_standard_deviation_percent": 4.2,
+    "run_seeds": [
+      30,
+      31,
+      32
+    ],
+    "fixed_task_reference_seed": 30,
+    "adapter": "paper_runtime/qwen3vl/adapters/android_world.py",
+    "max_new_tokens": 4096,
+    "max_pixels": 2629536,
+    "coordinate_denominator": 999,
+    "start_on_home_screen": true,
+    "historical_source_verified": true
+  },
+  "static_suites": {
+    "screenspot": {
+      "repo": "rootsautomation/ScreenSpot",
+      "revision": "0be08781e2e188582f6131625ae1598d443b4d5d",
+      "split": "test",
+      "rows": 1272,
+      "paper_percent": 90.49,
+      "data_files": [
+        "data/test-00000-of-00003.parquet",
+        "data/test-00001-of-00003.parquet",
+        "data/test-00002-of-00003.parquet"
+      ]
+    },
+    "screenspot_v2": {
+      "repo": "HongxinLi/ScreenSpot_v2",
+      "revision": "7386eb340a78e29c44add97a5958915864e7f3af",
+      "split": "test",
+      "rows": 1272,
+      "paper_percent": 93.78,
+      "data_files": [
+        "data/test-00000-of-00002.parquet",
+        "data/test-00001-of-00002.parquet"
+      ]
+    },
+    "funcpred": {
+      "repo": "AutoGUI/AutoGUI-v1-test",
+      "revision": "784da8db3be87f0bd47b381312c9f5d0726174ff",
+      "split": "test",
+      "rows": 2000,
+      "paper_percent": 62.8,
+      "data_files": [
+        "data/test-00000-of-00001.parquet"
+      ]
+    },
+    "refexp": {
+      "repo": "ivelin/ui_refexp_saved",
+      "revision": "38a258997cb5e6dd9b973534d3f860e76a6936a5",
+      "split": "test",
+      "rows": 565,
+      "paper_percent": 89.03,
+      "data_files": [
+        "data/test-00000-of-00001-a2fe3076871b576d.parquet"
+      ]
+    },
+    "vwb_ag": {
+      "repo": "HongxinLi/VWB-AG",
+      "revision": "ac9350b15805fcd358715a35d351fc639c5f786c",
+      "split": "test",
+      "rows": 103,
+      "paper_percent": 83.5,
+      "data_files": [
+        "data/test-00000-of-00001.parquet"
+      ]
+    },
+    "vwb_eg": {
+      "repo": "HongxinLi/VWB-EG",
+      "revision": "622bce833d84f27dc9a5ebbb1200bcaffb5ef16b",
+      "split": "test",
+      "rows": 413,
+      "paper_percent": 91.04,
+      "data_files": [
+        "data/test-00000-of-00001.parquet"
+      ]
+    },
+    "motif": {
+      "repo": "HongxinLi/MOTIF-EVAL",
+      "revision": "e4b9c8ceb2cfebc9f4357370f0164a308ab61ccb",
+      "split": "test_au_tu",
+      "rows": 1344,
+      "scoreable_rows": 1265,
+      "paper_percent": 82.83,
+      "data_files": [
+        "data/test_au_tu-00000-of-00003.parquet",
+        "data/test_au_tu-00001-of-00003.parquet",
+        "data/test_au_tu-00002-of-00003.parquet"
+      ]
+    }
+  },
+  "android_world_protocol": {
+    "tasks": 116,
+    "task_generation_seed": 30,
+    "task_combinations": 1,
+    "paper_percent": 48.71,
+    "historical_run_config_verified": false,
+    "adapter": "paper_runtime/qwen3vl/adapters/android_world.py",
+    "max_new_tokens": 4096,
+    "max_pixels": 2629536,
+    "coordinate_denominator": 999
+  },
+  "replication": {
+    "runs_per_benchmark": 3,
+    "aggregation": "arithmetic mean of three full-run percentages",
+    "uncertainty": "sample standard deviation (ddof=1)",
+    "static": "same dataset revisions, inputs, and greedy decoding",
+    "android_world": "same task-generation seed 30 in fresh devices; all seeded task arguments identical, with the native MarkorCreateFolder wall-clock folder name retained and explicitly reported per run",
+    "category": "archived seeds 30, 31, 32; fixed semantic task arguments"
+  },
+  "android_environment": {
+    "api": 33,
+    "system_image_revision": 17,
+    "emulator_revision": "36.5.11",
+    "avd_profile": "pixel_6",
+    "screen": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "ram_mb": 2048,
+    "cores": 4,
+    "renderer": "lavapipe",
+    "acceleration": "KVM",
+    "file_descriptor_limit": 65536,
+    "private_tmpfs_gib": 8,
+    "host_ports_published": false,
+    "startup_attempts": 3,
+    "startup_timeout_seconds_per_attempt": 930
+  }
+}

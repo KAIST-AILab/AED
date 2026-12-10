@@ -1,0 +1,13 @@
+[
+  {
+    "task": "RecipeDeleteMultipleRecipesWithConstraint",
+    "task_generation_seed": 30,
+    "task_params_seed": 3296470235,
+    "ingredient": "black garlic",
+    "target_rows": 0,
+    "noise_rows": 29,
+    "baseline_validator_value": 1.0,
+    "explanation": "The archived task generator reduces its target count to zero when no recipes match the chosen ingredient. With seed 30 it chooses black garlic and supplies zero targets plus 29 noise recipes. The native deletion validator therefore starts satisfied. This is recorded as a benchmark-generation property; no task, seed, validator, or denominator is changed.",
+    "source": "repro/paper_runtime/android_world/task_evals/single/recipe.py"
+  }
+]

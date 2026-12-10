@@ -1,0 +1,81 @@
+{
+  "kind": "environment_audit_not_model_evaluation",
+  "status": "passed",
+  "passes": 2,
+  "task_templates": 116,
+  "checks": 232,
+  "failures": 0,
+  "nonzero_baseline_validators": [
+    {
+      "task": "RecipeDeleteMultipleRecipesWithConstraint",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBluetoothTurnOffVerify",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBluetoothTurnOnVerify",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBrightnessMaxVerify",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBrightnessMinVerify",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemWifiTurnOffVerify",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemWifiTurnOnVerify",
+      "audit_pass": 1,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "RecipeDeleteMultipleRecipesWithConstraint",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBluetoothTurnOffVerify",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBluetoothTurnOnVerify",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBrightnessMaxVerify",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemBrightnessMinVerify",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemWifiTurnOffVerify",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    },
+    {
+      "task": "SystemWifiTurnOnVerify",
+      "audit_pass": 2,
+      "baseline_validator_value": 1.0
+    }
+  ],
+  "finished": "2026-12-09T04:06:44.124396+00:00"
+}

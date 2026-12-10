@@ -1,0 +1,12 @@
+{
+  "ShoppingShoptCreateListTask": [
+    {
+      "goal": "In Shopt, create a shopping list or shop named AW Express Delivery and stop with that list open.",
+      "params": {
+        "app": "Shopt",
+        "shipping_option": "AW Express Delivery",
+        "seed": 2228138921
+      }
+    }
+  ]
+}

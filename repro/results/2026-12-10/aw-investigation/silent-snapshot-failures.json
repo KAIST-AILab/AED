@@ -1,0 +1,322 @@
+{
+  "findings": [
+    {
+      "session": "appgen-aaai27-android-world-20261209-131405",
+      "native_result_exceptions": 0,
+      "snapshot_warning_count": 0,
+      "affected_tasks": {},
+      "events": [],
+      "setup_warnings": [
+        "WARNING:absl:Failed to automatically setup app contacts: Target text \"Don't allow\" not found.."
+      ]
+    },
+    {
+      "session": "appgen-aaai27-android-world-20261209-153149",
+      "native_result_exceptions": 0,
+      "snapshot_warning_count": 0,
+      "affected_tasks": {},
+      "events": [],
+      "setup_warnings": [
+        "WARNING:absl:Failed to automatically setup app contacts: Target text \"Don't allow\" not found.."
+      ]
+    },
+    {
+      "session": "appgen-aaai27-android-world-20261209-180503",
+      "native_result_exceptions": 0,
+      "snapshot_warning_count": 51,
+      "affected_tasks": {
+        "SystemBrightnessMaxVerify": 1,
+        "SystemBrightnessMin": 2,
+        "SystemBrightnessMinVerify": 2,
+        "SystemWifiTurnOff": 2,
+        "SystemWifiTurnOffVerify": 2,
+        "SystemWifiTurnOn": 2,
+        "SystemWifiTurnOnVerify": 2,
+        "TasksCompletedTasksForDate": 2,
+        "TasksDueNextWeek": 2,
+        "TasksDueOnDate": 2,
+        "TasksHighPriorityTasks": 2,
+        "TasksHighPriorityTasksDueOnDate": 2,
+        "TasksIncompleteTasksOnDate": 2,
+        "TurnOffWifiAndTurnOnBluetooth": 6,
+        "TurnOnWifiAndOpenApp": 14,
+        "VlcCreatePlaylist": 2,
+        "VlcCreateTwoPlaylists": 4
+      },
+      "events": [
+        {
+          "line": 21626,
+          "task": "SystemBrightnessMaxVerify",
+          "text": "ERROR:absl:    b'cmd: Failure calling service settings: Broken pipe (32)'"
+        },
+        {
+          "line": 21639,
+          "task": "SystemBrightnessMaxVerify",
+          "text": "Could not get a11y tree (attempt 1/3). Reconnecting to Android, reinitializing AndroidEnv, and restarting a11y forwarding."
+        },
+        {
+          "line": 21693,
+          "task": "SystemBrightnessMaxVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 21822,
+          "task": "SystemBrightnessMin",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 21933,
+          "task": "SystemBrightnessMin",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22063,
+          "task": "SystemBrightnessMinVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22109,
+          "task": "SystemBrightnessMinVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22479,
+          "task": "SystemWifiTurnOff",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22535,
+          "task": "SystemWifiTurnOff",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22668,
+          "task": "SystemWifiTurnOffVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22714,
+          "task": "SystemWifiTurnOffVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22848,
+          "task": "SystemWifiTurnOn",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 22905,
+          "task": "SystemWifiTurnOn",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 23040,
+          "task": "SystemWifiTurnOnVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 23087,
+          "task": "SystemWifiTurnOnVerify",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 23223,
+          "task": "TasksCompletedTasksForDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23280,
+          "task": "TasksCompletedTasksForDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23417,
+          "task": "TasksDueNextWeek",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23484,
+          "task": "TasksDueNextWeek",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23622,
+          "task": "TasksDueOnDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23669,
+          "task": "TasksDueOnDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23808,
+          "task": "TasksHighPriorityTasks",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23856,
+          "task": "TasksHighPriorityTasks",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 23996,
+          "task": "TasksHighPriorityTasksDueOnDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 24063,
+          "task": "TasksHighPriorityTasksDueOnDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 24204,
+          "task": "TasksIncompleteTasksOnDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 24251,
+          "task": "TasksIncompleteTasksOnDate",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.tasks."
+        },
+        {
+          "line": 24393,
+          "task": "TurnOffWifiAndTurnOnBluetooth",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24394,
+          "task": "TurnOffWifiAndTurnOnBluetooth",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24395,
+          "task": "TurnOffWifiAndTurnOnBluetooth",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24511,
+          "task": "TurnOffWifiAndTurnOnBluetooth",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24512,
+          "task": "TurnOffWifiAndTurnOnBluetooth",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24513,
+          "task": "TurnOffWifiAndTurnOnBluetooth",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24656,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24657,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24658,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.camera2."
+        },
+        {
+          "line": 24659,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.google.android.deskclock."
+        },
+        {
+          "line": 24660,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.google.android.contacts."
+        },
+        {
+          "line": 24661,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24664,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.google.android.dialer."
+        },
+        {
+          "line": 24740,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24741,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.camera2."
+        },
+        {
+          "line": 24742,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.google.android.deskclock."
+        },
+        {
+          "line": 24743,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.google.android.contacts."
+        },
+        {
+          "line": 24744,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24745,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.google.android.dialer."
+        },
+        {
+          "line": 24746,
+          "task": "TurnOnWifiAndOpenApp",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/com.android.settings."
+        },
+        {
+          "line": 24890,
+          "task": "VlcCreatePlaylist",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.videolan.vlc."
+        },
+        {
+          "line": 25196,
+          "task": "VlcCreatePlaylist",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.videolan.vlc."
+        },
+        {
+          "line": 25341,
+          "task": "VlcCreateTwoPlaylists",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.videolan.vlc."
+        },
+        {
+          "line": 25342,
+          "task": "VlcCreateTwoPlaylists",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.videolan.vlc."
+        },
+        {
+          "line": 25622,
+          "task": "VlcCreateTwoPlaylists",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.videolan.vlc."
+        },
+        {
+          "line": 25623,
+          "task": "VlcCreateTwoPlaylists",
+          "text": "WARNING:absl:Skipping app snapshot loading : Snapshot not found in /data/data/android_world/snapshots/org.videolan.vlc."
+        }
+      ],
+      "setup_warnings": [
+        "WARNING:absl:Failed to automatically setup app contacts: Target text \"Don't allow\" not found.."
+      ]
+    }
+  ],
+  "explanation": "Snapshot restore failures are swallowed as RuntimeError by frozen TaskEval, leaving exception_info null. The directory-missing messages may mean actual deletion or inaccessible paths after reconnect; live probe must distinguish.",
+  "first_bad_screenshot": ".repro/jobs/appgen-aaai27-android-world-20261209-180503/results/evaluation/screenshots/099_001.png",
+  "first_bad_screenshot_content": "An unexpected error occurred; Restart app; Error details",
+  "audit_limit": "audit_suite resets to task home screen and checks only nonempty accessibility, image shape and callable baseline validator; it does not execute a known-correct solution or validate answer transport"
+}

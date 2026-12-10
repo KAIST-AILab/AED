@@ -1,0 +1,38 @@
+{
+  "NotesIsTodo": [
+    {
+      "goal": "Is the note titled 'To-Do List' in the Joplin app marked as a todo item? Respond with either 'True' if it is a todo or 'False' if not.",
+      "params": {
+        "title": "To-Do List",
+        "is_todo": "True",
+        "body": "Call mom to wish her a happy birthday.",
+        "folder": "Finance",
+        "seed": 2511191301
+      }
+    }
+  ],
+  "NotesMeetingAttendeeCount": [
+    {
+      "goal": "How many attendees were present in the meeting titled 'Employee Performance Evaluation' in the Joplin app? Express your answer as just a single number.",
+      "params": {
+        "title": "Employee Performance Evaluation",
+        "attendee_count": "25",
+        "body": "Meeting Follow-up:\n- Review action items from previous meeting\n- Assign new tasks\n- Confirm deadlines\n- {attendee_count} individuals were present\n",
+        "seed": 1619313862
+      }
+    }
+  ],
+  "TasksHighPriorityTasks": [
+    {
+      "goal": "What are my high priority tasks in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+      "params": {
+        "task_title": "Call client for follow-up",
+        "notes": "Schedule follow-up meeting.",
+        "due_date": "October 17 2023",
+        "time": "4pm",
+        "hide_until_date": "October 14 2023",
+        "seed": 521701125
+      }
+    }
+  ]
+}

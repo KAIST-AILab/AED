@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "checkpoint_pre_tokenizer_unchanged": true,
+  "encoded_samples_match": 3,
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "warning_reason": "Transformers 4.57.3 skips its non-Mistral model guard for local configs with transformers_version 4.57.3; no Mistral patch is applied."
+}

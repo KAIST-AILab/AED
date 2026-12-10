@@ -1,0 +1,66 @@
+{
+  "completed_runs": 3,
+  "tasks_per_run": 50,
+  "run_task_seeds": [
+    30,
+    31,
+    32
+  ],
+  "fixed_task_reference_seed": 30,
+  "contract": {
+    "model_repo": "luca0621/appgen-qwen3-uedgrpo-ngc-amex-pbrs-v32r12-step100",
+    "model_revision": "58be2eec39b1f31291347b9153e55d7ccec91b5d",
+    "script_sha256": "34543373d158318d4755b0a1424ba82c25214b7f5aaf324cef3eaa06bde948ab",
+    "adapter_sha256": "f43dd9f1c9ea258223090dfe880f92ad26be42cb5f035534101e0a4849e0090c",
+    "suite": "category",
+    "decoding": "greedy",
+    "dtype": "bfloat16",
+    "max_new_tokens": 4096,
+    "max_pixels": 2629536,
+    "history": "archived_thought_and_executed_action",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.3",
+      "Pillow": "11.3.0",
+      "android-env": "1.2.3"
+    },
+    "asset_locks": {
+      "sdk.lock.json": "f74ba4db9e7f8f0b75502f83edd3b23cd6f9ec29ff2c095153a99790be6e66f7",
+      "apks.lock.json": "91eee6a846fa62561c81484a88c2000fefcd1cc1ed4ee0051a9347ea51e2333a",
+      "android-world-assets.lock.json": "df591c79c12940aed159bb81751296181bd5370338d0abe9f3def1d234c46876",
+      "comaps-assets.lock.json": "632f726ebd93cf651e424015fec1aad6c281cf91dc171d85bcccee1213415c76"
+    },
+    "provision_sha256": "dc97406b2074eab839448b1ae693c517514f5b6d4c8664a29ffd4778260b027a",
+    "device_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26"
+  },
+  "run_success_percent": [
+    52.0,
+    50.0,
+    44.0
+  ],
+  "mean_success_percent": 48.666666666666664,
+  "sample_standard_deviation_percent": 4.163331998932265,
+  "standard_deviation_ddof": 1,
+  "category_success_percent": {
+    "Communication": 46.666666666666664,
+    "Finance": 40.0,
+    "Food & Drink": 40.0,
+    "Health & Fitness": 53.333333333333336,
+    "Maps & Navigation": 20.0,
+    "Productivity": 60.0,
+    "Shopping": 40.0,
+    "Social": 40.0,
+    "Tools": 53.333333333333336,
+    "Travel & Local": 93.33333333333333
+  },
+  "agent_action_errors": [
+    {
+      "run_index": 3,
+      "task": "SocialNewPipeSearchCreatorTask",
+      "kind": "unmapped_app_alias",
+      "app_name": "Browser",
+      "score_retained": 0,
+      "exception_sha256": "90ab0d8141922349cfa24943a2a491984610d824c1c0ed562f2ba49c0a588cf7"
+    }
+  ]
+}

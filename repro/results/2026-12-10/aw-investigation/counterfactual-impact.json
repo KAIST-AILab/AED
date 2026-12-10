@@ -1,0 +1,21 @@
+{
+  "kind": "diagnostic_counterfactual_not_benchmark_scores",
+  "original_mean_percent": 35.632183908045974,
+  "published_reference_percent": 48.71,
+  "original_gap_percentage_points": 13.077816091954027,
+  "accepted_existing_answers": [
+    15,
+    13,
+    15
+  ],
+  "restored_credit_if_forwarded": 43,
+  "counterfactual_run_percent": [
+    46.12068965517241,
+    47.41379310344827,
+    50.43103448275862
+  ],
+  "counterfactual_mean_percent": 47.98850574712643,
+  "explained_percentage_points": 12.35632183908046,
+  "remaining_difference_from_paper_percentage_points": 0.721494252873569,
+  "caveat": "Diagnoses lost answer forwarding from existing traces. These are not fresh benchmark runs, do not replace raw scores, and do not repair run3 snapshot warnings."
+}

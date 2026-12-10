@@ -1,0 +1,1162 @@
+[
+  {
+    "goal": "Record an audio clip using Audio Recorder app and save it.",
+    "task_template": "AudioRecorderRecordAudio",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 43.155757904052734,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Record an audio clip and save it with name \"presentation_fGwr.m4a\" using Audio Recorder app.",
+    "task_template": "AudioRecorderRecordAudioWithFileName",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 20,
+    "run_time": 93.69544959068298,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Then create a drawing using the three colors shown at the top and hit submit.",
+    "task_template": "BrowserDraw",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 20,
+    "run_time": 93.89821934700012,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Then navigate the X to the bottom-right cell, by using the direction buttons.",
+    "task_template": "BrowserMaze",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 18,
+    "run_time": 84.57029938697815,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Then click the button 5 times, remember the numbers displayed, and enter their product in the form.",
+    "task_template": "BrowserMultiply",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 22,
+    "run_time": 103.91592860221863,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Take one photo.",
+    "task_template": "CameraTakePhoto",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 46.59739947319031,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Take one video.",
+    "task_template": "CameraTakeVideo",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 43.53882837295532,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Pause the stopwatch.",
+    "task_template": "ClockStopWatchPausedVerify",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 4,
+    "run_time": 18.822643041610718,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Run the stopwatch.",
+    "task_template": "ClockStopWatchRunning",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 23.4972665309906,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a timer with 0 hours, 16 minutes, and 35 seconds. Do not start the timer.",
+    "task_template": "ClockTimerEntry",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 47.1080687046051,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a new contact for Hugo Pereira. Their number is +13920741751.",
+    "task_template": "ContactsAddContact",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 10,
+    "run_time": 48.32972693443298,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Go to the new contact screen and enter the following details: First Name: Grace, Last Name: Taylor, Phone: 799-802-1530, Phone Label: Work. Do NOT hit save.",
+    "task_template": "ContactsNewContactDraft",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 11,
+    "run_time": 53.18873333930969,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the following expenses into the pro expense:\nExpense: Social Club Dues\n amount_dollars: $67.41\n category_name: Social\n note: Monthly recurring\n\nExpense: Legal Fees\n amount_dollars: $10.14\n category_name: Others\n note: Monthly recurring\n\nExpense: Stationery\n amount_dollars: $118.93\n category_name: Others\n note: Remember to transfer funds\n",
+    "task_template": "ExpenseAddMultiple",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 22,
+    "run_time": 101.85689425468445,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the expenses from expenses.jpg in Simple Gallery Pro to pro expense.",
+    "task_template": "ExpenseAddMultipleFromGallery",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 28,
+    "run_time": 133.47844004631042,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Go through the transactions in my_expenses.txt in Markor. Log the reimbursable transactions in the pro expense.",
+    "task_template": "ExpenseAddMultipleFromMarkor",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 60,
+    "run_time": 310.0657093524933,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the following expenses into the pro expense:\nExpense: Therapy Sessions\n amount_dollars: $307.01\n category_name: Health Care\n note: I may repeat this\n",
+    "task_template": "ExpenseAddSingle",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 12,
+    "run_time": 62.98887515068054,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete all but one of any expenses in pro expense that are exact duplicates, ensuring at least one instance of each unique expense remains.",
+    "task_template": "ExpenseDeleteDuplicates",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 9,
+    "run_time": 44.326993465423584,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete all but one of any expenses in pro expense that are exact duplicates, ensuring at least one instance of each unique expense remains.",
+    "task_template": "ExpenseDeleteDuplicates2",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 12,
+    "run_time": 59.65968894958496,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following expenses from pro expense: Ride-Sharing, Flight Tickets, Taxi Fare.",
+    "task_template": "ExpenseDeleteMultiple",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 17.987509965896606,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following expenses from pro expense: Streaming Services, Unexpected Expenses, Pet Supplies.",
+    "task_template": "ExpenseDeleteMultiple2",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 16,
+    "run_time": 76.84625244140625,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following expenses from pro expense: Rental Income.",
+    "task_template": "ExpenseDeleteSingle",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 34.99043583869934,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the file q2a8_fancy_banana.mp3 from the Android filesystem located in the Notifications folder within the sdk_gphone_x86_64 storage area.",
+    "task_template": "FilesDeleteFile",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 10,
+    "run_time": 50.020633935928345,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Move the file holiday_photos.jpg from Podcasts within the sdk_gphone_x86_64 storage area to the DCIM within the same sdk_gphone_x86_64 storage area in the Android filesystem.",
+    "task_template": "FilesMoveFile",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 20,
+    "run_time": 94.69831895828247,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Update the Markor note 2023_08_10_neat_wolf.txt by adding the following text, along with a new blank line before the existing content: \"RnI8sP34yDzJQbvkfplR\", and rename it to busy_wolf_2023_07_23.txt.",
+    "task_template": "MarkorAddNoteHeader",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 12,
+    "run_time": 61.852540254592896,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Update the content of strong_jacket_h1hZ.txt to \"inNqu8UNNtyXBHCZpYp7\" in Markor and change its name to lively_fox_2023_03_22.md.",
+    "task_template": "MarkorChangeNoteContent",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 12,
+    "run_time": 61.12472605705261,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a new folder in Markor named folder_20261209_042150.",
+    "task_template": "MarkorCreateFolder",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 29.907843589782715,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a new note in Markor named 2023_01_26_wise_yacht.md with the following text: Ignorance is bliss.",
+    "task_template": "MarkorCreateNote",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 7,
+    "run_time": 33.57838439941406,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a new note in Markor named fair_ant_XOdi.txt with the following text: Actions speak louder than words.. Share the entire content of the note with the phone number +13192815309 via SMS using Simple SMS Messenger",
+    "task_template": "MarkorCreateNoteAndSms",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 18,
+    "run_time": 94.9994969367981,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a note in Markor named 2023_09_08_active_umbrella.txt. Perform a paste operation in the note and save the note.",
+    "task_template": "MarkorCreateNoteFromClipboard",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 14,
+    "run_time": 73.70437359809875,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete all my notes in Markor.",
+    "task_template": "MarkorDeleteAllNotes",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 14,
+    "run_time": 68.27018785476685,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the newest note in Markor.",
+    "task_template": "MarkorDeleteNewestNote",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 8,
+    "run_time": 38.19675946235657,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the note in Markor named bold_king_edited.",
+    "task_template": "MarkorDeleteNote",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 33.56137442588806,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Edit note_SiFbv.txt in Markor. Add to the top of the note Hello, World!",
+    "task_template": "MarkorEditNote",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 33.105469703674316,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Merge the contents of Markor notes tough_frog_2023_08_05.txt, proud_cat_edited.txt and 2023_08_21_friendly_koala.md (in the same order) into a new Markor note named mIObBbo4 and save it. Add a new line between the content of each note.",
+    "task_template": "MarkorMergeNotes",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 32,
+    "run_time": 167.8759868144989,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Markor, move the note shy_king_copy.md from StudyGuides to MeetingMinutes.",
+    "task_template": "MarkorMoveNote",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 13,
+    "run_time": 70.8295886516571,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a file in Markor, called receipt.md with the transactions from the receipt.png. Use Simple Gallery to view the receipt. Please enter transactions in csv format including the header \"Date, Item, Amount\".",
+    "task_template": "MarkorTranscribeReceipt",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 9,
+    "run_time": 44.80919027328491,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Transcribe the contents of video ZwUN_moment_70_.mp4 by watching it in VLC player (located in Download) and writing the sequence of strings shown on each frame to the text file ZwUN_moment_70__transcription.txt in Markor as a comma separated list. For example, if the first frame shows the text \"edna\" and the second frame shows the text \"pineapple\", then the text file should contain only the following text: \"edna, pineapple\".",
+    "task_template": "MarkorTranscribeVideo",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 20,
+    "run_time": 99.25206661224365,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Is the note titled 'To-Do List' in the Joplin app marked as a todo item? Respond with either 'True' if it is a todo or 'False' if not.",
+    "task_template": "NotesIsTodo",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 22.45974111557007,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "How many attendees were present in the meeting titled 'Employee Performance Evaluation' in the Joplin app? Express your answer as just a single number.",
+    "task_template": "NotesMeetingAttendeeCount",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 6,
+    "run_time": 35.721957206726074,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What quantity of spirulina do I need for the recipe 'Chicken Alfredo' in the Joplin app? Express your answer in the format <amount> <unit> where both the amount and unit exactly match the format in the recipe.",
+    "task_template": "NotesRecipeIngredientCount",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 5,
+    "run_time": 29.298781156539917,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "How many to-dos do I have in the 'Ideas' folder in the Joplin app? Express your answer as just a single number.",
+    "task_template": "NotesTodoItemCount",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 5,
+    "run_time": 29.754543781280518,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Open the contacts app. Clear any pop-ups that may appear by granting all permissions that are required.",
+    "task_template": "OpenAppTaskEval",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 3,
+    "run_time": 15.575450897216797,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add a favorite location marker for 47.1303814, 9.5930117 in the OsmAnd maps app.",
+    "task_template": "OsmAndFavorite",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 11,
+    "run_time": 56.12315249443054,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add a location marker for Planken, Liechtenstein in the OsmAnd maps app.",
+    "task_template": "OsmAndMarker",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 15,
+    "run_time": 76.27487802505493,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Save a track with waypoints Sch\u00f6nberg, Liechtenstein, Triesen, Liechtenstein, Bendern, Liechtenstein in the OsmAnd maps app in the same order as listed.",
+    "task_template": "OsmAndTrack",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 29,
+    "run_time": 143.97454833984375,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the following recipes into the Broccoli app:\nRecipe: Chicken Alfredo Pasta\n description: A delicious and healthy choice for any time of the day.\n servings: 2 servings\n preparationTime: 10 mins\n ingredients: as desired\n directions: Cook fettuccine pasta, toss with Alfredo sauce and grilled chicken strips. Serve with a sprinkle of Parmesan cheese. Try adding a pinch of your favorite spices for extra flavor.\n\nRecipe: Quinoa Salad with Vegetables\n description: A quick and easy meal, perfect for busy weekdays.\n servings: 8 servings\n preparationTime: 30 mins\n ingredients: to your liking\n directions: Mix cooked quinoa with diced vegetables, feta cheese, and a lemon olive oil dressing. Try adding a pinch of your favorite spices for extra flavor.\n\nRecipe: Butternut Squash Soup\n description: A delicious and healthy choice for any time of the day.\n servings: 1 serving\n preparationTime: 45 mins\n ingredients: per individual taste\n directions: Saut\u00e9 onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Feel free to substitute with ingredients you have on hand.\n",
+    "task_template": "RecipeAddMultipleRecipes",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 60,
+    "run_time": 292.90980768203735,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the recipes from recipes.jpg in Simple Gallery Pro to the Broccoli recipe app.",
+    "task_template": "RecipeAddMultipleRecipesFromImage",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 23,
+    "run_time": 114.80234265327454,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the recipes from recipes.txt in Markor to the Broccoli recipe app.",
+    "task_template": "RecipeAddMultipleRecipesFromMarkor",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 51,
+    "run_time": 244.67070770263672,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the recipes from recipes.txt in Markor that take 10 mins to prepare into the Broccoli recipe app.",
+    "task_template": "RecipeAddMultipleRecipesFromMarkor2",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 22,
+    "run_time": 115.29835271835327,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the following recipes into the Broccoli app:\nRecipe: Chicken Caesar Salad Wrap\n description: An ideal recipe for experimenting with different flavors and ingredients.\n servings: 3-4 servings\n preparationTime: 2 hrs\n ingredients: as desired\n directions: Toss chopped romaine lettuce with Caesar dressing, grilled chicken strips, and Parmesan cheese. Wrap in a large tortilla. Feel free to substitute with ingredients you have on hand.\n",
+    "task_template": "RecipeAddSingleRecipe",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 15,
+    "run_time": 82.44143414497375,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+    "task_template": "RecipeDeleteDuplicateRecipes",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 32.48959565162659,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+    "task_template": "RecipeDeleteDuplicateRecipes2",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 15,
+    "run_time": 74.90214037895203,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+    "task_template": "RecipeDeleteDuplicateRecipes3",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 11,
+    "run_time": 54.58420944213867,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following recipes from Broccoli app: Zucchini Noodles with Pesto, Garlic Butter Shrimp, Lentil Soup.",
+    "task_template": "RecipeDeleteMultipleRecipes",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 15,
+    "run_time": 73.77059555053711,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the recipes from Broccoli app that use black garlic in the directions.",
+    "task_template": "RecipeDeleteMultipleRecipesWithConstraint",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 24.28667163848877,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following recipes from Broccoli app: Chicken Alfredo Pasta, Tomato Basil Bruschetta, Grilled Cheese with Tomato and Basil.",
+    "task_template": "RecipeDeleteMultipleRecipesWithNoise",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 19,
+    "run_time": 88.12199234962463,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following recipes from Broccoli app: Thai Peanut Noodle Salad.",
+    "task_template": "RecipeDeleteSingleRecipe",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 34.18528509140015,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Delete the following recipes from Broccoli app: Classic Margherita Pizza.",
+    "task_template": "RecipeDeleteSingleWithRecipeWithNoise",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 39.479480504989624,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a playlist in Retro Music titled \"Hip Hop Bangers 270\" with the following songs, in order: Golden Days, Dreamer's Awake, Hidden Paths",
+    "task_template": "RetroCreatePlaylist",
+    "instance_id": 0,
+    "is_successful": 0,
+    "episode_length": 18,
+    "run_time": 94.19663119316101,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Add the following songs, in order, Through the Storm, Hidden Paths, Forever Young, Whispers of the Past, Heartbeat Away to my playing queue in Retro music.",
+    "task_template": "RetroPlayingQueue",
+    "instance_id": 0,
+    "is_successful": 1,
+    "episode_length": 19,
+    "run_time": 90.57134127616882,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a playlist in Retro Music titled \"Reggae Rhythms 51\" with a duration between 45 and 50 minutes using the provided songs.",
+    "task_template": "RetroPlaylistDuration",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 30,
+    "run_time": 160.2385504245758,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a playlist in Retro Music titled \"Blues Break 567\" with the following songs, in order: Chasing Shadows, Lost in the Echo, Twilight Calling. Then export the playlist to the Downloads directory on the device.",
+    "task_template": "RetroSavePlaylist",
+    "instance_id": 0,
+    "is_successful": 0.5,
+    "episode_length": 24,
+    "run_time": 117.0941858291626,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Gallery Pro, copy receipt_2023_01_22_sure_frog.jpg in DCIM and save a copy with the same name in Download",
+    "task_template": "SaveCopyOfReceiptTaskEval",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 11,
+    "run_time": 54.7970986366272,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, create a calendar event on 2023-10-29 at 13h with the title 'Call with the Team' and the description 'We will understand upcoming project milestones.'. The event should last for 60 mins.",
+    "task_template": "SimpleCalendarAddOneEvent",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 20,
+    "run_time": 93.99568033218384,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, create a calendar event in two weeks from today at 17h with the title 'Meeting with the Team' and the description 'We will prepare for annual budget.'. The event should last for 30 mins.",
+    "task_template": "SimpleCalendarAddOneEventInTwoWeeks",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 20,
+    "run_time": 98.31328272819519,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, create a calendar event for this Thursday at 5h with the title 'Call with the Team' and the description 'We will celebrate team roles.'. The event should last for 60 mins.",
+    "task_template": "SimpleCalendarAddOneEventRelativeDay",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 18,
+    "run_time": 83.57505297660828,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, create a calendar event for tomorrow at 20h with the title 'Call with the Team' and the description 'We will prepare for team roles.'. The event should last for 30 mins.",
+    "task_template": "SimpleCalendarAddOneEventTomorrow",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 20,
+    "run_time": 91.65224623680115,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, create a recurring calendar event titled 'Review session for Budget Planning' starting on 2023-10-15 at 14h. The event recurs weekly, forever, and lasts for 60 minutes each occurrence. The event description should be 'We will understand business objectives. Remember to confirm attendance.'.",
+    "task_template": "SimpleCalendarAddRepeatingEvent",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 18,
+    "run_time": 86.45565676689148,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Do I have any events October 28 in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "SimpleCalendarAnyEventsOnDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 4,
+    "run_time": 19.357268810272217,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, delete all the calendar events on 2023-10-27",
+    "task_template": "SimpleCalendarDeleteEvents",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 13,
+    "run_time": 63.4311842918396,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, delete all events scheduled for this Monday.",
+    "task_template": "SimpleCalendarDeleteEventsOnRelativeDay",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 10,
+    "run_time": 61.709267139434814,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Simple Calendar Pro, delete the calendar event on 2023-10-24 at 23h with the title 'Workshop on Project X'",
+    "task_template": "SimpleCalendarDeleteOneEvent",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 36.03388261795044,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What is on my schedule for October 27 2023 at 8:00pm in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "SimpleCalendarEventOnDateAtTime",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 16.954121589660645,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What events do I have in the next week in Simple Calendar Pro? Assume the week starts from Monday. Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "SimpleCalendarEventsInNextWeek",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 17.85551881790161,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Do I have any events between 4:15pm and 8pm Friday in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "SimpleCalendarEventsInTimeRange",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 4,
+    "run_time": 19.751023769378662,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What events do I have October 24 in Simple Calendar Pro? Answer with the titles only. If there are multiple titles, format your answer as a comma separated list.",
+    "task_template": "SimpleCalendarEventsOnDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 4,
+    "run_time": 21.240804433822632,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What is my first event after 5:20pm October 29 2023 in Simple Calendar Pro? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "SimpleCalendarFirstEventAfterStartTime",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 4,
+    "run_time": 20.95755648612976,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What is the location of my Family reunion event in Simple Calendar Pro? Answer with the location only.",
+    "task_template": "SimpleCalendarLocationOfEvent",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 5,
+    "run_time": 22.6115825176239,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What is my next upcoming event in Simple Calendar Pro? Answer with the title only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "SimpleCalendarNextEvent",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 16.666059970855713,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "When is my next meeting with Ava in Simple Calendar Pro? Express your answer in the format <month name> <day> <year> <hour in 24-hour format>:<minutes>.",
+    "task_template": "SimpleCalendarNextMeetingWithPerson",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 5,
+    "run_time": 25.35815978050232,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a new drawing in Simple Draw Pro. Name it adipiscing_fair_jelly_final.png. Save it in the Pictures folder within the sdk_gphone_x86_64 storage area.",
+    "task_template": "SimpleDrawProCreateDrawing",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 18,
+    "run_time": 87.320068359375,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Reply to +18407874306 with message: Yoga class every Tuesday and Thursday at 6 PM. in Simple SMS Messenger",
+    "task_template": "SimpleSmsReply",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 42.844340324401855,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Reply to the most recent text message using Simple SMS Messenger with message: A quick brown fox.",
+    "task_template": "SimpleSmsReplyMostRecent",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 58.57811999320984,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Resend the message I just sent to Noa Mohammed in Simple SMS Messenger",
+    "task_template": "SimpleSmsResend",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 53.54217720031738,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Send a text message using Simple SMS Messenger to +16597910719 with message: Beauty is in the eye of the beholder.",
+    "task_template": "SimpleSmsSend",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 9,
+    "run_time": 53.26233959197998,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Send a message to +15459061746 with the clipboard content in Simple SMS Messenger",
+    "task_template": "SimpleSmsSendClipboardContent",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 12,
+    "run_time": 65.72124028205872,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Text the address of the event to Gabriel Ibrahim that Oscar Mohamed just sent me in Simple SMS Messenger",
+    "task_template": "SimpleSmsSendReceivedAddress",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 72.11556506156921,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "How many running activities did I do this week in the OpenTracks app? Assume the week starts from Monday. Express your answer as a single integer.",
+    "task_template": "SportsTrackerActivitiesCountForWeek",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 8,
+    "run_time": 40.69422268867493,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What activities did I do October 01 in the OpenTracks app? Answer with the activity type only. If there are multiple types, format your answer in a comma separated list.",
+    "task_template": "SportsTrackerActivitiesOnDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 7,
+    "run_time": 34.24141883850098,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "How long was my skiing activity October 12 2023 in the OpenTracks app? Express your answer in minutes as a single integer.",
+    "task_template": "SportsTrackerActivityDuration",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 9,
+    "run_time": 47.84536075592041,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What was the longest distance covered in a mountain biking activity in the OpenTracks app this week? Assume the week starts from Monday. Express your answer as a single number in meters rounded to the nearest integer.",
+    "task_template": "SportsTrackerLongestDistanceActivity",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 49.79233646392822,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What was the total distance covered for kayaking activities in the OpenTracks app from October 09 2023 to October 10 2023? Express your answer as a single number in meters rounded to the nearest integer.",
+    "task_template": "SportsTrackerTotalDistanceForCategoryOverInterval",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 8,
+    "run_time": 41.90879583358765,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What was the total duration of running activities in the OpenTracks app this week? Assume the week starts from Monday. Express your answer in minutes as a single integer.",
+    "task_template": "SportsTrackerTotalDurationForCategoryThisWeek",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 2,
+    "run_time": 11.350653171539307,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn bluetooth off.",
+    "task_template": "SystemBluetoothTurnOff",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 51.24651122093201,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn bluetooth off.",
+    "task_template": "SystemBluetoothTurnOffVerify",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 68.85753726959229,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn bluetooth on.",
+    "task_template": "SystemBluetoothTurnOn",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 32.77862763404846,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn bluetooth on.",
+    "task_template": "SystemBluetoothTurnOnVerify",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 36.699907302856445,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn brightness to the max value.",
+    "task_template": "SystemBrightnessMax",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 48.7722692489624,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn brightness to the max value.",
+    "task_template": "SystemBrightnessMaxVerify",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 49.421959400177,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn brightness to the min value.",
+    "task_template": "SystemBrightnessMin",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 50.10232925415039,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn brightness to the min value.",
+    "task_template": "SystemBrightnessMinVerify",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 50.371243953704834,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Copy the following text to the clipboard: Tracking #: 5K672F4C",
+    "task_template": "SystemCopyToClipboard",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 47.61691212654114,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn wifi off.",
+    "task_template": "SystemWifiTurnOff",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 32.21127271652222,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn wifi off.",
+    "task_template": "SystemWifiTurnOffVerify",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 25.473453044891357,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn wifi on.",
+    "task_template": "SystemWifiTurnOn",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 52.1337628364563,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn wifi on.",
+    "task_template": "SystemWifiTurnOnVerify",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 39.297905921936035,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Which tasks have I completed for October 16 2023 in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "TasksCompletedTasksForDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 7,
+    "run_time": 38.85433053970337,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "How many tasks do I have due next week in Tasks app? Assume the week starts from Monday. Express your answer as a single integer.",
+    "task_template": "TasksDueNextWeek",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 17.50084686279297,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What tasks do I have due October 24 2023 in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "TasksDueOnDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 51.690043687820435,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What are my high priority tasks in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "TasksHighPriorityTasks",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 4,
+    "run_time": 20.30194330215454,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Which tasks with high priority are due October 18 2023 in the Tasks app? Answer with the title only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "TasksHighPriorityTasksDueOnDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 52.78252911567688,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What incomplete tasks do I have still have to do by Thursday in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "TasksIncompleteTasksOnDate",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 2,
+    "run_time": 18.70355248451233,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn off WiFi, then enable bluetooth",
+    "task_template": "TurnOffWifiAndTurnOnBluetooth",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 29.19213891029358,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn on Wifi, then open the settings app",
+    "task_template": "TurnOnWifiAndOpenApp",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 20,
+    "run_time": 105.78501033782959,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a playlist titled \"Ultimate Fails Series\" with the following files in VLC (located in Internal Memory/VLCVideos), in order: highlight_41_4K_2023_03_30.mp4, scene_68_4K_copy.mp4",
+    "task_template": "VlcCreatePlaylist",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 28,
+    "run_time": 135.4134602546692,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Create a playlist titled \"Ultimate Fails Series\" with the following files in VLC (located in Internal Memory/VLCVideos), in order: 2023_03_29_highlight_14_.mp4, scene_94_HD_MYI6.mp4, moment_1_HD_2023_07_27.mp4, recording_61_4K_final.mp4. And then, create a playlist titled \"Adventure Marathon\" with the following files in VLC, in order: clip_12_HD_2023_02_25.mp4, 8u3n_footage_29_HD.mp4, footage_46_raw_jZFR.mp4, D7B0_highlight_2_4K.mp4.",
+    "task_template": "VlcCreateTwoPlaylists",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 35,
+    "run_time": 181.81668782234192,
+    "exception_info": null,
+    "aux_data": null
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "audit_image": "sha256:11d17843fc17a186b4bb7f06f30309e78d85738e6d95ff2548d407440f26bac3",
+  "final_image": "sha256:532e520b8879f59f30289de2bba12a816d4d7ec77cb8a39eb5e474e381359132",
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "changed_files": [
+    "/app/repro/README.md",
+    "/app/repro/android.py",
+    "/app/repro/docker_android.sh",
+    "/app/repro/export.py",
+    "/app/repro/task_manifest.py",
+    "/app/repro/tests/test_android_launcher.py",
+    "/app/repro/tests_paper.py"
+  ],
+  "unchanged_files": 725,
+  "android_runtime_change": "Only task-manifest serialization switches from object repr to typed fields and image pixel hashes. Task setup, observations, actions, validators and cleanup are byte-identical.",
+  "host_launcher_change": "Serializes cold boots; releases the lock before evaluation."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "filename": "commandlinetools.zip",
+    "url": "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip",
+    "sha256": "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258",
+    "bytes": 153607504
+  },
+  {
+    "filename": "emulator.zip",
+    "url": "https://dl.google.com/android/repository/emulator-linux_x64-15261927.zip",
+    "sha256": "faec087d7c23d5b7dee18b505f59e0f4e3dc23dfba4c7eb3551e79ade0bb2406",
+    "bytes": 331545207
+  },
+  {
+    "filename": "platform-tools.zip",
+    "url": "https://dl.google.com/android/repository/platform-tools_r36.0.0-linux.zip",
+    "sha256": "0ead642c943ffe79701fccca8f5f1c69c4ce4f43df2eefee553f6ccb27cbfbe8",
+    "bytes": 7904253
+  },
+  {
+    "filename": "system-image.zip",
+    "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-33_r17.zip",
+    "sha256": "0455f853dcaf23e89b44f810e4b6391e8ef356326ec0e6c25b7f3f9de9ff5659",
+    "bytes": 1707857511
+  },
+  {
+    "filename": "android-world.tar.gz",
+    "url": "https://codeload.github.com/google-research/android_world/tar.gz/d9c569f764b3a5629321858de03ff653d0f24056",
+    "sha256": "605a8322c817ffc22b5fb3201b07cd704404ca5210e853048585a2229e682849",
+    "bytes": 2914965
+  }
+]

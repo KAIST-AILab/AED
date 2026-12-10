@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-12-09T23:10:49.056957+00:00",
+  "verified": true,
+  "completed_benchmark_runs": 27,
+  "all_benchmarks_complete": true,
+  "source_files": 552,
+  "network": "disabled",
+  "gpu": "not exposed",
+  "filesystem": "read-only portable source snapshot; no host result directories mounted",
+  "python": "3.11 standard library only (-S)",
+  "image": "sha256:31f0663131e1ea77f6ef816aeeb098d4ffc348f87fc6fa70a39279cb13d610cd"
+}

@@ -1,0 +1,24 @@
+{
+  "source_directory": "reports/uedgrpo_amex_pbrs_v32r12_step100_loki1_20260728",
+  "model_revision": "58be2eec39b1f31291347b9153e55d7ccec91b5d",
+  "run_task_seeds": [
+    30,
+    31,
+    32
+  ],
+  "successes": [
+    29,
+    26,
+    25
+  ],
+  "tasks_per_run": 50,
+  "max_new_tokens": 4096,
+  "max_pixels": 2629536,
+  "coordinate_denominator": 999,
+  "start_on_home_screen": true,
+  "history": "thought plus executed action in Task progress text",
+  "parser": "archived AndroidWorldActionParser including legacy fallbacks",
+  "loop_override": "navigate_back after three identical prior actions",
+  "provision_source_sha256": "0b7d2555e2ebbf3e249206387d1b3c8d754ff60ee56143052b9815685f716bea",
+  "note": "Historical receipts; these are not results from the new container."
+}

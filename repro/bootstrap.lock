@@ -1,0 +1,2 @@
+# Linux x86_64 build tool, pinned to the resolver used for requirements.lock.
+uv==0.9.28 --hash=sha256:7b8460a2b624d8ab27cb293a2c9f2393f9efc4e36e0fb886a6c2360e23fb48be

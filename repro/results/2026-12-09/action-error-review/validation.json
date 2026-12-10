@@ -1,0 +1,15 @@
+{
+  "passed": 58,
+  "failures": 0,
+  "host_reporting_tests": 42,
+  "container_adapter_data_tests": 16,
+  "image": "sha256:532e520b8879f59f30289de2bba12a816d4d7ec77cb8a39eb5e474e381359132",
+  "method": "CPU-only container with current repro source mounted read-only; frozen adapter unchanged.",
+  "source_sha256": {
+    "repro/action_errors.py": "8e5cd3dfcd9deb01c443da300dc80cddf6cccc61ee71e63e84190886ce685ff1",
+    "repro/android.py": "a16608c99e4364d67253d2030ea2a1b9f973378a9e7ba39c8e28094e4a8ad534",
+    "repro/report.py": "3143bb199ebae28851f050fba2e2ea073c5f9dbd519a9cb11cd3cf3402bf6256",
+    "repro/aggregate.py": "08ac8fed43819b11a6031ad6e8434a2f220543826fec5b766d113a8ade0450f1",
+    "repro/tests/test_action_errors.py": "8c003b62d8f0aa9439fea1c096513f55ea40a4bad0ac23fb8648a681b0427f38"
+  }
+}

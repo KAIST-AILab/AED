@@ -1,0 +1,4 @@
+task_template,num_complete_trials,mean_success_rate,mean_episode_length,total_runtime_s,num_fail_trials,difficulty,optimal_steps,tags
+NotesIsTodo,1,1.0,3.0,22.1,0,easy,2,"['information_retrieval', 'parameterized']"
+NotesMeetingAttendeeCount,1,1.0,6.0,37.8,0,easy,3,"['search', 'parameterized']"
+TasksHighPriorityTasks,1,1.0,4.0,25.0,0,medium,2,"['complex_ui_understanding', 'search', 'information_retrieval', 'transcription', 'parameterized']"

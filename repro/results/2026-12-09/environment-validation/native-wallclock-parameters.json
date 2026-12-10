@@ -1,0 +1,51 @@
+{
+  "matching_seeded_task_parameters": true,
+  "exact_raw_task_instances_identical": false,
+  "exception": "Native MarkorCreateFolder wall-clock folder name; all raw names and native scores preserved",
+  "runs": [
+    {
+      "session": "appgen-aaai27-android-world-20261209-131405",
+      "native_wallclock_parameters": [
+        {
+          "task": "MarkorCreateFolder",
+          "parameter": "folder_name",
+          "value": "folder_20261209_042150"
+        }
+      ]
+    },
+    {
+      "session": "appgen-aaai27-android-world-20261209-153149",
+      "native_wallclock_parameters": [
+        {
+          "task": "MarkorCreateFolder",
+          "parameter": "folder_name",
+          "value": "folder_20261209_063931"
+        }
+      ]
+    },
+    {
+      "session": "appgen-aaai27-android-world-20261209-180503",
+      "native_wallclock_parameters": [
+        {
+          "task": "MarkorCreateFolder",
+          "parameter": "folder_name",
+          "value": "folder_20261209_090945"
+        }
+      ]
+    }
+  ],
+  "completed": [
+    {
+      "session": "appgen-aaai27-android-world-20261209-131405",
+      "tasks": 116,
+      "percent": 33.189655172413794,
+      "errors": 0
+    },
+    {
+      "session": "appgen-aaai27-android-world-20261209-153149",
+      "tasks": 116,
+      "percent": 36.206896551724135,
+      "errors": 0
+    }
+  ]
+}

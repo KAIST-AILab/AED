@@ -1,0 +1,42 @@
+[
+  {
+    "goal": "Reply to the most recent text message using Simple SMS Messenger with message: A quick brown fox.",
+    "task_template": "SimpleSmsReplyMostRecent",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 63.74525189399719,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Send a text message using Simple SMS Messenger to +16597910719 with message: Beauty is in the eye of the beholder.",
+    "task_template": "SimpleSmsSend",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 9,
+    "run_time": 54.57900834083557,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn wifi off.",
+    "task_template": "SystemWifiTurnOff",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 33.327985763549805,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "Turn wifi off.",
+    "task_template": "SystemWifiTurnOffVerify",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 3,
+    "run_time": 15.37087345123291,
+    "exception_info": null,
+    "aux_data": null
+  }
+]

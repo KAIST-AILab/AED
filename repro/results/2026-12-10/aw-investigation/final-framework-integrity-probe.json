@@ -1,0 +1,125 @@
+{
+  "snapshot_root": "/data/local/tmp/android_world/snapshots",
+  "native_baseline": "/data/local/tmp/android_world/snapshots/com.android.settings",
+  "reused_existing_native_baseline": true,
+  "checked_native_baselines": [
+    "/data/local/tmp/android_world/snapshots/com.example.androidworld",
+    "/data/local/tmp/android_world/snapshots/com.dimowner.audiorecorder",
+    "/data/local/tmp/android_world/snapshots/com.android.camera2",
+    "/data/local/tmp/android_world/snapshots/com.android.chrome",
+    "/data/local/tmp/android_world/snapshots/ca.zgrs.clipper",
+    "/data/local/tmp/android_world/snapshots/com.google.android.deskclock",
+    "/data/local/tmp/android_world/snapshots/com.google.android.contacts",
+    "/data/local/tmp/android_world/snapshots/com.google.android.dialer",
+    "/data/local/tmp/android_world/snapshots/com.arduia.expense",
+    "/data/local/tmp/android_world/snapshots/com.google.android.documentsui",
+    "/data/local/tmp/android_world/snapshots/net.cozic.joplin",
+    "/data/local/tmp/android_world/snapshots/net.gsantner.markor",
+    "/data/local/tmp/android_world/snapshots/com.google.androidenv.miniwob",
+    "/data/local/tmp/android_world/snapshots/de.dennisguse.opentracks",
+    "/data/local/tmp/android_world/snapshots/net.osmand",
+    "/data/local/tmp/android_world/snapshots/com.flauschcode.broccoli",
+    "/data/local/tmp/android_world/snapshots/code.name.monkey.retromusic",
+    "/data/local/tmp/android_world/snapshots/com.android.settings",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.calendar.pro",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.draw.pro",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.gallery.pro",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.smsmessenger",
+    "/data/local/tmp/android_world/snapshots/org.tasks",
+    "/data/local/tmp/android_world/snapshots/org.videolan.vlc"
+  ],
+  "before": {
+    "label": "before",
+    "direct_id": {
+      "exit": 0,
+      "stdout": "uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0",
+      "stderr": ""
+    },
+    "boot_id": {
+      "exit": 0,
+      "stdout": "6e6824ff-9beb-4178-8ae8-c58877a1cba1",
+      "stderr": ""
+    },
+    "system_server_pid": {
+      "exit": 0,
+      "stdout": "513",
+      "stderr": ""
+    },
+    "direct_canary": {
+      "exit": 0,
+      "stdout": "refresh-canary",
+      "stderr": ""
+    },
+    "baseline_root": {
+      "exit": 0,
+      "stdout": "drwxrwxrwx 27 root   root   4096 2026-12-10 04:26 /data/local/tmp/android_world/snapshots\ndrwx------  2 system system 4096 2026-12-10 04:25 /data/local/tmp/android_world/snapshots/com.android.settings",
+      "stderr": ""
+    },
+    "native_baseline_digest": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file_hashes": ""
+    },
+    "accessibility_method": "A11yMethod.A11Y_FORWARDER_APP",
+    "controller_id": "uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0\n",
+    "controller_canary_exists": true
+  },
+  "stop": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "stopped_system_server": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "start": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "after": {
+    "label": "after-framework-restart-and-refresh",
+    "direct_id": {
+      "exit": 0,
+      "stdout": "uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0",
+      "stderr": ""
+    },
+    "boot_id": {
+      "exit": 0,
+      "stdout": "6e6824ff-9beb-4178-8ae8-c58877a1cba1",
+      "stderr": ""
+    },
+    "system_server_pid": {
+      "exit": 0,
+      "stdout": "21107",
+      "stderr": ""
+    },
+    "direct_canary": {
+      "exit": 0,
+      "stdout": "refresh-canary",
+      "stderr": ""
+    },
+    "baseline_root": {
+      "exit": 0,
+      "stdout": "drwxrwxrwx 27 root   root   4096 2026-12-10 04:26 /data/local/tmp/android_world/snapshots\ndrwx------  2 system system 4096 2026-12-10 04:25 /data/local/tmp/android_world/snapshots/com.android.settings",
+      "stderr": ""
+    },
+    "native_baseline_digest": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file_hashes": ""
+    },
+    "accessibility_method": "A11yMethod.A11Y_FORWARDER_APP",
+    "controller_id": "uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0\n",
+    "controller_canary_exists": true
+  },
+  "framework_restart_verified": true,
+  "kernel_boot_preserved": true,
+  "native_baseline_preserved": true,
+  "canary_preserved": true,
+  "positive_runtime_guard": true,
+  "reconnect_verified": true,
+  "missing_baseline_rejected": true,
+  "missing_baseline_error": "Required app baselines are inaccessible: /data/local/tmp/android_world/snapshots/__refresh_probe__",
+  "corrected_controller_verified": true
+}

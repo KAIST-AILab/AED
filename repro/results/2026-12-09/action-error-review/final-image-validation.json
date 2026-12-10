@@ -1,0 +1,14 @@
+{
+  "image": "sha256:31f0663131e1ea77f6ef816aeeb098d4ffc348f87fc6fa70a39279cb13d610cd",
+  "local_tags": [
+    "appgen-aaai27:camera-ready",
+    "appgen-aaai27:local"
+  ],
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "built": true,
+  "baked_image_action_error_tests_passed": 6,
+  "frozen_adapter_checksums_verified": true,
+  "full_source_checks_passed": 58,
+  "model_runs_image": "sha256:532e520b8879f59f30289de2bba12a816d4d7ec77cb8a39eb5e474e381359132",
+  "note": "Final source adds error classification and result verification; checkpoint, archived adapter, task setup, actions and native validators are unchanged. No registry image has been published."
+}

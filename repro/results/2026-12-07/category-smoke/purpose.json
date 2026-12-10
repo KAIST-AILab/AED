@@ -1,0 +1,8 @@
+{
+  "purpose": "single_task_live_smoke",
+  "full_benchmark": false,
+  "task": "ShoppingShoptCreateListTask",
+  "success": true,
+  "steps": 9,
+  "note": "This check is not one of the three full 50-task benchmark runs."
+}

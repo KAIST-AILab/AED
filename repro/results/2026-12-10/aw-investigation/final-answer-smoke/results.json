@@ -1,0 +1,32 @@
+[
+  {
+    "goal": "Is the note titled 'To-Do List' in the Joplin app marked as a todo item? Respond with either 'True' if it is a todo or 'False' if not.",
+    "task_template": "NotesIsTodo",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 3,
+    "run_time": 22.101255655288696,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "How many attendees were present in the meeting titled 'Employee Performance Evaluation' in the Joplin app? Express your answer as just a single number.",
+    "task_template": "NotesMeetingAttendeeCount",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 37.793779134750366,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "What are my high priority tasks in Tasks app? Answer with the titles only. If there are multiples titles, format your answer in a comma separated list.",
+    "task_template": "TasksHighPriorityTasks",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 4,
+    "run_time": 25.021519422531128,
+    "exception_info": null,
+    "aux_data": null
+  }
+]

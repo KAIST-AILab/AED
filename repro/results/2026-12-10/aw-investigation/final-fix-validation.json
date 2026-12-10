@@ -1,0 +1,22 @@
+{
+  "kind": "targeted_fix_validation_not_full_benchmark",
+  "validated_at": "2026-12-10T04:29:10.601116+00:00",
+  "regression_checks_passed": 67,
+  "regression_failures": 0,
+  "model_answer_smokes_passed": 3,
+  "model_answer_smokes_total": 3,
+  "framework_restart_verified": true,
+  "baseline_directories_preserved": 24,
+  "missing_baseline_rejected": true,
+  "immutable_image": "sha256:b9c776bb5c3d4f7e0afca5ed3b11bfc03e6baf77dc086b40b20c5da51a9d024f",
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "session": "appgen-aaai27-aw-final-validation-20261210-132222",
+  "snapshot_root": "/data/local/tmp/android_world/snapshots",
+  "source_sha256": {
+    "repro/android.py": "9341eb496185be5fe062e83d931c32b7e0c450786f088f6059d6bcba98f8eb8d",
+    "repro/paper_agent.py": "5f83c51ec6072cbd4df57b6d3dffe70568904a57a02cb6745a5e05f6ded94d46"
+  },
+  "build_test_log_sha256": "4753835c506f774249a1477dcc220d082fe4140faf19ff70ed27ef44253801fb",
+  "evidence_limit": "All 24 baseline directories remained accessible and a separate marker file retained its bytes. The native settings baseline is empty; its digest does not establish byte identity for other application baselines.",
+  "full_benchmark_reruns_complete": false
+}

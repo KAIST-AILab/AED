@@ -1,0 +1,46 @@
+{
+  "status": "partial_validation_full_campaigns_pending",
+  "evaluation_image": "sha256:01e4dda8ce9796b58cee9a8a22ff5d8a3fdba1558ec55b664caf1064b8a32cf5",
+  "emulator_image": "sha256:595abc6c0863bc763a72f68e03a64a91528697ee155da39b712ce9fa750591ce",
+  "automated_tests": {
+    "passed": 24,
+    "failed": 0,
+    "command": "python -m unittest repro.tests.test_release repro.tests.test_aggregate repro.tests.test_android_launcher repro.tests_android repro.tests_paper -v"
+  },
+  "completed_full_benchmark_runs": {
+    "vwb_ag": 1,
+    "vwb_eg": 1
+  },
+  "required_full_runs_per_benchmark": 3,
+  "android_world_smoke": {
+    "task": "ContactsAddContact",
+    "success": true,
+    "steps": 10,
+    "full_benchmark": false
+  },
+  "category_preflight": {
+    "passed": true,
+    "apps": 10,
+    "databases": 6,
+    "baselines": 10,
+    "full_benchmark": false
+  },
+  "category_live_smoke": {
+    "task": "ShoppingShoptCreateListTask",
+    "success": true,
+    "steps": 9,
+    "full_benchmark": false
+  },
+  "historical_android_world_equivalence": "unverified_original_run_receipt_missing",
+  "historical_static_prompt_and_invocation": "unverified",
+  "static_campaign_session": "appgen-aaai27-campaign-20261207-190200",
+  "android_campaign_session": "appgen-aaai27-campaign-20261207-194352",
+  "android_campaign_prerequisites": [
+    "appgen-aaai27-category-20261207-194136",
+    "appgen-aaai27-campaign-20261207-190200"
+  ],
+  "android_campaign_prerequisites_completed": [
+    "appgen-aaai27-category-20261207-194136"
+  ],
+  "android_campaign_waiting_for": "appgen-aaai27-campaign-20261207-190200"
+}

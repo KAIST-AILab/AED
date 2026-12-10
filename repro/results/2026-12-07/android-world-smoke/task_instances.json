@@ -1,0 +1,12 @@
+{
+  "ContactsAddContact": [
+    {
+      "goal": "Create a new contact for Hugo Pereira. Their number is +13920741751.",
+      "params": {
+        "name": "Hugo Pereira",
+        "number": "+13920741751",
+        "seed": 1155463587
+      }
+    }
+  ]
+}

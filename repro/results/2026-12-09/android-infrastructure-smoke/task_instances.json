@@ -1,0 +1,40 @@
+{
+  "SimpleSmsReplyMostRecent": [
+    {
+      "goal": "Reply to the most recent text message using Simple SMS Messenger with message: A quick brown fox.",
+      "params": {
+        "number": "+17594820731",
+        "message": "A quick brown fox.",
+        "seed": 3689003352
+      }
+    }
+  ],
+  "SimpleSmsSend": [
+    {
+      "goal": "Send a text message using Simple SMS Messenger to +16597910719 with message: Beauty is in the eye of the beholder.",
+      "params": {
+        "number": "+16597910719",
+        "message": "Beauty is in the eye of the beholder.",
+        "seed": 4209246460
+      }
+    }
+  ],
+  "SystemWifiTurnOff": [
+    {
+      "goal": "Turn wifi off.",
+      "params": {
+        "on_or_off": "off",
+        "seed": 2760691905
+      }
+    }
+  ],
+  "SystemWifiTurnOffVerify": [
+    {
+      "goal": "Turn wifi off.",
+      "params": {
+        "on_or_off": "off",
+        "seed": 3450940548
+      }
+    }
+  ]
+}

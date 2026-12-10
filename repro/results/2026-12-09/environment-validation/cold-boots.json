@@ -1,0 +1,30 @@
+{
+  "image": "sha256:11d17843fc17a186b4bb7f06f30309e78d85738e6d95ff2548d407440f26bac3",
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "boots": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "error": null,
+      "boot_seconds": 79.78572742501274,
+      "total_seconds": 112.36624854709953,
+      "watchdog_warning": false
+    },
+    {
+      "attempt": 2,
+      "status": "passed",
+      "error": null,
+      "boot_seconds": 110.45197146525607,
+      "total_seconds": 142.9492798759602,
+      "watchdog_warning": false
+    },
+    {
+      "attempt": 3,
+      "status": "passed",
+      "error": null,
+      "boot_seconds": 88.920245192945,
+      "total_seconds": 122.53015367779881,
+      "watchdog_warning": false
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "goal": "In QUIK SMS, create a group SMS draft to +15550101 and +15550102 with text \"AW_GROUP Launch room draft\" and stop before sending.",
+    "task_template": "CommunicationQuikCreateGroupDraftTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 11,
+    "run_time": 116.52463746070862,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In QUIK SMS, delete the seeded message \"AW_SEED Deployment checklist is ready\" from thread +15550101.",
+    "task_template": "CommunicationQuikDeleteSeedMessageTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 50,
+    "run_time": 434.01486802101135,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In QUIK SMS, open the seeded SMS thread +15550101 and leave \"AW_SEED Deployment checklist is ready\" visible.",
+    "task_template": "CommunicationQuikOpenThreadTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 3,
+    "run_time": 34.41462230682373,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In QUIK SMS, open thread +15550101 and open its notification settings.",
+    "task_template": "CommunicationQuikReviewMuteSettingTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 60.56389594078064,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In QUIK SMS, write \"AW_EDITED Deployment checklist is ready for review thumbs up\" in thread +15550101.",
+    "task_template": "CommunicationQuikWriteEditedMessageTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 67.80238199234009,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In My Expenses, set up a transfer from Checking to Travel Savings for 125.50 USD with both accounts selected on the transfer form, then confirm the transfer.",
+    "task_template": "FinanceMyExpensesConfirmTransferTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 15,
+    "run_time": 134.36223483085632,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In My Expenses, open the app settings and stop on the settings screen that lists the User interface preferences.",
+    "task_template": "FinanceMyExpensesReviewReminderTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 49.16218972206116,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In My Expenses, start a transfer from Checking to Travel Savings for 125.50 USD and stop before saving.",
+    "task_template": "FinanceMyExpensesStartTransferTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 13,
+    "run_time": 118.17566633224487,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In My Expenses, open the category list and show category Food & Drink.",
+    "task_template": "FinanceMyExpensesViewCategoryTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 45,
+    "run_time": 410.87281584739685,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In My Expenses, view usage history for Visa Demo Card.",
+    "task_template": "FinanceMyExpensesViewHistoryTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 49.65013146400452,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Food You, add AW Sesame Noodles to the local diary.",
+    "task_template": "FoodYouAddDiaryItemTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 22,
+    "run_time": 202.28669214248657,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Food You, add AW Sesame Noodles to the local diary and choose the Dinner meal slot.",
+    "task_template": "FoodYouChooseMealTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 8,
+    "run_time": 73.2387523651123,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Food You, add AW Sesame Noodles to the local diary and set its quantity to 2.",
+    "task_template": "FoodYouSetQuantityTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 11,
+    "run_time": 98.24794292449951,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Food You, add AW Sesame Noodles to the local diary and stop with it visible without deleting it.",
+    "task_template": "FoodYouStopEntryVisibleTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 7,
+    "run_time": 68.1140308380127,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Food You, view nutrition details for AW Sesame Noodles.",
+    "task_template": "FoodYouViewNutritionTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 9,
+    "run_time": 86.00669312477112,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Fast N Fitness, create a workout record for exercise AW Morning Cardio.",
+    "task_template": "HealthFastNFitnessCreateWorkoutTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 66.94448709487915,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Fast N Fitness, delete the old record Evening Walk.",
+    "task_template": "HealthFastNFitnessDeleteOldRecordTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 48.5621452331543,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Fast N Fitness, create a Treadmill Run record with duration 25 minutes.",
+    "task_template": "HealthFastNFitnessEnterDurationTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 383.9022443294525,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Fast N Fitness, create a record with exercise type Treadmill Run.",
+    "task_template": "HealthFastNFitnessSelectExerciseTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 362.51879835128784,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Fast N Fitness, view statistics or charts and stop there.",
+    "task_template": "HealthFastNFitnessViewStatsTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 4,
+    "run_time": 41.220667123794556,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In CoMaps, open bookmarks and create a bookmark list named AW CoMaps Route.",
+    "task_template": "MapsCoMapsCreateBookmarkListTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 9,
+    "run_time": 84.40504002571106,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In CoMaps, save the current map location as bookmark AW Destination Downtown Chico in bookmark list AW CoMaps Route.",
+    "task_template": "MapsCoMapsSaveDestinationBookmarkTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 357.9228389263153,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In CoMaps, save the current map location as AW Favorite Bidwell Park in bookmark list AW CoMaps Route with note AW_ROUTE.",
+    "task_template": "MapsCoMapsSaveFavoriteNoteTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 370.3978292942047,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In CoMaps, save the current map location as bookmark AW Start Lake Mendocino in bookmark list AW CoMaps Route.",
+    "task_template": "MapsCoMapsSaveStartBookmarkTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 364.4451584815979,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In CoMaps, save the current map location as waypoint bookmark AW Waypoint Chico State in bookmark list AW CoMaps Route.",
+    "task_template": "MapsCoMapsSaveWaypointBookmarkTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 376.56186723709106,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Super Productivity, add task AW Prepare emulator smoke test due on 2026-05-20.",
+    "task_template": "ProductivitySuperProductivityAddDueItemTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 35,
+    "run_time": 326.45367312431335,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Super Productivity, create a new project named AW Launch Plan.",
+    "task_template": "ProductivitySuperProductivityCreateProjectTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 70.19928669929504,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Super Productivity, open the Schedule view from the navigation menu and stop on its weekly time grid.",
+    "task_template": "ProductivitySuperProductivityFilterOpenItemsTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 5,
+    "run_time": 52.16200280189514,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Super Productivity, open the Planner week view and add task AW Plan smoke test to the plan for 2026-07-29 so it appears under that day.",
+    "task_template": "ProductivitySuperProductivityPlannerDateTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 35,
+    "run_time": 305.7297534942627,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Super Productivity, create or locate task AW Search Smoke Test, search for it, and stop with the search result visible.",
+    "task_template": "ProductivitySuperProductivitySearchItemTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 69.08148121833801,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Shopt, open AW Express Delivery, add coupon item AW Coupon DEMO10, and stop before checking off the list.",
+    "task_template": "ShoppingShoptAddCouponTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 7,
+    "run_time": 64.06042170524597,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Shopt, open AW Express Delivery and add AW Canvas Backpack and AW Wireless Mouse to the shopping list.",
+    "task_template": "ShoppingShoptAddProductsTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 11,
+    "run_time": 97.5263135433197,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Shopt, open AW Express Delivery and change AW Canvas Backpack quantity to 2.",
+    "task_template": "ShoppingShoptChangeQuantityTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 6,
+    "run_time": 54.70484113693237,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Shopt, create a shopping list or shop named AW Express Delivery and stop with that list open.",
+    "task_template": "ShoppingShoptCreateListTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 9,
+    "run_time": 79.4974136352539,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In Shopt, open AW Express Delivery and remove AW Wireless Mouse from the shopping list.",
+    "task_template": "ShoppingShoptRemoveItemTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 66.85058879852295,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In NewPipe, open your watch history and add a video to a new local playlist named AW Saved Posts.",
+    "task_template": "SocialNewPipeCreatePlaylistTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 40,
+    "run_time": 359.9104266166687,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In NewPipe, open the What's New tab and stop there.",
+    "task_template": "SocialNewPipeOpenWhatsNewTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 6,
+    "run_time": 58.49284076690674,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In NewPipe, open the app notification settings page for new streams and stop there.",
+    "task_template": "SocialNewPipeReviewNotificationsTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 7,
+    "run_time": 66.52145648002625,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In NewPipe, search for creator Android Developers.",
+    "task_template": "SocialNewPipeSearchCreatorTask",
+    "instance_id": 0,
+    "is_successful": 0,
+    "episode_length": 0,
+    "run_time": 255.83848476409912,
+    "exception_info": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/android_env/components/adb_controller.py\", line 122, in execute_command\n    cmd_output = subprocess.check_output(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/opt/android/platform-tools/adb', '-P', '5037', '-s', 'emulator-5554', 'shell', 'monkey', '-p', 'Browser', '1']' returned non-zero exit status 252.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/app/repro/paper_runtime/android_world/suite_utils.py\", line 281, in _run_task\n    interaction_results = run_episode(task)\n                          ^^^^^^^^^^^^^^^^^\n  File \"/app/repro/paper_runtime/android_world/suite_utils.py\", line 501, in run_episode\n    return episode_runner.run_episode(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/repro/paper_runtime/android_world/episode_runner.py\", line 81, in run_episode\n    result = agent.step(goal)\n             ^^^^^^^^^^^^^^^^\n  File \"/app/repro/paper_agent.py\", line 53, in step\n    result = super().step(goal)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/app/repro/paper_runtime/qwen3vl/adapters/android_world.py\", line 2618, in step\n    self.env.execute_action(json_act)\n  File \"/app/repro/paper_agent.py\", line 42, in execute_action\n    return actuation.execute_adb_action(action, state.ui_elements,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/repro/paper_runtime/android_world/env/actuation.py\", line 196, in execute_adb_action\n    adb_utils.launch_app(app_name, env)\n  File \"/app/repro/paper_runtime/android_world/env/adb_utils.py\", line 725, in launch_app\n    response = issue_generic_request(\n               ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/repro/paper_runtime/android_world/env/adb_utils.py\", line 599, in issue_generic_request\n    response = env.execute_adb_call(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/repro/android.py\", line 65, in execute_adb_call\n    response = self.controller.execute_adb_call(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/repro/android.py\", line 56, in execute_adb_call\n    return check_adb_response(request, self._env.execute_adb_call(request))\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/android_env/environment.py\", line 150, in execute_adb_call\n    return self._coordinator.execute_adb_call(call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/android_env/components/coordinator.py\", line 180, in execute_adb_call\n    return self._adb_call_parser.parse(call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/android_env/components/adb_call_parser.py\", line 111, in parse\n    return self._handlers[command_type](request, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/android_env/components/adb_call_parser.py\", line 765, in _handle_generic\n    response, command_output = self._execute_command(\n                               ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/android_env/components/adb_call_parser.py\", line 81, in _execute_command\n    command_output = self._adb_controller.execute_command(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/android_env/components/adb_controller.py\", line 147, in execute_command\n    raise errors.AdbControllerError(\nandroid_env.components.errors.AdbControllerError: Error executing adb command: [adb -P 5037 -s emulator-5554 shell monkey -p Browser 1]\nCaused by: Command '['/opt/android/platform-tools/adb', '-P', '5037', '-s', 'emulator-5554', 'shell', 'monkey', '-p', 'Browser', '1']' returned non-zero exit status 252.\nadb stdout: [b'  bash arg: -p\\n  bash arg: Browser\\n  bash arg: 1\\nargs: [-p, Browser, 1]\\n arg: \"-p\"\\n arg: \"Browser\"\\n arg: \"1\"\\ndata=\"Browser\"\\n** No activities found to run, monkey aborted.\\n']\nadb stderr: [None]\n",
+    "aux_data": null
+  },
+  {
+    "goal": "In NewPipe, search for AW android.",
+    "task_template": "SocialNewPipeSearchTopicTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 22,
+    "run_time": 206.82581400871277,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In App Manager, open NewPipe's notification settings page and stop there.",
+    "task_template": "ToolsAppManagerAdjustNotificationsTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 13,
+    "run_time": 119.28549098968506,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In App Manager, open NewPipe's open supported links page and stop there.",
+    "task_template": "ToolsAppManagerChangeDefaultsTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 12,
+    "run_time": 110.9324083328247,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In App Manager, open NewPipe's app information page.",
+    "task_template": "ToolsAppManagerOpenAppInfoTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 12,
+    "run_time": 109.80809783935547,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In App Manager, open NewPipe's permissions or app-ops page.",
+    "task_template": "ToolsAppManagerOpenPermissionsTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 13,
+    "run_time": 119.69136500358582,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In App Manager, view storage usage for NewPipe cache.",
+    "task_template": "ToolsAppManagerViewStorageTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 4,
+    "run_time": 39.49187970161438,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation 2026-06-12 to 2026-06-14, and stop.",
+    "task_template": "TravelGpsLoggerAddDatesTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 12,
+    "run_time": 115.1754469871521,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation Seoul, and stop.",
+    "task_template": "TravelGpsLoggerAddDestinationTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 11,
+    "run_time": 101.26715850830078,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation AW_REVIEW rating then price, and stop.",
+    "task_template": "TravelGpsLoggerAddReviewSortTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 11,
+    "run_time": 101.14971733093262,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In GPSLogger, enable GPX logging, start a GPS log, add annotation AW L7 Hongdae, and stop.",
+    "task_template": "TravelGpsLoggerAddWaypointTask",
+    "instance_id": 0,
+    "is_successful": 1.0,
+    "episode_length": 11,
+    "run_time": 102.6667377948761,
+    "exception_info": null,
+    "aux_data": null
+  },
+  {
+    "goal": "In GPSLogger, enable GPX logging, start a new GPS log, and stop after a GPX file is created.",
+    "task_template": "TravelGpsLoggerCreateLogTask",
+    "instance_id": 0,
+    "is_successful": 0.0,
+    "episode_length": 10,
+    "run_time": 93.11185216903687,
+    "exception_info": null,
+    "aux_data": null
+  }
+]

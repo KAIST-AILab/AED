@@ -1,0 +1,10 @@
+{
+  "actual_release_wrapper_executed": true,
+  "task_reset": "wrapped.interaction_cache = \"\"",
+  "model_answer": "True",
+  "underlying_environment_answer": "True",
+  "validator_visible_answer": "",
+  "bug_reproduced": true,
+  "weights_loaded": false,
+  "device_used": false
+}

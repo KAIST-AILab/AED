@@ -1,0 +1,28 @@
+{
+  "kind": "environment_validation_not_model_evaluation",
+  "status": "passed",
+  "finished": "2026-12-09T04:14:09.651648+00:00",
+  "regression_checks_passed": 46,
+  "cold_boots_passed": 3,
+  "model_infrastructure_smokes_passed": 4,
+  "audit_image": "sha256:11d17843fc17a186b4bb7f06f30309e78d85738e6d95ff2548d407440f26bac3",
+  "image": "sha256:532e520b8879f59f30289de2bba12a816d4d7ec77cb8a39eb5e474e381359132",
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "audit_checks": {
+    "android-world": 232,
+    "category": 100
+  },
+  "audit_failures": 0,
+  "startup_retries_observed": {
+    "category_audit": 1
+  },
+  "startup_note": "One simultaneous cold boot crashed before task setup. A fresh-device retry passed readiness and the full audit. Subsequent workspace cold boots are serialized; failed boots remain logged and cannot become model results.",
+  "model_campaign": "appgen-aaai27-campaign-20261209-131405",
+  "task_manifest": "typed fields and stable image pixel hashes",
+  "reporting_update": {
+    "regression_checks_passed": 52,
+    "test_context": "Validated inference image with current release source mounted read-only; inference containers unchanged",
+    "native_wallclock_parameters": "native-wallclock-parameters.json",
+    "change": "Document the archived MarkorCreateFolder wall-clock folder name in aggregation. All other task parameters and goals remain strictly compared; original goals, scores and denominators are unchanged."
+  }
+}
