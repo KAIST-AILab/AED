@@ -1,26 +1,37 @@
 # AAAI 2027 checkpoint reproduction
 
 This workflow packages checkpoint evaluation on the seven static suites,
-AndroidWorld, and the 50-task unseen-app suite. Training remains in the existing
-training directories. The model and data are public; inference needs no API key.
+AndroidWorld, and the 50-task unseen-app suite. The repository also includes
+[generation and training](../docs/training.md), with
+[pinned model and dataset downloads](../docs/data.md). The model and data are
+public; inference needs no API key.
 
 <!-- RESULT_STATUS_START -->
-**Evaluation status (2026-12-10): AndroidWorld results are invalidated pending three fresh runs.**
-The release wrapper shadowed `interaction_cache`, preventing the native validators
-from reading answers on all 25 information-retrieval task templates. The third
-run also continued after snapshot-restore warnings. The earlier 35.63 ± 2.21%
-AndroidWorld aggregate is preserved for diagnosis and must not be used as a
-checkpoint performance result. The wrapper is corrected; device and regression
-checks precede a fresh three-run campaign with the same model and task protocol.
+**Evaluation status: all nine benchmarks have three valid complete runs (27 runs).**
+AndroidWorld was rerun from fresh devices after correcting answer forwarding and
+moving app baselines outside Android package-data cleanup. Missing baselines
+or infrastructure failures stop evaluation.
 
-All seven static suites and the app-generalization suite retain their completed
-three-run results (24 valid runs). Their results and the invalidated AndroidWorld
-receipts remain in `results/2026-12-09/`. Investigation evidence is in
-`results/2026-12-10/aw-investigation/`. The diagnostic 47.99% counterfactual from
-saved answers is not a replacement benchmark score.
+| Benchmark | Three-run mean (%) | Sample SD |
+| --- | ---: | ---: |
+| ScreenSpot | 85.69 | 0.00 |
+| ScreenSpot-v2 | 89.54 | 0.00 |
+| FuncPred | 59.85 | 0.00 |
+| RefExp | 85.66 | 0.00 |
+| VWB-AG | 82.52 | 0.00 |
+| VWB-EG | 81.60 | 0.00 |
+| MoTIF | 67.78 | 0.00 |
+| AndroidWorld | 49.71 | 0.90 |
+| App generalization | 48.67 | 4.16 |
+
+The current result bundle is `results/2026-12-10/`. The earlier AndroidWorld
+35.63 ± 2.21% aggregate is invalidated and retained under `results/2026-12-09/`
+for diagnosis. Its answers were hidden from native validators by a wrapper
+state bug. The 47.99% retrospective diagnostic was never used as a benchmark score.
+Static and app-generalization runs were unaffected and are retained unchanged.
 <!-- RESULT_STATUS_END -->
 
-Three-run result records are in `results/2026-12-09/`. These are container rerun
+Current three-run result records are in `results/2026-12-10/`. These are container rerun
 scores; they differ from the paper references. The first full
 AndroidWorld attempt is invalid because 16 tasks encountered infrastructure
 errors (two text-encoding errors, one disconnected-modem SMS setup error, and
@@ -153,11 +164,11 @@ sample standard deviations using Python 3.11+, without Docker, a GPU, or network
 access:
 
 ```bash
-python -m repro.verify_results repro/results/2026-12-09/receipts/manifest.json
+python -m repro.verify_results repro/results/2026-12-10/receipts/manifest.json
 # Write the independently recomputed table:
-python -m repro.verify_results repro/results/2026-12-09/receipts/manifest.json --output .repro/verified-results
+python -m repro.verify_results repro/results/2026-12-10/receipts/manifest.json --output .repro/verified-results
 # Require all nine benchmarks / 27 complete runs (fails while a suite is pending):
-python -m repro.verify_results repro/results/2026-12-09/receipts/manifest.json --require-complete
+python -m repro.verify_results repro/results/2026-12-10/receipts/manifest.json --require-complete
 ```
 
 This recomputes metrics from the saved per-example correctness flags or native
@@ -340,6 +351,13 @@ run outputs, and unrelated working files.
 
 ## Standalone source package
 
+For the complete AED training-and-evaluation release, use:
+
+```bash
+python -m training.release_export .repro/dist/aed-source.tar.gz
+python -m training.release_export --verify .repro/dist/aed-source.tar.gz
+```
+
 Create a shareable source archive with only the evaluation code and reviewed
 result records:
 
@@ -349,7 +367,7 @@ python -m repro.export --verify .repro/dist/appgen-aaai27-source.tar.gz
 ```
 
 The archive contains its own root README and per-file checksum manifest. It
-excludes Git history, host caches, credentials, unrelated training code, and
+excludes Git history, host caches, credentials, training modules, and
 private run directories. Weights, datasets, SDK archives, and APKs are downloaded
 from their pinned sources by the build and evaluation commands. The packaged
 AndroidWorld notices are preserved. A source archive captures the current files;

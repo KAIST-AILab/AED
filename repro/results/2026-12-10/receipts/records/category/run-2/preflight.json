@@ -1,0 +1,64 @@
+{
+  "api": "33",
+  "root": "uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0",
+  "apps": {},
+  "build_fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+  "cpu_online": "0-3",
+  "display_density": "Physical density: 420",
+  "locale": "",
+  "font_scale": "null",
+  "sdk_lock_sha256": "f74ba4db9e7f8f0b75502f83edd3b23cd6f9ec29ff2c095153a99790be6e66f7",
+  "screen_shape": [
+    2400,
+    1080,
+    3
+  ],
+  "ui_elements": 32,
+  "accessibility_services": "null",
+  "accessibility_enabled": "0",
+  "auto_time": "0",
+  "timezone": "UTC",
+  "data_space": "Filesystem       Size Used Avail Use% Mounted on\n/dev/block/dm-34 5.8G 1.3G  4.4G  23% /storage/emulated/0/Android/obb",
+  "category_apps": {
+    "eu.domob.shopt2": {
+      "version_code": 5,
+      "apk_sha256": "35bd38f06262f84d1a942143561f0be3b33ddc7bf115c1bd4e7434e0e322e2ba"
+    },
+    "app.comaps.fdroid": {
+      "version_code": 26050611,
+      "apk_sha256": "20d441e9ab6cf49e55224532ba6c93e1937322eb9094fe2c3f52db920583ccca"
+    },
+    "dev.octoshrimpy.quik.fdroid": {
+      "version_code": 2238,
+      "apk_sha256": "92a3dc72f15f41c99dd660964762b11ad1d570449cb8b4c5ced11c52d7cebba9"
+    },
+    "org.schabi.newpipe": {
+      "version_code": 1010,
+      "apk_sha256": "12e28bdeeec5a9512ec550ba233dc890276f4e73e757ca0e787acede42dc6c1c"
+    },
+    "com.superproductivity.superproductivity": {
+      "version_code": 1804049000,
+      "apk_sha256": "c11a3a7a49571271b3534fa1e86b2b9b2f4b4ca23d7ba149f3d0906011348981"
+    },
+    "org.totschnig.myexpenses": {
+      "version_code": 851,
+      "apk_sha256": "25c09f56b84e19cca1b45bdee91afb09ff9c4122a1bc39627d186768b1b3f41b"
+    },
+    "com.maksimowiczm.foodyou": {
+      "version_code": 122,
+      "apk_sha256": "391535a58b4a5e7b832bd936cf5b583ce68a51f0a3f7f458c37bc91c6ec6be7a"
+    },
+    "com.mendhak.gpslogger": {
+      "version_code": 135,
+      "apk_sha256": "ab835e13119583b2b9048302866ce6a8063a798ec676fd66a4efadd0dbc134a1"
+    },
+    "com.easyfitness": {
+      "version_code": 67,
+      "apk_sha256": "0c8fbfa2586a04a5d6d31a12e1a30ecd3d6d18648fe9e4dbd675d4a435b33740"
+    },
+    "io.github.muntashirakon.AppManager": {
+      "version_code": 445,
+      "apk_sha256": "91b19687e389a50f13cbcb024627417716b3ec6309575007a4444c127f61e150"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "all_three_runs_complete": true,
+  "tasks_per_run": 116,
+  "original_task_instances_retained": true,
+  "image": "sha256:b9c776bb5c3d4f7e0afca5ed3b11bfc03e6baf77dc086b40b20c5da51a9d024f",
+  "emulator_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26",
+  "regression_checks_passed": 67,
+  "smoke_session": "appgen-aaai27-aw-final-validation-20261210-132222",
+  "integrity_probe_session": "appgen-aaai27-aw-final-validation-20261210-132222",
+  "fixes": [
+    "shared answer cache between wrapper and native validators",
+    "native snapshots stored outside Android package-data cleanup",
+    "failed baseline restores stop the run",
+    "root and baseline checks after every episode"
+  ],
+  "original_invalidated_runs_preserved": true,
+  "counterfactual_scores_used": false
+}

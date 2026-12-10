@@ -1,0 +1,109 @@
+{
+  "kind": "recomputed_from_portable_result_receipts",
+  "updated_at": "2026-12-10T11:56:29.880412+00:00",
+  "all_benchmarks_complete": true,
+  "completed_benchmark_runs": 27,
+  "note": "Averages require three complete valid runs. Missing or invalidated suites remain pending.",
+  "invalidated_results": [],
+  "benchmarks": [
+    {
+      "suite": "screenspot",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 85.69182389937107,
+      "run_2_percent": 85.69182389937107,
+      "run_3_percent": 85.69182389937107,
+      "mean_percent": 85.69182389937107,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 90.49
+    },
+    {
+      "suite": "screenspot_v2",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 89.54402515723271,
+      "run_2_percent": 89.54402515723271,
+      "run_3_percent": 89.54402515723271,
+      "mean_percent": 89.54402515723271,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 93.78
+    },
+    {
+      "suite": "funcpred",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 59.85,
+      "run_2_percent": 59.85,
+      "run_3_percent": 59.85,
+      "mean_percent": 59.85,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 62.8
+    },
+    {
+      "suite": "refexp",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 85.66371681415929,
+      "run_2_percent": 85.66371681415929,
+      "run_3_percent": 85.66371681415929,
+      "mean_percent": 85.66371681415929,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 89.03
+    },
+    {
+      "suite": "vwb_ag",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 82.52427184466019,
+      "run_2_percent": 82.52427184466019,
+      "run_3_percent": 82.52427184466019,
+      "mean_percent": 82.52427184466019,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 83.5
+    },
+    {
+      "suite": "vwb_eg",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 81.59806295399515,
+      "run_2_percent": 81.59806295399515,
+      "run_3_percent": 81.59806295399515,
+      "mean_percent": 81.59806295399515,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 91.04
+    },
+    {
+      "suite": "motif",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 67.7827380952381,
+      "run_2_percent": 67.7827380952381,
+      "run_3_percent": 67.7827380952381,
+      "mean_percent": 67.7827380952381,
+      "sample_sd_percent": 0.0,
+      "paper_reference_percent": 82.83
+    },
+    {
+      "suite": "android-world",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 50.43103448275862,
+      "run_2_percent": 50.0,
+      "run_3_percent": 48.706896551724135,
+      "mean_percent": 49.712643678160916,
+      "sample_sd_percent": 0.8972698273560926,
+      "paper_reference_percent": 48.71
+    },
+    {
+      "suite": "category",
+      "status": "completed",
+      "completed_runs": 3,
+      "run_1_percent": 52.0,
+      "run_2_percent": 50.0,
+      "run_3_percent": 44.0,
+      "mean_percent": 48.666666666666664,
+      "sample_sd_percent": 4.163331998932265,
+      "paper_reference_percent": 53.3
+    }
+  ]
+}

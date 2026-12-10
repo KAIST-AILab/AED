@@ -1,0 +1,117 @@
+task_template,num_complete_trials,mean_success_rate,mean_episode_length,total_runtime_s,num_fail_trials,difficulty,optimal_steps,tags
+AudioRecorderRecordAudio,1,1.0,8.0,37.8,0,easy,6,['requires_setup']
+AudioRecorderRecordAudioWithFileName,1,0.0,20.0,91.0,0,easy,10,"['data_entry', 'complex_ui_understanding', 'parameterized']"
+BrowserDraw,1,0.0,11.0,54.4,0,easy,5,"['game_playing', 'parameterized']"
+BrowserMaze,1,0.0,6.0,31.1,0,easy,9,"['game_playing', 'multi_app', 'complex_ui_understanding', 'memorization', 'parameterized']"
+BrowserMultiply,1,0.0,22.0,104.1,0,hard,11,"['math_counting', 'memorization', 'screen_reading']"
+CameraTakePhoto,1,0.0,10.0,47.2,0,easy,2,['']
+CameraTakeVideo,1,0.0,10.0,47.6,0,medium,3,['']
+ClockStopWatchPausedVerify,1,1.0,4.0,19.3,0,easy,1,['verification']
+ClockStopWatchRunning,1,1.0,5.0,23.5,0,easy,3,['']
+ClockTimerEntry,1,0.0,10.0,48.4,0,easy,3,"['data_entry', 'parameterized']"
+ContactsAddContact,1,1.0,10.0,48.4,0,easy,5,"['data_entry', 'parameterized']"
+ContactsNewContactDraft,1,1.0,11.0,52.1,0,easy,6,"['screen_reading', 'data_entry']"
+ExpenseAddMultiple,1,0.0,22.0,104.2,0,medium,20,"['data_entry', 'parameterized']"
+ExpenseAddMultipleFromGallery,1,0.0,16.0,79.3,0,hard,10,"['multi_app', 'screen_reading', 'data_entry', 'information_retrieval', 'parameterized']"
+ExpenseAddMultipleFromMarkor,1,0.0,4.0,21.1,0,hard,15,"['transcription', 'repetition', 'multi_app', 'data_entry', 'memorization', 'parameterized']"
+ExpenseAddSingle,1,0.0,12.0,65.4,0,easy,6,"['parameterized', 'data_entry', 'search']"
+ExpenseDeleteDuplicates,1,1.0,9.0,47.3,0,medium,6,"['data_edit', 'parameterized']"
+ExpenseDeleteDuplicates2,1,1.0,12.0,61.1,0,medium,9,"['data_edit', 'requires_setup', 'parameterized']"
+ExpenseDeleteMultiple,1,1.0,13.0,63.1,0,easy,10,"['data_edit', 'parameterized']"
+ExpenseDeleteMultiple2,1,1.0,16.0,75.6,0,hard,17,"['screen_reading', 'parameterized']"
+ExpenseDeleteSingle,1,1.0,7.0,33.9,0,easy,3,"['screen_reading', 'parameterized']"
+FilesDeleteFile,1,0.0,22.0,103.3,0,medium,4,"['data_edit', 'parameterized']"
+FilesMoveFile,1,0.0,13.0,64.7,0,medium,10,"['search', 'screen_reading', 'parameterized']"
+MarkorAddNoteHeader,1,0.0,12.0,61.3,0,medium,6,"['data_entry', 'parameterized']"
+MarkorChangeNoteContent,1,0.0,12.0,56.2,0,medium,5,"['data_entry', 'requires_setup', 'parameterized']"
+MarkorCreateFolder,1,1.0,6.0,34.2,0,easy,4,"['data_entry', 'parameterized']"
+MarkorCreateNote,1,0.0,7.0,34.1,0,medium,8,"['data_entry', 'parameterized']"
+MarkorCreateNoteAndSms,1,0.0,18.0,98.5,0,hard,9,"['multi_app', 'data_entry', 'parameterized']"
+MarkorCreateNoteFromClipboard,1,0.0,14.0,72.7,0,medium,7,"['data_entry', 'parameterized']"
+MarkorDeleteAllNotes,1,0.0,14.0,72.1,0,easy,7,"['data_edit', 'repetition', 'parameterized']"
+MarkorDeleteNewestNote,1,0.0,10.0,45.8,0,easy,4,"['data_edit', 'parameterized']"
+MarkorDeleteNote,1,0.0,7.0,39.6,0,easy,5,"['data_edit', 'requires_setup', 'parameterized']"
+MarkorEditNote,1,1.0,7.0,32.2,0,easy,4,"['data_edit', 'transcription', 'parameterized']"
+MarkorMergeNotes,1,0.0,78.0,424.7,0,hard,39,"['data_edit', 'data_entry', 'parameterized']"
+MarkorMoveNote,1,0.0,14.0,71.8,0,medium,7,"['parameterized', 'complex_ui_understanding']"
+MarkorTranscribeReceipt,1,0.0,11.0,52.7,0,medium,9,"['transcription', 'data_entry', 'multi_app', 'screen_reading', 'memorization', 'parameterized']"
+MarkorTranscribeVideo,1,0.0,20.0,102.6,0,hard,10,"['multi_app', 'transcription', 'requires_setup', 'memorization', 'screen_reading', 'parameterized']"
+NotesIsTodo,1,1.0,3.0,21.7,0,easy,2,"['information_retrieval', 'parameterized']"
+NotesMeetingAttendeeCount,1,1.0,6.0,33.6,0,easy,3,"['search', 'parameterized']"
+NotesRecipeIngredientCount,1,1.0,5.0,29.0,0,easy,2,"['search', 'parameterized']"
+NotesTodoItemCount,1,1.0,5.0,27.8,0,medium,5,"['information_retrieval', 'math_counting', 'parameterized']"
+OpenAppTaskEval,1,1.0,5.0,28.2,0,easy,2,['parameterized']
+OsmAndFavorite,1,1.0,11.0,56.1,0,medium,6,"['search', 'complex_ui_understanding', 'parameterized']"
+OsmAndMarker,1,0.0,20.0,106.3,0,hard,10,"['complex_ui_understanding', 'search', 'parameterized']"
+OsmAndTrack,1,0.0,120.0,631.0,0,hard,60,"['complex_ui_understanding', 'search', 'data_entry', 'repetition', 'parameterized']"
+RecipeAddMultipleRecipes,1,0.0,60.0,275.4,0,medium,34,"['data_entry', 'parameterized']"
+RecipeAddMultipleRecipesFromImage,1,0.0,60.0,306.5,0,hard,13,"['transcription', 'screen_reading', 'data_entry', 'complex_ui_understanding', 'parameterized']"
+RecipeAddMultipleRecipesFromMarkor,1,0.0,60.0,311.1,0,hard,24,"['data_entry', 'multi_app', 'screen_reading', 'memorization', 'parameterized']"
+RecipeAddMultipleRecipesFromMarkor2,1,0.0,20.0,99.7,0,hard,26,"['parameterized', 'screen_reading', 'complex_ui_understanding', 'repetition', 'multi_app', 'data_entry', 'information_retrieval']"
+RecipeAddSingleRecipe,1,0.0,24.0,116.7,0,easy,12,"['data_entry', 'parameterized']"
+RecipeDeleteDuplicateRecipes,1,1.0,7.0,35.2,0,easy,4,"['search', 'data_edit', 'screen_reading', 'repetition', 'parameterized']"
+RecipeDeleteDuplicateRecipes2,1,0.0,24.0,119.4,0,medium,11,"['repetition', 'data_edit', 'parameterized']"
+RecipeDeleteDuplicateRecipes3,1,0.0,11.0,55.4,0,medium,16,"['data_edit', 'parameterized']"
+RecipeDeleteMultipleRecipes,1,1.0,15.0,72.5,0,easy,12,"['data_edit', 'parameterized']"
+RecipeDeleteMultipleRecipesWithConstraint,1,1.0,5.0,24.5,0,hard,20,"['screen_reading', 'repetition', 'parameterized']"
+RecipeDeleteMultipleRecipesWithNoise,1,1.0,31.0,156.6,0,medium,17,"['parameterized', 'search', 'complex_ui_understanding', 'repetition']"
+RecipeDeleteSingleRecipe,1,1.0,7.0,35.0,0,easy,5,"['data_edit', 'search', 'parameterized']"
+RecipeDeleteSingleWithRecipeWithNoise,1,1.0,8.0,38.2,0,easy,10,"['search', 'screen_reading', 'data_edit', 'parameterized']"
+RetroCreatePlaylist,1,0.0,19.0,97.3,0,medium,12,"['data_entry', 'repetition', 'parameterized']"
+RetroPlayingQueue,1,1.0,19.0,92.8,0,easy,16,['parameterized']
+RetroPlaylistDuration,1,0.0,30.0,157.9,0,medium,15,"['math_counting', 'complex_ui_understanding', 'repetition', 'parameterized']"
+RetroSavePlaylist,1,0.5,24.0,122.0,0,hard,25,"['search', 'repetition', 'parameterized']"
+SaveCopyOfReceiptTaskEval,1,1.0,11.0,56.0,0,hard,8,"['parameterized', 'complex_ui_understanding']"
+SimpleCalendarAddOneEvent,1,1.0,21.0,101.1,0,hard,17,"['data_entry', 'complex_ui_understanding', 'parameterized']"
+SimpleCalendarAddOneEventInTwoWeeks,1,1.0,25.0,119.9,0,medium,10,"['data_entry', 'math_counting', 'parameterized']"
+SimpleCalendarAddOneEventRelativeDay,1,0.0,20.0,96.5,0,easy,17,"['data_entry', 'parameterized']"
+SimpleCalendarAddOneEventTomorrow,1,1.0,20.0,99.4,0,easy,13,"['data_entry', 'parameterized']"
+SimpleCalendarAddRepeatingEvent,1,0.0,18.0,86.0,0,easy,14,"['data_entry', 'complex_ui_understanding', 'parameterized']"
+SimpleCalendarAnyEventsOnDate,1,1.0,4.0,19.4,0,easy,4,"['information_retrieval', 'parameterized']"
+SimpleCalendarDeleteEvents,1,1.0,13.0,63.9,0,easy,7,"['parameterized', 'data_edit']"
+SimpleCalendarDeleteEventsOnRelativeDay,1,1.0,10.0,48.0,0,medium,6,"['data_edit', 'parameterized']"
+SimpleCalendarDeleteOneEvent,1,1.0,7.0,35.4,0,easy,6,"['data_edit', 'complex_ui_understanding', 'parameterized']"
+SimpleCalendarEventOnDateAtTime,1,1.0,4.0,22.4,0,medium,3,"['information_retrieval', 'parameterized']"
+SimpleCalendarEventsInNextWeek,1,0.0,3.0,17.5,0,easy,3,"['data_entry', 'parameterized']"
+SimpleCalendarEventsInTimeRange,1,1.0,4.0,20.0,0,easy,2,"['complex_ui_understanding', 'screen_reading', 'search', 'transcription', 'information_retrieval', 'parameterized']"
+SimpleCalendarEventsOnDate,1,1.0,4.0,21.6,0,medium,4,"['information_retrieval', 'parameterized']"
+SimpleCalendarFirstEventAfterStartTime,1,1.0,4.0,22.3,0,easy,2,"['parameterized', 'screen_reading']"
+SimpleCalendarLocationOfEvent,1,1.0,5.0,25.5,0,easy,4,"['search', 'parameterized']"
+SimpleCalendarNextEvent,1,0.0,4.0,20.4,0,easy,4,"['complex_ui_understanding', 'screen_reading', 'information_retrieval', 'parameterized']"
+SimpleCalendarNextMeetingWithPerson,1,1.0,5.0,24.7,0,medium,5,"['information_retrieval', 'parameterized']"
+SimpleDrawProCreateDrawing,1,0.0,18.0,85.4,0,easy,9,"['data_entry', 'parameterized']"
+SimpleSmsReply,1,1.0,6.0,41.4,0,easy,4,"['search', 'data_entry', 'parameterized']"
+SimpleSmsReplyMostRecent,1,1.0,8.0,60.9,0,medium,5,['parameterized']
+SimpleSmsResend,1,1.0,6.0,52.2,0,medium,6,['parameterized']
+SimpleSmsSend,1,1.0,9.0,55.2,0,medium,6,['parameterized']
+SimpleSmsSendClipboardContent,1,1.0,11.0,64.5,0,easy,6,"['data_entry', 'parameterized']"
+SimpleSmsSendReceivedAddress,1,0.0,10.0,73.2,0,medium,9,"['information_retrieval', 'parameterized']"
+SportsTrackerActivitiesCountForWeek,1,0.0,6.0,32.3,0,easy,3,"['search', 'requires_setup', 'parameterized']"
+SportsTrackerActivitiesOnDate,1,0.0,7.0,34.3,0,hard,10,"['search', 'complex_ui_understanding', 'screen_reading', 'information_retrieval', 'transcription', 'parameterized']"
+SportsTrackerActivityDuration,1,0.0,10.0,49.6,0,easy,6,"['information_retrieval', 'parameterized']"
+SportsTrackerLongestDistanceActivity,1,0.0,9.0,50.9,0,easy,2,"['parameterized', 'screen_reading', 'information_retrieval', 'math_counting']"
+SportsTrackerTotalDistanceForCategoryOverInterval,1,0.0,8.0,44.3,0,hard,11,"['search', 'parameterized', 'math_counting']"
+SportsTrackerTotalDurationForCategoryThisWeek,1,0.0,6.0,31.7,0,hard,8,"['math_counting', 'search', 'parameterized']"
+SystemBluetoothTurnOff,1,0.0,10.0,44.4,0,easy,2,['']
+SystemBluetoothTurnOffVerify,1,0.0,10.0,46.6,0,easy,2,['verification']
+SystemBluetoothTurnOn,1,1.0,7.0,33.4,0,easy,2,['screen_reading']
+SystemBluetoothTurnOnVerify,1,1.0,8.0,37.3,0,easy,2,['verification']
+SystemBrightnessMax,1,0.0,10.0,48.0,0,easy,3,['']
+SystemBrightnessMaxVerify,1,0.0,10.0,53.8,0,easy,2,['verification']
+SystemBrightnessMin,1,1.0,8.0,38.4,0,easy,3,['']
+SystemBrightnessMinVerify,1,0.0,10.0,49.1,0,easy,3,['verification']
+SystemCopyToClipboard,1,0.0,10.0,47.8,0,easy,2,"['data_entry', 'parameterized']"
+SystemWifiTurnOff,1,1.0,5.0,22.8,0,easy,3,['screen_reading']
+SystemWifiTurnOffVerify,1,1.0,3.0,15.4,0,easy,3,['verification']
+SystemWifiTurnOn,1,1.0,7.0,35.1,0,easy,3,['screen_reading']
+SystemWifiTurnOnVerify,1,1.0,4.0,18.2,0,easy,3,['verification']
+TasksCompletedTasksForDate,1,0.0,4.0,22.2,0,medium,5,"['information_retrieval', 'search', 'parameterized']"
+TasksDueNextWeek,1,0.0,5.0,27.1,0,medium,6,"['information_retrieval', 'parameterized']"
+TasksDueOnDate,1,1.0,4.0,20.3,0,easy,2,"['search', 'parameterized']"
+TasksHighPriorityTasks,1,1.0,4.0,20.6,0,medium,2,"['complex_ui_understanding', 'search', 'information_retrieval', 'transcription', 'parameterized']"
+TasksHighPriorityTasksDueOnDate,1,0.0,6.0,31.2,0,medium,5,"['information_retrieval', 'screen_reading', 'parameterized']"
+TasksIncompleteTasksOnDate,1,1.0,2.0,11.6,0,easy,2,"['parameterized', 'screen_reading', 'information_retrieval']"
+TurnOffWifiAndTurnOnBluetooth,1,1.0,11.0,45.8,0,medium,5,['']
+TurnOnWifiAndOpenApp,1,1.0,7.0,31.4,0,easy,4,['parameterized']
+VlcCreatePlaylist,1,0.0,28.0,140.9,0,medium,14,"['data_edit', 'repetition', 'parameterized']"
+VlcCreateTwoPlaylists,1,0.0,48.0,287.8,0,medium,24,"['data_entry', 'requires_setup', 'parameterized']"

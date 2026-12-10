@@ -30,4 +30,10 @@ python -m training.release_export /tmp/aed-source.tar.gz
 python -m training.release_export --verify /tmp/aed-source.tar.gz
 ```
 
-The exporter verifies the evaluation handoff manifest and includes the explicit training allowlist. The archive contains a combined checksum manifest. The checkout's evaluation manifest remains under the handoff's control. Private coordination records, runtime outputs, credentials, and data and model payloads stay outside the archive.
+The exporter checks evaluated runtime and result files against the preserved
+`repro/evaluation_source_manifest.json` and includes the explicit training
+allowlist. Only the root README and evaluation README may change without
+changing that historical evaluation snapshot. `SOURCE_MANIFEST.json` records
+the combined training-and-evaluation source. An extracted combined archive can
+be exported again with the same command. Private coordination records, runtime
+outputs, credentials, and data and model payloads stay outside the archive.

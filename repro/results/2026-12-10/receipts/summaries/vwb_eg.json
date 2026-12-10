@@ -1,0 +1,53 @@
+{
+  "completed_runs": 3,
+  "run_percent": [
+    81.59806295399515,
+    81.59806295399515,
+    81.59806295399515
+  ],
+  "mean_percent": 81.59806295399515,
+  "sample_standard_deviation_percent": 0.0,
+  "standard_deviation_ddof": 1,
+  "runs": [
+    "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-static-20261207-185915/results/evaluation",
+    "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-static-20261208-223322/results/evaluation",
+    "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-static-20261208-231213/results/evaluation"
+  ],
+  "contract": {
+    "suite": "vwb_eg",
+    "dataset": {
+      "repo": "HongxinLi/VWB-EG",
+      "revision": "622bce833d84f27dc9a5ebbb1200bcaffb5ef16b",
+      "split": "test",
+      "rows": 413,
+      "paper_percent": 91.04,
+      "data_files": [
+        "data/test-00000-of-00001.parquet"
+      ]
+    },
+    "model": {
+      "repo": "luca0621/appgen-qwen3-uedgrpo-ngc-amex-pbrs-v32r12-step100",
+      "revision": "58be2eec39b1f31291347b9153e55d7ccec91b5d",
+      "prompt_sha256": "59ac91119c8b6f2aa92395b6a8507f5a6a82e407799b5104a7d3b82368f8caba"
+    },
+    "protocol": {
+      "implementation": "eval/eval_*_aw.py",
+      "prompt": "checkpoint appgen_system_prompt.txt",
+      "guided": false,
+      "coordinate_denominator": 1000,
+      "max_new_tokens": 220,
+      "pixel_budget": 2629536,
+      "note": "Existing evaluators preserved. Paper-score equivalence must be established by completed reruns; MoTIF uses the existing point-in-box metric and includes unscoreable rows in its denominator."
+    },
+    "evaluator_sha256": "11da8c6e2a7695a0d05d0bd005df90d0a909a35649f0c27f8bd4d730faaaad57",
+    "prediction_writer_sha256": "ce0aa217a87cba06f0bf2838e49d3eade845ccfcb524e416303632e6ad5fe9e7",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.3",
+      "datasets": "3.6.0",
+      "Pillow": "11.3.0",
+      "qwen-vl-utils": "0.0.14"
+    },
+    "gpu": "NVIDIA A100 80GB PCIe"
+  }
+}

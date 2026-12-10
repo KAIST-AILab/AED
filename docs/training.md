@@ -58,7 +58,7 @@ docker run --rm --gpus all --shm-size=32g \
   python -m training.grpo --model /inputs/sft --environments /inputs/envs --output /runs/aed
 ```
 
-Use `--gpus all` only on a dedicated host with exactly eight assigned H200s, or explicitly list the eight authorized GPU IDs. The runner checks the visible world size. The default finite pool stops if an unseen category/difficulty cell is exhausted. An explicit `--live-generation` with `-e GOOGLE_API_KEY` enables background replenishment and synchronous fallback. The exact provider responses and background timing can vary.
+Use `--gpus all` only on a dedicated host with exactly eight assigned H200s, or explicitly list the eight authorized GPU IDs. The two-GPU SFT and eight-GPU GRPO commands are for assigned training hosts; do not run them on this server, where only GPU 2 is authorized. The runner checks the visible world size. The default finite pool stops if an unseen category/difficulty cell is exhausted. An explicit `--live-generation` with `-e GOOGLE_API_KEY` enables background replenishment and synchronous fallback. The exact provider responses and background timing can vary.
 
 Run controls in separate output directories.
 
@@ -100,4 +100,4 @@ docker run --rm --gpus 'device=0' -v "$DATA_DIR:/inputs:ro" -v "$RUN_DIR:/runs" 
   --max_pixels 2629536 --output_file /runs/appgen-heldout.json
 ```
 
-Run `--plan` or the documented CPU tests before a training job. On the development server GPU 2 is the only assigned GPU and is occupied by checkpoint evaluation. Keep multi-GPU jobs off this host while that restriction applies.
+Run `--plan` or the documented CPU tests before a training job. The checkpoint evaluation campaign has completed. On the development server GPU 2 remains the only assigned GPU, with the resident model service loaded. Keep multi-GPU jobs off this host while that restriction applies.

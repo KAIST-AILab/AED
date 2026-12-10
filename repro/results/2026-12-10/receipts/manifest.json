@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "benchmarks": [
+    {
+      "suite": "screenspot",
+      "summary": "summaries/screenspot.json",
+      "runs": [
+        "records/screenspot/run-1",
+        "records/screenspot/run-2",
+        "records/screenspot/run-3"
+      ]
+    },
+    {
+      "suite": "screenspot_v2",
+      "summary": "summaries/screenspot_v2.json",
+      "runs": [
+        "records/screenspot_v2/run-1",
+        "records/screenspot_v2/run-2",
+        "records/screenspot_v2/run-3"
+      ]
+    },
+    {
+      "suite": "funcpred",
+      "summary": "summaries/funcpred.json",
+      "runs": [
+        "records/funcpred/run-1",
+        "records/funcpred/run-2",
+        "records/funcpred/run-3"
+      ]
+    },
+    {
+      "suite": "refexp",
+      "summary": "summaries/refexp.json",
+      "runs": [
+        "records/refexp/run-1",
+        "records/refexp/run-2",
+        "records/refexp/run-3"
+      ]
+    },
+    {
+      "suite": "vwb_ag",
+      "summary": "summaries/vwb_ag.json",
+      "runs": [
+        "records/vwb_ag/run-1",
+        "records/vwb_ag/run-2",
+        "records/vwb_ag/run-3"
+      ]
+    },
+    {
+      "suite": "vwb_eg",
+      "summary": "summaries/vwb_eg.json",
+      "runs": [
+        "records/vwb_eg/run-1",
+        "records/vwb_eg/run-2",
+        "records/vwb_eg/run-3"
+      ]
+    },
+    {
+      "suite": "motif",
+      "summary": "summaries/motif.json",
+      "runs": [
+        "records/motif/run-1",
+        "records/motif/run-2",
+        "records/motif/run-3"
+      ]
+    },
+    {
+      "suite": "android-world",
+      "summary": "summaries/android-world.json",
+      "runs": [
+        "records/android-world/run-1",
+        "records/android-world/run-2",
+        "records/android-world/run-3"
+      ]
+    },
+    {
+      "suite": "category",
+      "summary": "summaries/category.json",
+      "runs": [
+        "records/category/run-1",
+        "records/category/run-2",
+        "records/category/run-3"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Package the evaluation handoff and explicit training sources into one archive."""
+"""Package the verified evaluation runtime and training sources into one archive."""
 
 import argparse
 import gzip
@@ -12,21 +12,27 @@ from repro.export import PREFIX, TOKEN, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = "training/release_files.json"
+EVALUATION_MANIFEST = "repro/evaluation_source_manifest.json"
+# Documentation can describe the completed training/evaluation release without
+# changing the runtime bytes used to obtain the recorded benchmark results.
+EDITABLE_DOCUMENTATION = {"README.md", "repro/README.md"}
 
 
 def release_files(root):
-    evaluation_manifest = json.loads((root / "SOURCE_MANIFEST.json").read_text())
+    root = Path(root).resolve()
+    evaluation_manifest = json.loads((root / EVALUATION_MANIFEST).read_text())
     if evaluation_manifest["format_version"] != 1:
         raise ValueError("Unknown evaluation manifest format")
     expected = evaluation_manifest["files"]
-    additions = set(json.loads((root / ALLOWLIST).read_text())) | {ALLOWLIST}
+    additions = set(json.loads((root / ALLOWLIST).read_text())) | {ALLOWLIST, EVALUATION_MANIFEST}
     overlap = additions & set(expected)
     if overlap:
         raise ValueError(f"Training allowlist overlaps evaluation handoff: {sorted(overlap)}")
     result = {}
     for name in sorted(set(expected) | additions):
         relative = PurePosixPath(name)
-        if relative.is_absolute() or ".." in relative.parts:
+        if (relative.is_absolute() or ".." in relative.parts or "\\" in name
+                or relative.as_posix() != name or name == "."):
             raise ValueError(f"Invalid source path: {name}")
         path = root / name
         if path.is_symlink() or path.resolve() != path.absolute():
@@ -34,7 +40,8 @@ def release_files(root):
         data = path.read_bytes()
         if TOKEN.search(data):
             raise ValueError(f"Credential-like bytes in {name}")
-        if name in expected and hashlib.sha256(data).hexdigest() != expected[name]:
+        if (name in expected and name not in EDITABLE_DOCUMENTATION
+                and hashlib.sha256(data).hexdigest() != expected[name]):
             raise ValueError(f"Evaluation handoff checksum mismatch: {name}")
         result[name] = data
     return result

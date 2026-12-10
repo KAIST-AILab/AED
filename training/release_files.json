@@ -84,6 +84,7 @@
   "tests/test_catalog_categories.py",
   "tests/test_chrome_injection.py",
   "tests/test_cross_app_navigation.py",
+  "tests/test_release_export.py",
   "tests/test_state_engine.py",
   "train_swift.py",
   "training/__init__.py",

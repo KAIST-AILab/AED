@@ -1,0 +1,217 @@
+{
+  "api": "33",
+  "root": "uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0",
+  "apps": {
+    "com.example.androidworld": {
+      "installed": true,
+      "version_code": 1,
+      "version_name": "1.0",
+      "new_permission_grants": {}
+    },
+    "com.dimowner.audiorecorder": {
+      "installed": true,
+      "version_code": 926,
+      "version_name": "0.9.26",
+      "new_permission_grants": {}
+    },
+    "com.android.camera2": {
+      "installed": true,
+      "version_code": 20002000,
+      "version_name": "2.0.002",
+      "new_permission_grants": {
+        "android.permission.BIND_WALLPAPER": false
+      }
+    },
+    "com.android.chrome": {
+      "installed": true,
+      "version_code": 541412337,
+      "version_name": "109.0.5414.123",
+      "new_permission_grants": {
+        "android.permission.MANAGE_CLOUDSEARCH": false,
+        "android.permission.REQUEST_INSTALL_PACKAGES": false
+      }
+    },
+    "ca.zgrs.clipper": {
+      "installed": true,
+      "version_code": 1,
+      "version_name": "1.1",
+      "new_permission_grants": {}
+    },
+    "com.google.android.deskclock": {
+      "installed": true,
+      "version_code": 74001498,
+      "version_name": "7.4 (504317960)",
+      "new_permission_grants": {
+        "android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND": false,
+        "android.permission.INTERACT_ACROSS_PROFILES": false
+      }
+    },
+    "com.google.android.contacts": {
+      "installed": true,
+      "version_code": 2960682,
+      "version_name": "4.1.17.505591926",
+      "new_permission_grants": {}
+    },
+    "com.google.android.dialer": {
+      "installed": true,
+      "version_code": 11348630,
+      "version_name": "100.0.512999549",
+      "new_permission_grants": {}
+    },
+    "com.arduia.expense": {
+      "installed": true,
+      "version_code": 11,
+      "version_name": "1.0.0-beta05",
+      "new_permission_grants": {}
+    },
+    "com.google.android.documentsui": {
+      "installed": true,
+      "version_code": 330543000,
+      "version_name": "t_frc_doc_330543000",
+      "new_permission_grants": {}
+    },
+    "net.cozic.joplin": {
+      "installed": true,
+      "version_code": 2097740,
+      "version_name": "3.0.1",
+      "new_permission_grants": {}
+    },
+    "net.gsantner.markor": {
+      "installed": true,
+      "version_code": 146,
+      "version_name": "2.10.9",
+      "new_permission_grants": {
+        "android.permission.MANAGE_EXTERNAL_STORAGE": false,
+        "android.permission.REQUEST_INSTALL_PACKAGES": false
+      }
+    },
+    "com.google.androidenv.miniwob": {
+      "installed": true,
+      "version_code": 0,
+      "version_name": "null",
+      "new_permission_grants": {}
+    },
+    "de.dennisguse.opentracks": {
+      "installed": true,
+      "version_code": 5705,
+      "version_name": "v4.11.3",
+      "new_permission_grants": {}
+    },
+    "net.osmand": {
+      "installed": true,
+      "version_code": 4613,
+      "version_name": "4.6.13",
+      "new_permission_grants": {}
+    },
+    "com.flauschcode.broccoli": {
+      "installed": true,
+      "version_code": 1020600,
+      "version_name": "1.2.6",
+      "new_permission_grants": {}
+    },
+    "code.name.monkey.retromusic": {
+      "installed": true,
+      "version_code": 10603,
+      "version_name": "6.1.0",
+      "new_permission_grants": {
+        "android.permission.WRITE_SETTINGS": false
+      }
+    },
+    "com.android.settings": {
+      "installed": true,
+      "version_code": 33,
+      "version_name": "13",
+      "new_permission_grants": {}
+    },
+    "com.simplemobiletools.calendar.pro": {
+      "installed": true,
+      "version_code": 238,
+      "version_name": "6.22.2",
+      "new_permission_grants": {}
+    },
+    "com.simplemobiletools.draw.pro": {
+      "installed": true,
+      "version_code": 79,
+      "version_name": "6.9.3",
+      "new_permission_grants": {}
+    },
+    "com.simplemobiletools.gallery.pro": {
+      "installed": true,
+      "version_code": 396,
+      "version_name": "6.28.1",
+      "new_permission_grants": {
+        "android.permission.MANAGE_EXTERNAL_STORAGE": false,
+        "android.permission.MANAGE_MEDIA": false
+      }
+    },
+    "com.simplemobiletools.smsmessenger": {
+      "installed": true,
+      "version_code": 85,
+      "version_name": "5.19.3",
+      "new_permission_grants": {}
+    },
+    "org.tasks": {
+      "installed": true,
+      "version_code": 130605,
+      "version_name": "13.6.3",
+      "new_permission_grants": {}
+    },
+    "org.videolan.vlc": {
+      "installed": true,
+      "version_code": 13050408,
+      "version_name": "3.5.4",
+      "new_permission_grants": {
+        "android.permission.WRITE_SETTINGS": false,
+        "android.permission.MANAGE_EXTERNAL_STORAGE": false
+      }
+    }
+  },
+  "build_fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+  "cpu_online": "0-3",
+  "display_density": "Physical density: 420",
+  "locale": "",
+  "font_scale": "null",
+  "sdk_lock_sha256": "f74ba4db9e7f8f0b75502f83edd3b23cd6f9ec29ff2c095153a99790be6e66f7",
+  "snapshot_root": "/data/local/tmp/android_world/snapshots",
+  "sms": {
+    "default_package": "com.simplemobiletools.smsmessenger",
+    "incoming_delivery": true
+  },
+  "screen_shape": [
+    2400,
+    1080,
+    3
+  ],
+  "ui_elements": 30,
+  "accessibility_services": "com.google.androidenv.accessibilityforwarder/com.google.androidenv.accessibilityforwarder.AccessibilityForwarder",
+  "accessibility_enabled": "1",
+  "auto_time": "0",
+  "timezone": "UTC",
+  "data_space": "Filesystem       Size Used Avail Use% Mounted on\n/dev/block/dm-34 5.8G 1.6G  4.1G  29% /storage/emulated/0/Android/obb",
+  "required_baseline_directories": [
+    "/data/local/tmp/android_world/snapshots/com.example.androidworld",
+    "/data/local/tmp/android_world/snapshots/com.dimowner.audiorecorder",
+    "/data/local/tmp/android_world/snapshots/com.android.camera2",
+    "/data/local/tmp/android_world/snapshots/com.android.chrome",
+    "/data/local/tmp/android_world/snapshots/ca.zgrs.clipper",
+    "/data/local/tmp/android_world/snapshots/com.google.android.deskclock",
+    "/data/local/tmp/android_world/snapshots/com.google.android.contacts",
+    "/data/local/tmp/android_world/snapshots/com.google.android.dialer",
+    "/data/local/tmp/android_world/snapshots/com.arduia.expense",
+    "/data/local/tmp/android_world/snapshots/com.google.android.documentsui",
+    "/data/local/tmp/android_world/snapshots/net.cozic.joplin",
+    "/data/local/tmp/android_world/snapshots/net.gsantner.markor",
+    "/data/local/tmp/android_world/snapshots/com.google.androidenv.miniwob",
+    "/data/local/tmp/android_world/snapshots/de.dennisguse.opentracks",
+    "/data/local/tmp/android_world/snapshots/net.osmand",
+    "/data/local/tmp/android_world/snapshots/com.flauschcode.broccoli",
+    "/data/local/tmp/android_world/snapshots/code.name.monkey.retromusic",
+    "/data/local/tmp/android_world/snapshots/com.android.settings",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.calendar.pro",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.draw.pro",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.gallery.pro",
+    "/data/local/tmp/android_world/snapshots/com.simplemobiletools.smsmessenger",
+    "/data/local/tmp/android_world/snapshots/org.tasks",
+    "/data/local/tmp/android_world/snapshots/org.videolan.vlc"
+  ]
+}

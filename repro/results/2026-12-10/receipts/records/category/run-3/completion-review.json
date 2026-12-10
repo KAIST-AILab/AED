@@ -1,0 +1,24 @@
+{
+  "policy": "unmapped_app_alias_with_android_rejection_v1",
+  "reviewed_at": "2026-12-09T23:09:02.546340+00:00",
+  "results_sha256": "bea9ea30fe7a14101ba220b57d58548111a34f1043d6448503d972b8f9a7c321",
+  "incomplete_sha256": "f93c0c3d1b09422ca5fa3454d2d5d9bb2ac6155ea1458a6d01db234f39f6b399",
+  "agent_action_errors": [
+    {
+      "task": "SocialNewPipeSearchCreatorTask",
+      "kind": "unmapped_app_alias",
+      "app_name": "Browser",
+      "score_retained": 0,
+      "exception_sha256": "90ab0d8141922349cfa24943a2a491984610d824c1c0ed562f2ba49c0a588cf7"
+    }
+  ],
+  "scores_modified": false,
+  "tasks_rerun": 0,
+  "reason": "Native harness already scored the unmapped Browser action zero; the wrapper incorrectly treated every exception as infrastructure failure.",
+  "recorded_prior_actions": 25,
+  "rejected_action_index": 26,
+  "evidence_log_sha256": "2131e9ffc5d7d61fd27030fc86b580bc1ef7b08f9b21c0f98a4a08d66baeb747",
+  "evidence_excerpt_sha256": "6df3e69ca960011f3b805b3d6c65f6933fbd347906343e58ae465b03583e629b",
+  "original_episode_length": 0,
+  "original_episode_length_note": "The archived failure helper emits 0 after an exception; the 25 preceding steps remain in steps.jsonl."
+}

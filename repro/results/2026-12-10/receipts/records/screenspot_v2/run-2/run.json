@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "suite": "screenspot_v2",
+  "dataset": {
+    "repo": "HongxinLi/ScreenSpot_v2",
+    "revision": "7386eb340a78e29c44add97a5958915864e7f3af",
+    "split": "test",
+    "rows": 1272,
+    "paper_percent": 93.78,
+    "data_files": [
+      "data/test-00000-of-00002.parquet",
+      "data/test-00001-of-00002.parquet"
+    ]
+  },
+  "model": {
+    "repo": "luca0621/appgen-qwen3-uedgrpo-ngc-amex-pbrs-v32r12-step100",
+    "revision": "58be2eec39b1f31291347b9153e55d7ccec91b5d",
+    "prompt_sha256": "59ac91119c8b6f2aa92395b6a8507f5a6a82e407799b5104a7d3b82368f8caba"
+  },
+  "limit": null,
+  "full_benchmark": true,
+  "protocol": {
+    "implementation": "eval/eval_*_aw.py",
+    "prompt": "checkpoint appgen_system_prompt.txt",
+    "guided": false,
+    "coordinate_denominator": 1000,
+    "max_new_tokens": 220,
+    "pixel_budget": 2629536,
+    "note": "Existing evaluators preserved. Paper-score equivalence must be established by completed reruns; MoTIF uses the existing point-in-box metric and includes unscoreable rows in its denominator."
+  },
+  "evaluator_sha256": "3361cafa79a3edd5ab0ce93dc95b9ca9997f93b04e893f49f63178d5aafd31bc",
+  "prediction_writer_sha256": "ce0aa217a87cba06f0bf2838e49d3eade845ccfcb524e416303632e6ad5fe9e7",
+  "packages": {
+    "torch": "2.6.0",
+    "transformers": "4.57.3",
+    "datasets": "3.6.0",
+    "Pillow": "11.3.0",
+    "qwen-vl-utils": "0.0.14"
+  },
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "metrics": {
+    "correct": 1139,
+    "total": 1272,
+    "wrong_format": 38,
+    "accuracy": 89.54402515723271
+  }
+}

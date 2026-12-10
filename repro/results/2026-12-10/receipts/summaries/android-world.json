@@ -1,0 +1,68 @@
+{
+  "completed_runs": 3,
+  "run_percent": [
+    50.43103448275862,
+    50.0,
+    48.706896551724135
+  ],
+  "mean_percent": 49.712643678160916,
+  "sample_standard_deviation_percent": 0.8972698273560926,
+  "standard_deviation_ddof": 1,
+  "runs": [
+    "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-android-world-20261210-132924/results/evaluation",
+    "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-android-world-20261210-161408/results/evaluation",
+    "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-android-world-20261210-183112/results/evaluation"
+  ],
+  "contract": {
+    "model_repo": "luca0621/appgen-qwen3-uedgrpo-ngc-amex-pbrs-v32r12-step100",
+    "model_revision": "58be2eec39b1f31291347b9153e55d7ccec91b5d",
+    "script_sha256": "9341eb496185be5fe062e83d931c32b7e0c450786f088f6059d6bcba98f8eb8d",
+    "adapter_sha256": "d80d716f474778b7ae57fc95ffc342fc501684736f81018c3a6cb27e80649d01",
+    "suite": "android_world",
+    "seed": 30,
+    "decoding": "greedy",
+    "dtype": "bfloat16",
+    "max_new_tokens": 4096,
+    "max_pixels": 2629536,
+    "history": "archived_thought_and_executed_action",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.3",
+      "Pillow": "11.3.0",
+      "android-env": "1.2.3"
+    },
+    "asset_locks": {
+      "sdk.lock.json": "f74ba4db9e7f8f0b75502f83edd3b23cd6f9ec29ff2c095153a99790be6e66f7",
+      "apks.lock.json": "91eee6a846fa62561c81484a88c2000fefcd1cc1ed4ee0051a9347ea51e2333a",
+      "android-world-assets.lock.json": "df591c79c12940aed159bb81751296181bd5370338d0abe9f3def1d234c46876",
+      "comaps-assets.lock.json": "632f726ebd93cf651e424015fec1aad6c281cf91dc171d85bcccee1213415c76"
+    },
+    "provision_sha256": "dc97406b2074eab839448b1ae693c517514f5b6d4c8664a29ffd4778260b027a",
+    "device_image": "sha256:abb029757dac7b8d840ed3bf9756c04563f1b52f588ce868d0122d61c61f5b26"
+  },
+  "task_instance_comparison": {
+    "policy": "All task arguments, seeds and goal wording must match except the archived MarkorCreateFolder wall-clock folder name.",
+    "native_wallclock_parameters": [
+      {
+        "run": "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-android-world-20261210-132924/results/evaluation",
+        "task": "MarkorCreateFolder",
+        "parameter": "folder_name",
+        "value": "folder_20261210_043324"
+      },
+      {
+        "run": "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-android-world-20261210-161408/results/evaluation",
+        "task": "MarkorCreateFolder",
+        "parameter": "folder_name",
+        "value": "folder_20261210_071819"
+      },
+      {
+        "run": "/ext_hdd2/nhkoh/appgen/.repro/jobs/appgen-aaai27-android-world-20261210-183112/results/evaluation",
+        "task": "MarkorCreateFolder",
+        "parameter": "folder_name",
+        "value": "folder_20261210_093515"
+      }
+    ],
+    "source": "repro/paper_runtime/android_world/task_evals/single/markor.py:164",
+    "scores_or_task_goals_modified": false
+  }
+}
