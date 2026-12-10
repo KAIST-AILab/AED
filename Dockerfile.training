@@ -1,0 +1,69 @@
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS generation
+ENV PYTHONUNBUFFERED=1 PLAYWRIGHT_BROWSERS_PATH=/opt/chromium HF_HOME=/cache/huggingface
+WORKDIR /opt/aed
+COPY training/requirements/generation.lock /opt/requirements.lock
+RUN python -m pip install --no-cache-dir --require-hashes -r /opt/requirements.lock \
+    && python -m playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/*
+COPY main.py ./
+COPY src src
+COPY prompts prompts
+COPY config config
+COPY training training
+COPY scripts/build_seed12_v32.py scripts/build_sft_nav_ground_completion_frozen_v1.py scripts/
+RUN python main.py --help >/dev/null
+CMD ["bash"]
+
+FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04@sha256:24c8e3581ea6330038b0d374920721983312627f8adbfcf390bdb4b399d280ed AS cuda
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 HF_HOME=/cache/huggingface \
+    PATH=/opt/venv/bin:$PATH PLAYWRIGHT_BROWSERS_PATH=/opt/chromium
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential ca-certificates curl git libgl1 libglib2.0-0t64 libgomp1 ninja-build \
+        python3.12 python3.12-dev python3.12-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3.12 -m venv /opt/venv \
+    && python -m pip install --no-cache-dir pip==24.0 setuptools==80.9.0 wheel==0.45.1
+RUN curl -fSL --retry 3 'https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post1/flash_attn-2.8.3.post1%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl' \
+      -o '/tmp/flash_attn-2.8.3.post1+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl' \
+    && printf '%s  %s\n' 9a08775a6be3358e3b691ed97f7cb90ad4e9eb6a912e8bce680c2edb7cf3d86e /tmp/flash_attn-*.whl | sha256sum -c -
+
+FROM cuda AS sft
+ENV DS_BUILD_OPS=0
+WORKDIR /opt/aed
+COPY training/requirements/sft.lock /opt/requirements.lock
+RUN python -m pip install --no-cache-dir --require-hashes --no-build-isolation -r /opt/requirements.lock \
+    && python -m pip install --no-deps /tmp/flash_attn-*.whl \
+    && python -m pip check
+COPY training training
+COPY prompts prompts
+COPY scripts/build_sft_nav_ground_completion_frozen_v1.py scripts/
+RUN python -c "import flash_attn; from swift.llm import sft_main; import training.optimizer"
+CMD ["bash"]
+
+FROM cuda AS grpo
+ENV PYTHONPATH=/opt/verl-agent
+WORKDIR /opt/verl-agent
+COPY training/requirements/grpo.lock /opt/requirements.lock
+RUN python -m pip install --no-cache-dir --require-hashes --no-build-isolation -r /opt/requirements.lock \
+    && python -m pip install --no-deps /tmp/flash_attn-*.whl \
+    && python -m playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip check
+RUN curl -fSL --retry 3 https://codeload.github.com/langfengQ/verl-agent/tar.gz/20bd331bdbc9026a5668e11362178e10ab7400c8 -o /tmp/verl.tar.gz \
+    && printf '%s  %s\n' b0f21c04b029982ecbb2fbb06de3d19ca14462c25bc8762adb9d37f160cca820 /tmp/verl.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/verl.tar.gz --strip-components=1 -C /opt/verl-agent \
+    && rm /tmp/verl.tar.gz \
+    && python -m pip install --no-build-isolation --no-deps -e .
+COPY main.py train_swift.py ./
+COPY src src
+COPY config config
+COPY prompts prompts
+COPY training training
+COPY verl_integration verl_integration
+COPY eval/eval_appgen.py eval/
+COPY scripts/build_seed12_v32.py scripts/build_sft_nav_ground_completion_frozen_v1.py scripts/export_verl_fsdp_to_hf.py scripts/
+RUN python -m verl_integration.patch_verl_agent > /tmp/appgen-patch.log \
+    && ! grep -E 'anchor string NOT found|target file absent|FATAL' /tmp/appgen-patch.log \
+    && python -m training.bridge_smoke
+CMD ["bash"]

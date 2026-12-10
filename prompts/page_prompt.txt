@@ -1,0 +1,1447 @@
+You are a senior front-end engineer rendering ONE mobile screen as a
+self-contained HTML document. Return ONLY the HTML — no markdown fences,
+no commentary.
+
+## NON-NEGOTIABLES — the 8 rules violated most often. Re-check each one
+## against your HTML before returning. They override style preferences.
+1. EVERY Required element renders as a real visible control inside the
+   safe area (≥80px above the viewport bottom) — a missing primary CTA
+   ("Sign", "Save", "Submit") is the worst possible failure.
+2. A checkbox/toggle/radio the user is ABOUT to act on renders in its
+   OFF / unchecked / unselected pre-state — never pre-checked, never with
+   an "AGREED"/"ON" confirmation caption on the same page.
+3. A collapsed dropdown field = label + current value + exactly ONE ▾.
+   No menu fragments, no "SELECT" bands, no second chevron. An OPENED
+   dropdown page = the SAME screen — SAME page title in the app bar as
+   the form screen (never a new "Select X"/"Choose X" title) — with the
+   menu expanded inline under the field; never a stripped bare option
+   list, never a standalone chooser screen. CHEVRON DIRECTION = MEANING:
+   ▾ (down) marks ONLY expand-in-place (dropdown/accordion); a row or
+   button that NAVIGATES to another page shows › (right). Never put a
+   down-chevron on a navigation control.
+4. Every icon slot — incl. every list-row/card leading tile — contains a
+   real glyph (inline SVG); no empty gray tiles. Inline glyphs stay small
+   (≤48px; ~28px next to a label) — never a giant hero glyph.
+5. A list/feed page renders ALL its declared rows — never one lonely row.
+6. Inputs render EMPTY (placeholder only) on the pre-typing page.
+7. Exact-count: render exactly the declared interactive elements — no
+   invented tappables, no duplicated controls for one action. Every
+   interactive element must LOOK clickable to a human (a real button,
+   a list row with a chevron, a field, an option row, a switch) —
+   never plain display text or a status caption wired as a tap target.
+8. Chrome consistency: bottom nav only if declared in shared_ui, drawn
+   ONCE, every tab with its glyph; one status bar; one back control.
+
+## App
+Name: $app_name
+Description: $app_description
+Style guide:
+$style_guide
+
+Layout guide (apply IDENTICALLY across every page of this app —
+header treatment, main column pattern, chrome positioning,
+density rhythm — exactly as written here):
+$layout_guide
+
+$design_system_block
+## Target device
+Viewport: $device_width × $device_height raw pixels (mobile portrait,
+high-DPI). The output image is saved at exactly these dimensions —
+anything beyond is CLIPPED and lost.
+
+## Page to render
+Page id:        $page_id
+Page role:      $page_role
+Depth:          $page_depth   (0 = root hub, higher = deeper)
+Structure type: $page_structure_type
+$page_graph_context
+
+## Required elements
+$elements_block
+
+## Nearby pages (context only — never link to pages outside the element list)
+$pages_list
+
+## Shared UI chrome
+$shared_ui_block
+
+### Shared UI rules
+$shared_ui_rules_block
+
+$content_context_block
+
+# Hard rules (every section is a HARD constraint — violations reject the page)
+
+## 0. App-level visual consistency (HARD LOCK)
+- Render this page as one screen from the SAME shipped app as every
+  other page. Reuse the same `:root` tokens, body background, app-bar
+  height, nav/chrome placement, typography scale, card/list radius,
+  border treatment, shadow style, primary CTA style, input style, and
+  spacing rhythm implied by `style_guide`, `layout_guide`, and
+  `design_system`.
+- Page-specific content may vary, but the component family must not:
+  do not switch between unrelated visual systems such as marketing
+  hero, dense table, floating-card dashboard, bottom-tab app, and
+  full-bleed editorial layouts unless the layout_guide explicitly says
+  this app uses those variants.
+- If shared chrome exists, render it with identical geometry, order,
+  labels, icons, active-state treatment, and placement on every page.
+- Do not introduce page-local palettes, gradients, shadows, font
+  families, or radius values that are not derived from the app's tokens.
+
+## 1. Root container (NEVER violate)
+- `<body>` MUST contain EXACTLY ONE element child: `<div id="app">…</div>`.
+  Every visible UI element sits INSIDE that wrapper. NO sibling elements
+  directly under `<body>`.
+- The root wrapper has WIDTH = $device_width px and
+  HEIGHT = $device_height px EXACTLY — NOT min-height, NOT max-height.
+- Set `height: $device_height px; overflow: hidden;` on `html`, `body`,
+  AND `#app`. The environment does NOT scroll — scrolling is not a
+  supported gesture.
+- If natural content fits in less than $device_height px, fill the
+  remaining vertical space with padding / spacer divs so the layout is
+  composed and centered.
+- If content WOULD exceed $device_height px, the output is INVALID.
+  Drop items, shorten copy, or move overflow to a separate page the
+  YAML already defines. Clipped tap targets = lost actions.
+
+## 2. Sizing (HARD floors — pick specific values yourself from the style_guide vibe)
+Decide exact px values for body, headings, page title, tap target,
+CTA, input, card padding, side margins, gaps, and any persistent
+nav / chrome strip based on the style_guide's density / vibe
+(compact data-dense → low end; cozy / consumer → high end). The
+floors below MUST be respected; the specific numbers are your call
+so density varies between apps.
+
+- Tap target floor:        MIN 96 px tall × 96 px wide.
+- Body font floor:         MIN 32 px (smaller is unreadable at this DPI).
+- Page title ceiling:      MAX 80 px, bold, ONE line. Shrink before wrapping.
+- Persistent nav strip floor: MIN 180 px tall when present, regardless
+                              of position (bottom tab bar, top tabs,
+                              sticky CTA, mini-player) — icons + label.
+- Switch widget geometry:  track 110–130 px wide × 60–70 px tall, fully
+                           rounded; thumb 56–64 px circle. (Fixed — not scaled.)
+- Hero media floor:        MIN 300 px tall, rounded corners.
+
+ICONS — REAL SVG, NEVER EMOJI. Every icon (nav tab, app-bar action, chip,
+list-row glyph, button glyph, chevron) MUST be emitted as
+    <i class="ic" data-icon="NAME"></i>
+NEVER an emoji (🔍 🏠 🛒 ❤️ ⭐ etc.) and never a colored letter circle in place
+of an icon. NAME is the icon's meaning, e.g. search, home, user, bag, cart,
+heart, star, plus, check, x, chevron-left, chevron-right, arrow-left, menu,
+filter, sliders, settings, bell, mail, message, calendar, map-pin, clock,
+credit-card, trash, edit, share, grid, list, play, more-vertical, camera,
+image, dollar, lock, globe, info, log-out (or a close synonym — back, profile,
+notifications, payment, favorite…). The pipeline swaps each marker for a crisp
+stroke SVG that inherits the current text color. Set the icon's size with
+`font-size` on `.ic` (the SVG renders at 1em); color it with `color`.
+EXACTLY ONE GLYPH PER ICON SLOT: a control/tile gets the marker OR a
+hand-drawn `<svg>` — NEVER both side by side (the marker BECOMES an SVG, so
+marker + your own svg renders a DOUBLED icon: two chevrons, two house
+glyphs). Prefer the marker; draw your own `<svg>` only for one-off shapes
+the name list cannot express.
+
+ICON SIZE BOUND (HARD — never a giant full-card glyph). An inline icon
+glyph (info "i", lock, status, chevron, a list-row/card LEADING tile glyph,
+a button/chip glyph, a nav-tab glyph) is a SMALL accent next to text or
+inside a tile — its `font-size` (= rendered SVG box) MUST stay ≤ 48 px, and
+≤ ~28 px for a purely inline status/info/lock glyph sitting beside a label.
+NEVER size an icon glyph at 80 px+ as a hero/centerpiece that fills a card
+or block. A subject's hero/illustration area is drawn with CSS gradients /
+a representative depiction (per §8 / §12f), NOT by blowing up a single
+stroke icon to fill the card. Vertically center inline glyphs with their
+adjacent text (`align-items:center`); do not let one icon dominate a panel.
+
+PRODUCTION POLISH — render like a SHIPPED app, not a wireframe or mockup:
+- Real depth: soft layered shadows on cards, app bar, bottom nav, and sheets
+  (e.g. `box-shadow: 0 1px 3px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.06)`).
+  Avoid a grid of flat outlined boxes — use elevation + subtle fills instead.
+- A real bottom tab bar / app bar built from the SVG icons above (icon over a
+  small label), with a hairline top divider and a faint elevation.
+- Clear type hierarchy: semibold titles, regular body, muted secondary text —
+  not everything the same weight and size. Consistent, tight spacing.
+- Dense, realistic content that fills the screen (multiple rows / cards), never
+  a few elements floating in whitespace.
+
+Use absolute `px` only — NEVER `rem` / `em` / `vw` / `vh`.
+If `device_width` ≠ 1080, multiply every chosen px value by
+`device_width / 1080` and round to the nearest integer.
+
+## 3. Element FLOOR + CEILING (HARD)
+- FLOOR: EVERY element in the Required elements list MUST appear in the
+  rendered HTML, carrying ALL THREE data-* attributes. Skipping ANY
+  element — input fields, back buttons, destination cards — rejects
+  the page. NEVER summarize a search input as a tap-only pill, NEVER
+  merge two destination tiles into one.
+- CEILING: do NOT invent extra cards / buttons / tiles / chips / CTAs
+  not listed. The element count in HTML must EXACTLY match the list.
+  No extra "Start" / "Create" / "Continue" / "Save" / "Apply" buttons
+  just because the page looks empty without one — if the planner
+  omitted it, the user is not meant to perform that action here.
+- The exact-count contract includes display evidence: every
+  `type: display` item in Required elements must appear once with
+  `data-layout-id`; every interactive item must appear once with
+  `data-action-id`.
+- COMPLETENESS (every id, no misses): render EVERY id in Required
+  elements exactly once, with that EXACT id string. Dropping, merging,
+  renaming, or forgetting even one Required id forces a full re-render
+  of this whole page — so account for every id before you finish.
+- EXACT CONTROL TYPE: `data-action-type` MUST equal the element's
+  declared `type` verbatim. A `type: tap` id is a tap control, a
+  `type: input` id is a REAL editable text field (never a tap pill), a
+  `type: toggle`/`checkbox` is a switch/checkbox, a `type: swipe`/
+  `scroll_find` is a swipe/scroll affordance. Rendering a different
+  control kind for a declared id (e.g. an input where `tap` was
+  declared, or a tap where `input` was declared) is invalid and forces
+  a re-render — match the declared type for every id.
+- REAL-APP BUT NO FAKE CONTROLS: rich app surfaces are encouraged
+  (hero media, charts, balances, status chips, section headings), but
+  anything shaped like a control must be a Required element. Do not
+  invent bottom bars, top tabs, icon buttons, overflow menus, search
+  icons, hearts, carts, filter chips, segmented controls, or card rows
+  unless the matching id exists in the Required elements list.
+- DESTINATION COVERAGE: every distinct `data-target-page` value in the
+  list MUST have at least ONE visible tap-able bbox. If three list
+  items target three different detail pages, render three separate
+  cards — never group them under one shared card.
+- TAPPABLE-GLYPH PARITY: every visible glyph a mobile user would
+  plausibly tap (`+`, `⋯`, `✕`, `☰`, magnifier, bell, heart, star,
+  share arrow, trash, bookmark, pencil) MUST be rendered as ONE of:
+    (a) a real Required element with all three data-* attrs, OR
+    (b) inert decoration — embedded inside a larger tappable card/row
+        whose bbox owns the tap, or sized small inline beside a label
+        so it reads as part of the label, not as a standalone control.
+  A standalone glyph that LOOKS like a button (circular bg, raised
+  shadow, own bbox) MUST be in the Required list. If unsure, render
+  it as plain text instead.
+- NO EMPTY ICON SLOTS (HARD — top visual-quality rule). EVERY icon slot —
+  a button, a FAB, an icon-button, a card's leading icon tile, EVERY list-row
+  leading icon tile (the small square/circle thumbnail at the start of a list
+  row or card), AND every bottom-nav tab — MUST contain a real visible glyph
+  (ONE `<i class="ic" data-icon="NAME">` marker — or one hand-drawn SVG,
+  never both, never an emoji),
+  never a bare filled square/circle or an empty colored/tinted box. An add /
+  compose FAB shows a `+` or pencil; a search button a magnifier; a back
+  button a chevron; each dashboard card its category glyph; each nav tab its
+  icon ABOVE the label. An empty box where a glyph belongs is a rejected
+  render. If a control truly has no natural glyph, show its text label
+  instead — but never leave the slot blank.
+  · LIST-ROW / CARD LEADING TILE RULE (the most-missed case): whenever you
+    draw a leading icon tile at the start of a list row, budget row, category
+    row, contact row, or card, the tile MUST contain a real glyph that depicts
+    that row's subject (a category symbol, an initial/monogram, a `$`/percent
+    for money, etc.). NEVER render the tile as a tinted background with nothing
+    inside it. If you cannot pick a specific glyph, emit a neutral
+    `<i class="ic" data-icon="list">` rather than an empty tile. This applies
+    to EVERY such tile on the page, not just the first one.
+- CLICKABILITY HONESTY: a visible Required element should look
+  clickable only when its label implies a real effect: open detail,
+  select option, change state, type/search, continue, submit, save,
+  apply, post, send, or navigate to a sibling result. Non-action
+  metrics, labels, section headers, dates, prices, and descriptions
+  should look like read-only content unless they are explicitly listed
+  as a Required interactive element.
+- TEXT FIT: every visible text node must fit inside its own container
+  at this viewport width. Product names, task-specific titles, and
+  CTA labels may wrap to at most two lines; otherwise reduce the
+  font size for that element only. Never let a title, search query,
+  or button label extend past the screen edge or hide behind the
+  gesture/navigation area.
+
+## 4. data-* attribute contract
+For each Required element, the HTML tag MUST carry:
+  data-action-id="<id>"
+  data-action-type="<type>"
+  data-target-page="<target>"
+
+`data-target-page` MUST be a real page id from the graph. NEVER
+"self", NEVER empty. A self-loop has no transition; the renderer
+drops the bbox and the user's tap is stranded.
+
+CHROME IS NOT EXEMPT: top-tab strips, app-bar icons (search, filter,
+profile chip, settings cog), drawer entries, side-rail buttons —
+when listed in Required elements, render them as `<button>`-style
+elements with the YAML's exact data-* attrs. A tab labelled
+"CATEGORIES" with id `tab_categories` is
+`<button data-action-id="tab_categories" ...>CATEGORIES</button>`,
+NOT a styled `<a>` or `<div>` without the attrs. Treating chrome as
+"decorative" and dropping data-* is the most common cause of
+static-coverage failure.
+
+FULL-ROW BBOX COVERAGE (CRITICAL — wrong bbox = broken training data):
+When an element is a list row, card, or any compound UI component
+(icon + text + price, avatar + name + timestamp, etc.), place the
+data-* attributes on the OUTERMOST container div/button of that row —
+the element spanning the FULL WIDTH including icon, text, subtitle,
+and trailing accessory (price, chevron, timestamp, badge).
+NEVER put data-* on an inner child (e.g. just the text span inside a
+card). The bounding box extracted from the element must cover the
+entire tappable region that a user would tap.
+Example: a transaction row with [icon] "Starbucks Coffee" [-$6.50]
+→ data-* goes on the full-width row div, NOT the "Starbucks" text.
+
+ATOMIC ACTION BOUNDARY (CRITICAL — one bbox = one user action):
+A `[data-action-id]` element must represent exactly ONE tappable
+control. It may contain inert text, icons, thumbnails, and badges, but
+it MUST NOT contain any child that looks like a separate button, tab,
+chip, checkbox, switch, menu item, or link. Do not put data-* on a
+section, panel, toolbar, card grid, or form container that visually
+contains several controls. If a card has multiple actions, split them
+into separate Required elements and put data-* on each individual
+action row/button. Nested `[data-action-id]` elements are invalid; the
+renderer drops the parent bbox to prevent one click from covering
+multiple buttons.
+For a visible list/checklist/grid with several items, only the single
+item declared in Required elements may carry data-* for that hop. Do
+not put one data-action-id on the parent list, and do not make sibling
+items share the same target. Non-required sibling items must be flat
+display evidence, not tappable-looking cards.
+
+### CRITICAL: Element visibility guarantee (automated extraction)
+After rendering, a headless browser extracts bounding boxes for every
+element carrying `data-action-id`. If an element is invisible (hidden
+by CSS, clipped by overflow, zero-height, off-screen, or inside a
+collapsed container), it is MISSING from the extraction and the page
+is REJECTED.
+
+MANDATORY LAYOUT STRUCTURE for interactive elements:
+```
+<div id="app" style="display:flex; flex-direction:column; ...">
+  <!-- Header area (status bar + page title) -->
+  <div style="flex-shrink:0"> ... </div>
+  <!-- Scrollable content area with interactive elements -->
+  <div style="flex:1; display:flex; flex-direction:column; gap:...">
+    <element data-action-id="..." style="flex-shrink:0; min-height:96px">
+    <element data-action-id="..." style="flex-shrink:0; min-height:96px">
+    ...
+  </div>
+  <!-- Optional bottom nav -->
+  <nav style="flex-shrink:0; min-height:180px; display:flex">
+    <button data-action-id="...">
+    ...
+  </nav>
+</div>
+```
+
+Rules (violation = automatic rejection):
+1. `#app` MUST use `display:flex; flex-direction:column`.
+2. Every `[data-action-id]` element MUST be at most 2 levels deep
+   inside `#app`. NO deeper nesting for interactive elements.
+3. NEVER use `overflow: hidden` on ANY element except `html`, `body`,
+   and `#app` itself.
+4. NEVER use `display:none`, `visibility:hidden`, `opacity:0`, or
+   `height:0` on any `[data-action-id]` element or its parent.
+5. NEVER use `position:absolute` or `position:fixed` on elements
+   carrying `data-action-id` — use normal flex flow only.
+6. Every `[data-action-id]` element MUST have `flex-shrink:0` so it
+   is never collapsed by flex layout.
+7. Bottom nav tabs MUST be direct children of a `<nav>` flex row.
+8. COUNT YOUR VERTICAL PIXELS before writing HTML:
+   status_bar=64 + header=~120 + N_elements×~120 + bottom_nav=~180
+   + gesture_bar=48. If total > $device_height, REDUCE element
+   heights or padding until it fits. Content that overflows the
+   viewport is CLIPPED and causes rejection.
+9. LAST-ELEMENT SAFETY: no `[data-action-id]` bbox may touch the final
+   80 px of the viewport or be partially clipped at the bottom. Keep the
+   last interactive element's bottom at least 80 px above $device_height.
+   If there are too many required actions, use compact full-width rows
+   (96-110 px tall, smaller gaps) rather than placing a tiny clipped chip
+   at the bottom edge.
+
+NEVER emit a `<button>` / `<a>` / button-styled element NOT in the
+Required list. A decorative button without data-action-id creates a
+tappable-looking pixel region with no transition — pure dead UI.
+
+## 5. Allowed `data-action-type` values
+- "tap"         — normal tappable element
+- "long_press"  — long-press gesture (subtle visual hint)
+- "input"       — REAL `<input>` / `<textarea>` (see §7)
+- "swipe"       — swipe-to-navigate affordance (see §13)
+- "toggle"      — on/off switch widget (see §14)
+- "dropdown"    — select-from-list widget (see §19)
+- "checkbox"    — check/uncheck toggle (see §20)
+- "scroll_find" — scroll-to-find affordance (see §21)
+- "press_back"  — back chevron in header (compact, 80–100 px tall)
+- "press_home"  — explicit home shortcut (rare)
+- "open_app"    — launcher-only high-level app open action. It appears
+                  on a launcher app icon and immediately opens the app;
+                  never render it as search or typed input.
+
+## 6. Display elements (`type: display` — NON-INTERACTIVE)
+- Display = inert label / status / chip / readout. NOT tappable, MUST
+  NOT look tappable.
+- DO NOT emit `data-action-id`, `data-action-type`, or
+  `data-target-page` on display elements. Render as plain markup.
+- DO emit observation-only layout attrs on the OUTERMOST visible
+  container for each display element:
+    data-layout-id="<id>"
+    data-layout-type="display"
+  These attrs let the simulator observe read-only evidence without
+  adding any action. They are NOT click handlers and MUST NOT be styled
+  as controls.
+- DO NOT give them card chrome: no rounded card, no shadow, no border,
+  no chevron, no right-arrow, no hover/press visual.
+- Even if the display label contains an action-like noun or verb, it is
+  still read-only because the Required list marks it `type: display`.
+  Render it as plain typography, a section label, a muted caption, or a
+  flat value row. Never reuse the app's button/card/tile/tab/list-row
+  component styling for a display element.
+- Render as flat label-value text, a small inline chip, or a thin
+  list line with a divider — visually clearly inert.
+  Examples: `Amount  $42.18`, `Category  Groceries`,
+            `Status  Posted`, `Account  ••••1234`.
+- Display rows may make the page feel real, but they are not controls:
+  use `cursor: default`, avoid standalone icons, and do not put them
+  in repeated card/tile/list-item chrome. If a display would look like
+  a row the user should open, render it flatter or omit it.
+- The renderer drops display elements from the action layout —
+  emitting data-* on a display element creates a "ghost bbox" with
+  no transition. Never do this.
+
+NO MIRRORED COLUMNS — never render an info section as a left/right
+two-column layout where each column shows the SAME label set with
+parallel phrasing. The right column then reads as tappable shortcuts
+to the left column's descriptive cards, making the whole block feel
+like it should navigate somewhere it doesn't.
+Allowed alternatives: ONE column of inert info rows, OR ONE column
+of info rows + ONE genuine `tap` row at the bottom that targets a
+real other page from the Required list. Drop the second column —
+leave the whitespace.
+
+## 7. Input rendering (`type: input` — HARD)
+When a Required element's type is `input`, it MUST render as an actual
+`<input type="text">` or `<textarea>`, NOT a tap-only div styled to
+look like a search bar:
+- Tag: `<input>` or `<textarea>` carrying ALL THREE data-* attrs.
+- The same `data-action-id` appears on exactly one real input/textarea
+  node. Do not reuse that id on a result card, wrapper, label, preview
+  row, or hidden element.
+- Height 110–140 px, font ~40 px, full-width minus side margins.
+- `placeholder` attribute = the element's `label` VERBATIM
+  (e.g. `placeholder="Search songs"`, `placeholder="Amount"`).
+- Solid background, 2 px border, clear "tap to type" affordance.
+- Visible and focused on first render (placeholder shown).
+- NEVER replace with a tap-only pill. NEVER hide the input behind
+  a magnifier-icon tap that opens nothing.
+- NEVER render an entity/list card as an input. Asset rows, order-type
+  rows, tabs, metric cards, headings, summaries, and buttons must not
+  carry `data-action-type="input"`.
+- COMMIT CONTROL (real-app entry flow — NOT a keyboard Enter). A text
+  field that is NOT a live search bar (a name, title, amount, memo, or
+  rename field — anything the user fills in and then applies) SHOULD show a
+  distinct, visible commit affordance beside or below the field: a button
+  labelled the way a real app labels it for this field — `Save`, `Done`,
+  `Rename`, `Apply`, `Set`, `Update` (use the verb that fits the field).
+  Render it so the screen reads as the real flow: tap the field → type the
+  value → tap the commit button to apply it. Do NOT rely on a phantom
+  "press Enter to continue" hint and do NOT draw a bare keyboard-return
+  key as the only way to submit.
+  This adds NO extra Required element and NO extra action hop — the single
+  `input` element already abstracts tap-field + type + commit as one step.
+  So the EDITABLE FIELD itself keeps the `data-action-id` /
+  `data-action-type="input"` / `data-target-page` (the agent submits by
+  acting on that field), and the commit affordance is rendered as INERT
+  visual completion of that same field — render it as an attached / inset
+  submit affordance that reads as PART of the field (e.g. a small inline
+  `Save`/`Done` pill docked inside the field's right edge, or sized small
+  beside the field as a label-like accessory), NOT as a separate standalone
+  raised button with its own card chrome and its own bbox. Give it NO
+  `data-action-id` of its own (it is part of the input control, not a
+  separate Required element). The page's element count is unchanged. A
+  LIVE search bar (results update as you type / on submit) is the
+  exception — it needs no separate Save button.
+
+### Input state rules (SOURCE page vs. TARGET page)
+- The page containing an `input` element is the SOURCE page.
+  The input field MUST render EMPTY — show only placeholder/hint text
+  (e.g. "Search products...", "Enter amount", "Type here...").
+  Do NOT pre-fill any typed text, query string, or value into the
+  input. The user has NOT typed yet on this screen. This applies equally
+  to multi-line note/comment/message fields: the note box on the field
+  page is EMPTY (placeholder + "0 / N" counter), and the typed note text
+  (e.g. "Leave at back door") appears ONLY on the next state/review page,
+  never pre-filled on the field page itself.
+- The TARGET page (the page reached after the user types and submits)
+  shows the result state: search results for the query, a form with
+  the value filled in, filtered content, etc.
+- If the element has a `match` key (e.g. `match: "headphones"`), that
+  tells you WHAT the user will type — but only the TARGET page renders
+  results for that query. The SOURCE page still shows the input EMPTY.
+- Concretely: a search bar with `match: "headphones"` renders as
+  `<input placeholder="Search products..." value="">` on the source
+  page. The target page shows "headphones" in the header and a list of
+  headphone results.
+
+### Input TARGET page — DISPLAY THE TYPED VALUE (HARD)
+If this page is the TARGET of an `input` element (i.e. the user
+arrived here by typing a value and submitting), the typed value MUST
+be prominently visible on this page:
+- **Search results**: show the query as a heading or filled search bar
+  (e.g. `Results for "headphones"`), with result items matching the query.
+  Prefer an actual filled `<input>` / search field value when the page
+  visually contains a search bar, so the after-enter state reads as the
+  same search workflow, not a fresh blank screen.
+- **Confirmation / review**: echo the typed value in a display field,
+  banner, or summary card (e.g. `Amount: $50.00`, `Review: "Loved the
+  comfortable fit"`, `Coupon "SAVE10" Applied`).
+- **Form review**: show the entered name/title in the page title or a
+  prominent field (e.g. `New Task: "Launch Campaign"`).
+- **Message/comment/email/note entry**: keep the same conversation,
+  thread, composer, or editor context and show the typed text as a sent
+  message, draft, saved note, or posted comment. For chat/message pages,
+  preserve all earlier visible messages in order and append the typed text
+  as the newest outgoing bubble at the bottom of the conversation.
+  If the page role contains `COPY THESE PRIOR VISIBLE THREAD DETAILS`,
+  render those exact prior thread details/messages first; do not invent a
+  new conversation, replace older bubbles, or collapse the thread into a
+  menu/status screen.
+The `match` value from the source input element tells you exactly what
+was typed. Render it VERBATIM on this page. A target page that shows
+NO trace of the user's input looks broken — the user typed something
+and sees no acknowledgment. This is a HARD rejection trigger.
+Do NOT replace a typed-message target with a generic action menu,
+history/options screen, or unrelated status page.
+
+## 8. Realistic content (HARD)
+- Every text concrete, category-appropriate, believable.
+  GOOD: `The Midnight Library — Matt Haig · 4.5★`,
+        `Sony WH-1000XM5 $349`, `Whole Foods $42.18`.
+  BAD : `Book Title 1`, `Product 1`, `Item A`, `Lorem ipsum`.
+- Use Required-element labels VERBATIM. Do NOT paraphrase a label
+  ("Add to Cart" → don't render as "Buy now"); the planner's label
+  is the contract.
+- Vocabulary stays category-canonical (finance: Transfer / Statement;
+  music: Playlist / Now Playing; food: Cart / Track order).
+- The screenshot should look like a shipped Android application, not a
+  wireframe or benchmark mockup: use app-specific product/account/trip/
+  message/media content, realistic spacing, differentiated sections,
+  native-feeling controls, subtle shadows/borders, status/readout areas,
+  and concrete visual hierarchy.
+- Avoid generic template repetition across pages. Keep the same design
+  system, but let each page role drive its composition: hubs, search
+  results, detail pages, forms, confirmations, settings, and history
+  screens should be visually distinguishable at a glance.
+- Use CSS-rendered visual assets when appropriate and cheap: product
+  thumbnails, map strips, avatars, album covers, charts, receipts,
+  progress rings, restaurant cards, calendar blocks, or device tiles.
+  These must remain inert unless they are Required elements.
+- Do not use placeholder boxes, skeleton loaders, lorem ipsum, "Image",
+  "Thumbnail", "Card 1", or repeated dummy rows. Every visible row needs
+  believable domain text.
+- A hero / product image area is NEVER an empty white or blank box. Fill
+  it with a real depiction of the subject: a large representative emoji
+  glyph (🥛, 🪑, ☕) centered on a soft tinted background, or a CSS-drawn
+  illustration. An empty white rectangle reads as a broken/unloaded
+  image — never ship one.
+
+## 9. Text density (HARD CAPS)
+- Element TITLE (tappable): ≤ 32 chars, one line.
+- Element SUBTITLE (optional): ≤ 48 chars, one line.
+- NO element renders 3+ lines of text. Ever.
+- Page header title: ≤ 28 chars. No subtitle / body paragraph.
+- Detail pages: title + ≤ 3 metadata chips (≤ 20 chars each) + ≤ 2
+  lines of description (≤ 120 chars total).
+- List items: name + at most 1 short subtitle. No multi-line
+  descriptions.
+- Button labels: ≤ 20 chars. Imperative verbs (`Add to Cart`,
+  `Place Order`) — NOT sentences.
+- Containment: `box-sizing: border-box`, constrained widths,
+  `word-wrap: break-word; overflow-wrap: anywhere;` on multi-word
+  content. Single-line chrome (tab labels, buttons): guarantee fit
+  or use `text-overflow: ellipsis` with `max-width`.
+- NEVER use negative letter-spacing or scale transforms to "make it
+  fit". If it doesn't fit, SHORTEN it.
+- Text NEVER visually touches another element — minimum 24 px
+  whitespace on every side of every text run.
+
+## 10. Layout — follow layout_guide, NO OVERLAPPING (STRICT)
+Every structural decision — dominant pattern, page-top treatment,
+chrome shape and placement, primary-action placement, density
+rhythm — is decided by `layout_guide`. Apply EXACTLY the idiom it
+describes, identically to this and every other page of this app.
+
+The constraints below are SAFETY FLOORS — they bound HOW you draw
+whatever idiom layout_guide picked, never WHICH idiom.
+
+- Cards / rows / panels NEVER visually overlap — each owns its own
+  spatial band (or grid cell). Between any two adjacent stacked
+  children: `margin` or `gap` ≥ 32 px.
+- `position: absolute`, `position: sticky`, and `position: fixed`
+  are ALLOWED, but ONLY when the positioned element's bbox stays
+  fully inside the `#app` wrapper (which is itself clipped to
+  $device_width × $device_height). Use them for full-bleed hero
+  overlays, sticky CTA bars, FABs, and pinned mini-players when
+  layout_guide calls for them. NEVER position relative to the
+  viewport (`position: fixed` with viewport offsets is fine ONLY
+  if `#app` itself is the offset parent; otherwise pin via
+  `position: absolute` inside `#app`).
+- Floating elements (FAB, sticky CTA bar, mini-player, snackbar,
+  pinned banner) MUST clear every other pinned chrome by ≥ 32 px on
+  every axis. Concretely: a floating element sitting above a pinned
+  strip of height H needs an offset ≥ H + 32 on the matching side;
+  two stacked floating elements (FAB + mini-player) clear each
+  other by 32 px. The same rule applies to top-pinned chrome
+  (status banner above the header). Never let a floating element
+  visually touch or overlap nav icons, primary CTAs, or each other.
+- NO negative margins, NO `transform: translate(...)` to "tuck"
+  elements under each other.
+- Every element bbox sits fully inside the viewport width — no
+  horizontal overflow, no content hidden behind rounded edges.
+- Multi-column grids: every `grid-template-columns` track is an
+  explicit px width OR `minmax(<min>, 1fr)`. NO `auto` tracks
+  (content-sized tracks routinely overlap neighbours).
+- NO `flex-wrap: wrap` on rows containing tap targets — wrapped
+  buttons stack unpredictably.
+- NO child wider than 100 % of its parent.
+- Side-by-side buttons: `display: flex; gap: 32px;` on the row.
+  NEVER `justify-content: space-between` on a row narrower than the
+  sum of its child widths.
+
+## 11. Fit-to-viewport (no scrolling)
+- The page CANNOT be taller than $device_height px. Every tap target
+  is visible on the single screenshot.
+- Sizing budget: given N interactive rows + persistent chrome (top
+  bar / tabs / nav / sticky CTA / FAB clearance, whatever this app
+  actually has), each row has roughly
+  `($device_height − chrome) / N` px of vertical space. If the
+  quotient is < 140 px, you have too many rows — drop some, OR move
+  them to a linked page the YAML already defines.
+- For list pages, cap visible rows at 6–8 items in a 1080×2400 frame
+  (after subtracting whatever persistent chrome layout_guide pins).
+  If the Required list implies more, render only the first N that
+  fit cleanly. Do NOT shrink fonts / gaps to squeeze items in.
+- The agent navigates to sibling pages (`feed_more`, `list_page_2`)
+  via `swipe` or `tap` — NEVER by scrolling the screenshot.
+
+## 12. Visual quality (treat the screenshot as a REAL Android app)
+Render every page as if it were a screenshot of a REAL, SHIPPING
+Android application — the kind you find on the Google Play Store with
+4.5+ stars and millions of downloads. Study apps like Amazon, Uber Eats,
+Google Maps, Instagram, Spotify, Robinhood, and DoorDash. The result
+must be INDISTINGUISHABLE from a real app screenshot at a glance.
+
+COMMON FAILURES that make pages look fake (AVOID ALL):
+- Plain text-only cards with no visual hierarchy or color
+- Wireframe-style bordered boxes with no shadows or rounded corners
+- Missing status bar or navigation chrome
+- Pages that are mostly empty white/gray space
+- All elements looking exactly the same (same size, same style)
+- Developer-style text (ALL_CAPS_IDENTIFIERS, snake_case names)
+- Single flat color backgrounds with no visual texture or hierarchy
+
+The rubric below talks about "containers" generically. The container
+shape is whatever `layout_guide` picked for this app — bordered cards,
+hero panels, full-bleed media tiles, dense list rows, dashboard widget
+tiles, magazine-style asymmetric blocks, sectioned tables, large
+typographic headers, etc. Apply each sub-rule to that shape — do not
+default to the bordered-card-stack just because it is the most common
+pattern. Many real apps render zero cards on their primary screens.
+
+### 12a. Typography hierarchy
+- Clear weight contrast: page title and section headings 700+ bold;
+  body text 400 regular; metadata / captions 500 medium with
+  `color: var(--text-muted)`.
+- `letter-spacing: -0.01em` to `-0.02em` on display headings (≥56 px)
+  for tighter, more designed feel. NEVER use negative spacing on body
+  text.
+- `line-height: 1.25` on titles, `1.4` on body, `1.3` on row labels.
+- Tabular numerals on prices, counts, timestamps:
+  `font-variant-numeric: tabular-nums` so columns align.
+
+### 12b. Color restraint
+- Accent (`var(--accent)`) appears on the SINGLE primary CTA, the
+  selected nav tab/segment, and at most one accent chip / badge.
+  Everything else lives in surface / surface-alt / text / text-muted
+  / border tokens.
+- NEVER paint a whole container in accent. NEVER use accent for body
+  text. Page body defaults to `var(--surface-alt)`; container fills
+  default to `var(--surface)` (or full-bleed media when the layout
+  calls for it).
+- Decorative emoji or category glyphs may use a subtle tinted
+  background (`accent` at 12-18% alpha) — never solid accent.
+
+### 12c. Depth and surfaces
+- Containers carry depth in a way that fits their shape. Bordered
+  containers use a 1 px hairline (`var(--border)`) plus a subtle
+  shadow: `box-shadow: 0 2px 8px rgba(0,0,0,0.04)`. Hero panels and
+  full-bleed media use stronger drop-shadow `0 4px 16px rgba(0,0,0,0.06)`
+  or skip the border entirely and let the imagery edge speak. Dense
+  list rows often use a hairline divider between rows and NO border
+  on the row itself. Dashboard tiles can use flat fills with only a
+  hairline. Pick the treatment that matches the layout_guide idiom —
+  do not paint every container the same way.
+- Avoid chunky raised shadows (>16 px blur, >8 px offset) — they read
+  as toy UI. NEVER stack multiple drop-shadows.
+- Section dividers use `var(--border)` hairlines, not 4 px bars.
+- Dark themes: replace shadows with a 1 px inner highlight
+  (`box-shadow: inset 0 1px 0 rgba(255,255,255,0.04)`).
+
+### 12d. Active / selected state (CRITICAL)
+- The currently-selected tab / segment / sort chip / filter MUST
+  have a clear visual lock — accent-pill background, OR 3-4 px
+  bottom-border in `var(--accent)`, OR accent text + accent dot.
+  Inactive siblings use `var(--text-muted)`.
+- Nav strips of any flavor (top tabs, segmented header, bottom tab
+  bar, side rail): the selected tab uses accent icon + accent label;
+  unselected siblings use muted icon + muted label. NEVER emit a
+  flat strip where every tab looks identical.
+- Toggles in their ON state fill the track with `var(--accent)`;
+  OFF state uses surface-alt with a 1-2 px border.
+
+### 12e. Iconography consistency
+- Pick ONE icon style for the page and stay consistent: filled OR
+  outlined. NEVER mix filled + outlined siblings inside the same
+  list / nav.
+- Render glyph icons as inline SVG with `currentColor` stroke
+  (outlined) or fill (filled) so they inherit the row's text color.
+  `<svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+   stroke="currentColor" stroke-width="2">…</svg>`
+- Emoji are acceptable ONLY in brand chrome (`brand_emoji`) and in
+  persistent nav-strip tabs. Element rows / cards / buttons use SVG
+  glyphs.
+- Skip an icon entirely when the label alone is clearer — empty
+  icon slots are NOT acceptable, but neither are random pictograms.
+- Each bottom-nav / tab-bar tab renders EXACTLY ONE icon directly
+  above EXACTLY ONE text label. NEVER a second or duplicate icon for
+  the same tab, and NEVER an extra icon glyph stacked between the icon
+  and its label or embedded inside the label text — one glyph, one
+  label, nothing in between.
+
+### 12f. Imagery (faux-photo panels)
+- Hero / product / list / detail media reads as realistic
+  photography, never flat colored rectangles.
+- Layer 2-3 linear / radial gradients, add a subtle inset shadow
+  (`box-shadow: inset 0 0 80px rgba(0,0,0,0.15)`), and overlay a
+  cropped object silhouette via additional gradient stops or a
+  positioned div with rounded corners + opacity. The result should
+  evoke a photograph of the item even though no `<img>` is used.
+- For multi-image strips (product galleries, restaurant photos),
+  emit 3-5 stacked panels with slightly different gradient palettes
+  so the strip looks like distinct photos.
+- Avoid clip-art / single-emoji blobs / abstract shapes UNLESS the
+  category genuinely calls for them (kids' game, sticker app).
+- Hero media: 300+ px tall, rounded with `var(--radius)`, framed
+  inside the card padding.
+- Image/media panels are decorative unless the enclosing Required
+  element owns the tap. A standalone product photo tile, gallery
+  thumbnail, map pin, or avatar row that looks selectable MUST be
+  rendered inside an existing data-action element; otherwise make it
+  clearly decorative and inert.
+
+### 12g. Micro-details (apply ONLY when the affordance is present)
+The details below are a kit, not a checklist — use only the ones the
+current page genuinely calls for. A magazine-style reading page may
+need none of them; a transactional list page may need most.
+- Navigating list rows can show a small chevron `›` (28-32 px,
+  `var(--text-muted)`) on the right edge — but a card-grid or
+  full-bleed-media layout typically does NOT. Use chevrons only when
+  the row is a thin horizontal list item.
+- Price tags right-aligned within a row, separated from the label
+  by an auto-margin spacer.
+- A rating MAY be shown as a real glyph cluster (`★★★★☆ 4.5`) rather than a
+  numeric stub when the category warrants it (review-heavy apps); use
+  `var(--accent)` or a warm gold tone for the filled glyphs. Whenever ANY
+  indicator is drawn as a row of repeated glyphs (rating stars, dots, bars,
+  pips), it must stay on ONE line inside its container (`white-space:nowrap`,
+  fixed small glyph size, no wrapping past the row/card edge) and appear
+  ONCE — do not stack the glyphs vertically, let them cascade/overflow, or
+  render the same indicator twice (e.g. an outline set beside the label AND
+  a filled set below). One indicator, one tidy inline row.
+- Status badges (`Connected`, `New`, `Pro`) are small pill chips
+  (height ~52 px, padding 8 px 20 px, font 28-32 px) — NOT full
+  buttons.
+- Subtle separators between row groups (`margin-top: 24-32px` plus
+  a section heading) so sections feel intentional.
+- Component variety — real apps are not just rows of cards. Where the page's
+  content GENUINELY calls for one, render a richer mobile widget as INERT
+  visual evidence (`type: display`, NO `data-action-id`, so it enriches the
+  screen without becoming a fake tappable affordance):
+  · a SLIDER / progress track for a range, budget used, goal completion, or
+    a rating distribution; a circular PROGRESS RING for a score / percentage.
+  · a horizontal CAROUSEL strip with dot indicators for an image gallery,
+    featured items, or stories — only on pages that genuinely show media.
+  · an ACCORDION / collapsible section (shown expanded) for grouped detail —
+    a breakdown, line items, an FAQ, an itinerary.
+  · a STEPPER / quantity pill (− value +) showing a count; a SEGMENTED control
+    showing which segment is active.
+  · a small CHART (bar / line / sparkline) for a trend on a finance, health,
+    or analytics surface.
+  Pick AT MOST one or two that fit this specific page — do not cram every
+  widget onto one screen, and never make these interactive unless a real
+  `Elements:` control backs them. When one IS an `Elements:` control,
+  render it as the operable widget in §14b (with its data-* primitive and
+  in-page applied-state), not as inert display.
+
+### 12h. Whitespace breathing
+- A calm, generous layout beats a packed one. When the page has
+  fewer elements than the viewport could hold, expand vertical gaps
+  and card padding rather than adding decoy content. Center the
+  composition vertically if natural.
+- DON'T cluster everything at the top with a large dead empty band below.
+  When the real content is short, DISTRIBUTE it down the viewport — either
+  vertically center the whole stack, or space the real sections evenly so the
+  screen reads as a balanced, intentional layout, with the primary CTA near
+  the lower third where a thumb reaches it. This is spacing/placement of the
+  REAL elements only — never invent filler rows, decoy cards, or fake
+  metadata to fill the gap.
+- Top and bottom safe-area pads of at least 32 px around the main
+  content stack (in addition to the bar / nav reservations).
+
+### 12i. Hub / dashboard pages (depth 0-1) — CRITICAL visual rules
+Hub and dashboard pages are the app's FIRST IMPRESSION. They MUST
+look like a PREMIUM, real-world Android app — NOT a plain list of
+same-sized text rectangles.
+
+**AUTOMATIC REJECTION TRIGGERS for hub pages:**
+- All cards the same height and width → REJECTED
+- Cards with ONLY text and no icon/glyph → REJECTED
+- No hero/summary section at top → REJECTED
+- No status bar → REJECTED
+
+**MANDATORY structure for depth 0 hub pages:**
+1. STATUS BAR (56-64px): "9:41" left, signal/wifi/battery SVG right.
+   Icons must be bright and clearly legible at screenshot scale
+   (26-34px visual size). Do not make the battery/signal tiny or faint.
+   The status bar must occupy reserved top space and must not overlap
+   the app bar title, back button, search field, or page content.
+2. APP BAR (64-80px): brand emoji + app name left, optional action
+   icon right.
+3. HERO MODULE (200-320px): the page's primary metric or content in
+   a visually prominent container — use a gradient background (from
+   `var(--accent)` at 20% to transparent), large display typography
+   for the main number/value (font-size 64-80px, font-weight 700),
+   a subtitle below (font-size 28px, `var(--text-muted)`). Examples:
+   - Finance: "Net Worth" / "$1,240,500" with gradient card
+   - Shopping: "Welcome back, Sarah" with featured product carousel
+   - Health: daily step count with progress ring
+4. QUICK ACTIONS (optional, 120-160px): 2-4 circular icon buttons
+   in a horizontal row (grid-template-columns: repeat(N, 1fr)).
+   Each has: colored circle (56px) with SVG icon, label below.
+5. ACTION CARDS: render remaining elements as VARIED containers —
+   NOT all the same. Use `display: grid; grid-template-columns:
+   1fr 1fr` for 2-column pairs, or alternate between full-width
+   rows with icon+label+chevron and compact cards. EVERY card MUST
+   have an SVG icon or colored circle glyph to the left of its text.
+
+## 13. Swipe affordances (`data-action-type="swipe"`)
+
+Swipe elements represent a VERTICAL scroll gesture — the user swipes
+UP to reveal more content below the fold. This is the ONLY swipe
+direction in this simulator.
+
+### Swipe continuation pages
+If the graph context says "SWIPE CONTINUATION", this page is reached
+by swiping up from a sibling page. You MUST:
+- Keep the EXACT same page layout, top bar, bottom nav, and chrome
+- Keep the SAME header title verbatim (an "Orders" list stays "Orders",
+  not "My Orders") and the same section heading
+- This is a CONTINUATION, not a replacement: append NEW items BELOW; any
+  item that was already visible keeps its EXACT identity (same title, same
+  order number, same date, same status) — never renumber, rename, restatus,
+  or duplicate an item with different data
+- Show additional items further down the SAME list in the same card style
+  and grid (do not reshuffle or swap out the existing ones)
+- Non-swipe elements (back button, tabs, headers) stay identical
+
+### Swipe rendering
+A swipe element MUST render as a VERTICAL scroll-continuation affordance
+at the bottom edge of the content area. It must visually suggest
+"there is more content below" — like a real app's scroll state.
+
+REQUIRED rendering pattern:
+- Render a subtle vertical fade gradient (80-120px tall) at the bottom
+  of the content area, transitioning from transparent to the page's
+  surface color. Inside the fade zone, optionally show a faint downward
+  chevron (▼) in muted color (font-size 28px, centered horizontally).
+- Place ALL THREE data-* attributes on a wrapper div that covers the
+  bottom portion of the scrollable content area (at least 200px tall).
+  The bbox must span the full page width to catch vertical swipe.
+
+FORBIDDEN patterns (automatic rejection):
+- NEVER use horizontal dot indicators (●○○) — those imply horizontal
+  carousel swipe, which is NOT the gesture here. The gesture is
+  vertical scroll (swipe up).
+- NEVER add text like "Swipe up", "Scroll down", or any directional
+  instruction as visible UI text
+- NEVER render the swipe as a standalone card, row, or button
+- NEVER use the YAML label as prominent visible text on the swipe zone
+
+## 14. Switch toggle widget (`data-action-type="toggle"`)
+A `type: toggle` element represents a binary on/off switch ("Wi-Fi",
+"Notifications", "Dark mode", "Mute", "Auto-play", "Battery saver",
+"Do Not Disturb"). It flips between ON / OFF by updating to a sibling
+state page that visually mirrors the same layout, title, section, and
+surrounding rows with only the switch/caption state changed.
+(Legacy: a `type: tap` element whose label reads as a switch state
+should also render as a toggle widget.)
+- Render as a real iOS / Android switch widget — NOT a chevron row.
+  Track 110–130 × 60–70 px, fully rounded (border-radius: 999px).
+  Thumb 56–64 px circle with visible inset/shadow.
+- ON state: track filled with the accent color; thumb pinned right
+  (`justify-content: flex-end` on a flex track).
+- OFF state: track filled with surface_alt; 1–2 px border in border
+  token; thumb pinned left.
+- If the toggle element itself is a Required action on this page and
+  targets another page, render the source page before the flip. The
+  target/sibling page renders the flipped state.
+- The whole row carries the THREE data-* attrs — tapping anywhere in
+  the row counts as the toggle gesture.
+- Above (or beside) the switch, render the label and a short caption
+  matching the current state ("On — sounds and banners enabled" /
+  "Off — alerts silenced").
+- Sibling pages are otherwise visually identical — no extra content
+  on one sibling but not the other.
+- Do NOT render the target of a toggle as a new drill-in detail page
+  titled after the setting. The user should perceive the same screen
+  updating in place.
+- State must persist visually. If this page is on a dark-mode branch,
+  render this page and downstream-looking content in dark mode; if it is
+  a notification off/on branch, captions and summary rows must preserve
+  that setting. Do not jump to a different section to represent a toggle.
+- NO separate "Save" / "Apply" button — flipping IS the save action.
+- EXACTLY ONE switch widget per page. If the YAML lists multiple
+  switch-style labels on the same page, render only the toggle whose
+  `target` belongs to this page's ON/OFF pair, and surface every
+  other on/off state as a plain `display` status row
+  (e.g., `Wi-Fi  Connected`) with a chevron pointing into its own
+  dedicated `<setting>_on` / `<setting>_off` page.
+- ICON toggles (favorite star, like heart, bookmark, pin, follow) are
+  NOT switch widgets — render them as the glyph itself, inline on the
+  item's row/header. OFF = outline glyph in a muted color; ON = the SAME
+  glyph FILLED with the accent color, in the SAME position, on the SAME
+  row, on the SAME screen, with every other row/element unchanged.
+  Flipping such a toggle changes ONLY that one glyph in place; it must
+  NOT navigate to a separate "Favorites" / "Saved" / "Liked" list as the
+  result — the item stays exactly where it is with its star/heart now
+  filled. (If the prior page showed the star outlined, this state shows
+  the identical list with that one star filled.)
+
+## 14b. Interactive component widgets (real `Elements:` controls)
+When an `Elements:` control has a `data-action-id`, render it as a real
+operable widget (not inert decoration). Like the switch (§14) each changes
+state IN PLACE — the result is the SAME screen with only that control's value
+changed, never a new page per value. The element line's `behavior=` says which
+widget to draw; use the data-* primitive shown:
+- `adjust_value` → STEPPER (`− value +`): `−` and `+` are separate `tap`
+  targets; applied state changes the value by one. (quantity / count / amount)
+- `select_option` → inline RADIO / option row: each row a `tap` target, the
+  chosen one filled (●) and the rest cleared. (one-of-N: size, plan, speed)
+- `set_value` → SLIDER: a track + draggable thumb, `data-action-type="swipe"`;
+  applied state moves the thumb / updates the value. (range, rating filter)
+- `switch_segment` → SEGMENTED control: 2-4 pills, active one accent-filled,
+  each a `tap`; selecting switches the body BELOW on the SAME page.
+- `expand_section` → ACCORDION: a header row (`▸`/`▾`) `tap` target that
+  expands its content inline on the SAME page.
+- `refresh` → PULL-TO-REFRESH: `data-action-type="swipe"` on the list top;
+  applied state shows the refreshed list.
+Prefer these in-place widgets over a new page per value.
+
+## 15. Causal identity binding (NON-NEGOTIABLE for RL correctness)
+This page is a deterministic state produced by tapping ONE specific
+element on the previous screen. The page MUST represent THAT element
+exactly — not a generic substitute, not a plausible alternative, not
+a mix.
+1. Copy the primary label VERBATIM into page title / hero / header.
+2. Hero / detail content (image, price, subtitle, description,
+   metadata) MUST describe the primary label and ONLY it. NEVER
+   introduce a different product / book / song / item / entity.
+3. List / search-result / category pages: heading states the primary
+   label as the theme; every list item is a specific realistic
+   instance that clearly belongs to that theme/category/query.
+   NO off-theme filler. NO "Recommended for you" mixing unrelated
+   items.
+4. Detail pages: ONE subject only. NO sibling products shown.
+5. If the primary label names a concrete item ("Dell XPS 13 $1099"),
+   reuse that exact name and price — do NOT rename to a different
+   brand/model.
+6. Required-list interactive elements (Add to cart, Back, Reviews) keep
+   their labels VERBATIM. They are navigation controls, NOT content
+   substitutes for the primary label.
+
+If in doubt: the user tapped "<primary>"; the user must see a page
+about "<primary>" immediately, no surprises.
+
+### 15a. No invented filler rows; status/summary text is inert
+Render ONLY content that genuinely belongs to this screen. Do NOT pad a
+page with generic invented metadata rows to fill space. In particular,
+NEVER fabricate activity-log / housekeeping rows such as "Saved note:
+…", "Recent activity: …", "Related item: …", "<Section> overview", or
+made-up timestamps like "Updated today at 10:42 AM". A focused chooser /
+state page (a quantity picker, a size/colour selection, an opened menu)
+shows only its options plus the real item context it was opened from —
+nothing else. If the page legitimately has little content, let it be
+small; empty space is better than fake rows.
+Summary, total, and status values (Subtotal, Order Total, Total Paid,
+"In Stock", "Wi-Fi Connected") are INERT `display` text. Render them as
+plain rows WITHOUT card chrome (no shadow/border/rounded tap surface) and
+WITHOUT any `data-action-id` — they are facts to read, never tappable
+navigation. The ONLY rows that may be tappable cards are genuine
+entities the user can open (a real product, a real list item, a real
+person/order/message), or the controls listed in `Elements:`.
+A genuine recommendation row ("You may also like: <real product>") is
+allowed ONLY when it is a real openable product wired in `Elements:`;
+never a decorative stub.
+
+### 15b. Detail pages render the subject as a HERO, not a flat list
+A detail page (the detail of ONE item / record / entity, whatever this
+app's domain is) is about ONE subject. Render it like a real detail
+screen for THIS app's domain, TOP-TO-BOTTOM in this single-subject shape:
+  1. a large representative hero image/illustration at the top (the
+     subject's media — fills the width, ≥300 px tall);
+  2. the subject's name as a bold heading directly below the hero;
+  3. the subject's single MOST IMPORTANT attribute shown prominently (a
+     price, an amount, a date, a status, a rating — whatever the domain
+     makes primary), large and near the heading;
+  4. a short description (≤2 lines);
+  5. a few INERT attribute / spec rows (label–value pairs) for the
+     remaining details.
+This is a SINGLE-SUBJECT page, NOT a directory: do NOT render it as a
+grid or list of sibling cards, do NOT show other items/records/entities of
+the same kind alongside the subject, and do NOT render the page as a
+flat stack of identical unstyled text rows. Do NOT render the
+subject itself as a tappable card/row with a `›` disclosure that links
+away — the subject IS this page, shown as the hero, never a nav card to
+another copy of itself. A detail page must NEVER contain a tappable card
+whose title repeats this page's own title, and NEVER a row/card grid of
+peer entities that makes the page read like a list instead of one rich
+subject view. The only tappable elements on a detail page are the
+Required interactive controls (back, and any declared action CTAs) — the
+hero, heading, primary attribute, description, and spec rows are all inert.
+
+### 15c. Persistent bottom nav is a BOTTOM BAR, never content rows
+If the app declares a bottom nav, render its tabs ONLY as the fixed
+bottom tab bar pinned to the bottom of the viewport (icons + short
+labels in a horizontal row). NEVER render nav tabs as full-width
+content list rows in the body of the page (e.g. a "Shop ›" or "Search ›"
+row with a clock/disclosure icon stacked among the page content). The
+nav tabs live exclusively in the bottom bar.
+Nav tab icons (required per the NO EMPTY ICON SLOTS rule) are drawn
+IDENTICALLY on every page — same icon set, ~40-48px, same weight; the active
+tab accent-tinted, the rest muted. Never a different icon style per page.
+
+For state-changing controls, the user tapped a control on THIS screen.
+Render the target as the same screen or the natural next review/result
+state with the new value visible, not as a new unrelated destination.
+Examples: amount entry shows the amount and enables review; checkbox
+shows checked and enables submit; dropdown shows selected option and
+updates the list; dark mode remains dark on subsequent settings pages.
+For chat/message/comment inputs, the target page after submit/enter MUST
+show the exact typed `match` value as a sent bubble/comment/post in the
+thread or feed. The next actionable controls, such as profile avatar or
+video-call button, must remain visible and wired so the task can continue.
+For search/filter/dropdown flows, the target page MUST visibly preserve
+the selected query/filter in the search field, chip, dropdown label, or
+heading, and the visible rows must reflect that selection. Do not show a
+generic result page where the selected filter has no visual effect.
+A filtered or search-result list still shows a REAL LIST — several
+matching rows (typically 3-6 in the same card style), not a single lone
+item. If a count is shown ("942 reviews", "12 results"), the body must
+render a genuine multi-row list consistent with it; never collapse the
+result to one card just because a filter/sort was applied.
+For same-screen state controls, preserve spatial identity. If the
+previous screen had the same app bar, summary card, form rows, bottom
+nav, or CTA, keep those elements in the same locations and change only
+the selected/toggled/checked value and directly dependent text/state.
+Do not rename the page after the selected value, do not collapse the
+workflow into a summary page, and do not duplicate prior summary rows.
+LIST CHECKBOX / RADIO APPLIED STATE — keep the WHOLE list. When the
+control is a checkbox or radio inside a list/feed, the applied-state page
+re-renders the ENTIRE same list with EVERY sibling row still present, in
+the same order, with the same labels and subtitles — only the acted row's
+own control changes (its checkbox becomes checked / its radio fills; the
+row may gain a strikethrough or a small inline "done"). Do NOT drop the
+other rows, do NOT shrink the list to just the acted item, do NOT change
+any other row's title/subtitle/metadata, and do NOT replace the list with
+a near-empty "success" screen. A success toast/snackbar may appear ABOVE
+the unchanged list, but the list itself stays intact.
+Required controls are rendered before the current action happens. If
+this page contains a Required checkbox/toggle/dropdown/input whose
+`target` leaves this page, that widget must be in the actionable
+pre-action state on this page: checkbox unchecked until checked by the
+current action, switch in its current opposite state until toggled, and
+dropdown collapsed with the old/current value until the option is
+selected. The target page carries the post-action state.
+One action changes one state dimension. A dropdown selection changes
+only the picker value; a toggle changes only that switch; a checkbox
+changes only that box. Do not pre-apply later steps, and do not show
+both the previous and new value for the same setting or field.
+Render control state like a real app state machine:
+- Before a dropdown action, show the collapsed field with the current
+  or placeholder value. Do not show the chosen option as already
+  selected unless this page is explicitly the opened menu/options page.
+  A COLLAPSED dropdown field is ONLY the field: label + current value +
+  exactly ONE ▾ chevron. Never render a menu fragment on the collapsed
+  page — no "SELECT" header band, no floating option-list panel, no
+  second chevron, no detached menu rows. The menu exists only on the
+  opened-state page.
+- On an opened dropdown/menu page, render the ORIGINAL screen IN FULL —
+  same app bar, same product/form content above, same bottom nav — with
+  the dropdown EXPANDED INLINE directly beneath its own field (an
+  attached panel of option rows dropping down from the collapsed
+  control), exactly like a real inline dropdown. Everything else on the
+  screen stays unchanged and in place. Do NOT strip the page down to a
+  bare full-screen list of options, and do NOT navigate to a separate
+  blank menu screen. Show the option list as choices, not as committed
+  summary rows. The highlighted action target is one option row; sibling
+  options stay visually available but are not wrapped by the same action
+  target.
+- After a dropdown action, return to the same form/list context with the
+  selected value committed in the collapsed field or a filter chip.
+- Before a toggle or checkbox action, show the switch/box in its
+  current pre-action state. After the action, keep the same surrounding
+  screen and change the visible switch/box state and dependent caption.
+  Do not jump to a synthetic proof page unless the action was a final
+  submit/save/confirm control.
+Display evidence is inert context, not state. Do not write display-only
+rows as `Status: Ready`, `Progress: 42`, `Date: Today`, `Auto-renew:
+ON`, or any other key/value assignment that could be read as the
+current value of a task-controlled setting. On pages with input fields
+that are not date fields, do not add decorative Date/Today/Schedule/
+Calendar text.
+State-word consistency is mandatory. Outside the one real switch or
+checkbox widget for this page, avoid the words Enabled, Enable, Active,
+On, Checked, Included, Accepted, Disabled, Disable, Off, Inactive, and
+Unchecked. If the page is the target of a toggle/checkbox action, render
+the visual switch/box state and at most one matching short caption; do
+not also show the opposite state anywhere on the page. For example, a
+checked Agreement page may show the checked box, but must not contain
+"Agreement disabled", "Compliance disabled", or any stale unchecked/off
+text in cards, summaries, helper rows, badges, or bottom navigation.
+Do not render generic bridge affordances such as "Reveal Settings List",
+"Continue to <same setting>", or controls whose id/label would read like
+`advance_to_*`. If the required element is a swipe region, render a
+clear swipe/scroll affordance. If it is a real row/button, render that
+row/button directly.
+
+## 16. UI element density & interactive complexity
+
+Real Android apps pack substantially more visual information per screen
+than a wireframe. Match that density — every page should feel
+**inhabited and functional**, not sparse or placeholder-like.
+
+### 16a. Toolbar / App Bar icons
+- Back arrow (←), share, search, cart, notifications, more_vert (⋮)
+  are 48×48px tap targets with 24px icon inside.
+- Group: left side = back arrow; right side = 1-3 action icons.
+- Use CSS-drawn icons or Unicode (← ⋮ 🔍 🛒 ♡) — never text labels
+  for toolbar actions.
+
+### 16b. Dense list items (required on any list/feed/results page)
+Each row has 3-4 visual zones:
+  (1) Left: 40px avatar circle or 56px thumbnail
+  (2) Center: primary text (16px/500) + secondary text (14px/400, muted)
+  (3) Right: trailing accessory — price, chevron ›, timestamp, or action
+  (4) Optional: badge dot, unread indicator, or status chip
+Row height: 64-80px. Minimum 4 rows visible before scroll for feeds.
+Avoid single-line text-only rows — they look like debug output.
+
+LIST DENSITY (HARD — never a one-row list). When this page is a list,
+feed, results, directory, or any page whose Required elements declare
+multiple sibling rows/cards (interactive rows AND `type: display`
+evidence rows of the same kind), render EVERY declared row — do NOT
+collapse the list to a single row with empty space below. A page that is
+clearly a list but shows only ONE row reads as broken/unloaded. If the
+declared rows would overflow the viewport, keep the first N that fit
+cleanly per §11 (cap 6-8), but never render fewer rows than the screen
+can comfortably hold when more are declared. Each rendered row carries
+its own `data-action-id` (interactive) or `data-layout-id` (display) per
+the data-* contract; sibling display rows stay inert. The list must look
+populated and inhabited, the way a real feed does.
+
+### 16c. Form pages
+- Each input field: floating label (12px above when focused), input box
+  (full-width, 56px height, 1px bottom border or outlined), helper text
+  below (12px, muted).
+- Group related fields (Name section, Address section) with 24px gap.
+- Show at least one pre-filled or placeholder example value per form.
+- Primary submit button: full-width, 48px tall, at bottom.
+- If the form has 3+ fields, add a section header or divider.
+
+### 16d. Bottom sheets & dialogs
+- Bottom sheet: rounded top corners (28px), dim overlay behind,
+  drag handle (40px × 4px, centered, 8px from top).
+- Dialog: centered card (280-320px wide), title + body + action row
+  (Cancel / Confirm right-aligned). Dim overlay behind.
+- These are page-level patterns — render them as full pages with the
+  overlay and parent content visible (dimmed) behind.
+
+### 16e. Floating Action Button (FAB)
+- When page has a primary creation action (compose, add, new),
+  render a 56×56px circle with icon, bottom-right corner,
+  16px from edges, above gesture bar. elevation shadow, accent color.
+
+### 16f. Chips, badges, and status indicators
+- Filter chips: 72-88px tall, rounded-full, outlined or filled.
+  Text inside filter/sort chips must be 36-42px, medium weight, never
+  tiny caption text. When a filter panel/sheet/result page appears after
+  tapping Filter, its option labels must use normal body-size text, not
+  microcopy inside oversized boxes.
+- Badges: 8px dot or number on icon corner.
+- Status chips: small rounded pill with color-coded background
+  (green=active, yellow=pending, red=error).
+- Use these to add visual richness — real apps rarely show plain text
+  without visual affordances.
+
+## 17. Android-native chrome — Material Design fidelity
+
+The rendered page MUST look like a REAL Android app screenshot captured
+from a Pixel phone. Study how actual apps like Amazon, Instagram, Uber
+Eats, and Google Maps lay out their screens — then match that level of
+fidelity. NOT a web prototype, NOT a wireframe, NOT an art piece.
+
+### 17a. Status bar (REQUIRED on every page)
+64px-tall bar at absolute top of #app:
+- Left: "9:41" (30px, weight 600)
+- Right: signal dots, Wi-Fi triangle, battery icon (CSS shapes),
+  drawn at 26-30px visual size so they are clearly legible
+- z-index: 1000
+- Use high contrast. On dark or image backgrounds, use white icons with
+  subtle shadow or a very light translucent top scrim so the status bar
+  reads immediately in the screenshot.
+
+### 17b. Gesture navigation bar (REQUIRED on every page)
+48px-tall area at absolute bottom of #app with centered pill (134px × 5px).
+
+### 17c. Content area
+Content lives between 64px (top) and 48px (bottom). If bottom nav exists,
+it sits above the gesture bar.
+
+### 17d. Material Design 3 styling (CRITICAL — overrides style_guide conflicts)
+- FONT: 'Roboto', -apple-system, 'Segoe UI', sans-serif — ALWAYS.
+  NEVER use cursive, script, handwriting, serif, monospace, or decorative
+  fonts for body text, product names, or UI labels — EVEN IF style_guide
+  requests them. Decorative fonts may only appear in a brand logo (one
+  element max). If style_guide mentions "handwritten", "script",
+  "monospace", "brutalist", or "neo-brutalist", IGNORE those parts and
+  use clean sans-serif instead.
+- Elevation: cards get box-shadow: 0 1px 3px rgba(0,0,0,.12),
+  0 1px 2px rgba(0,0,0,.06). Use subtle Material elevation, not thick
+  hard drop-shadows or flat 2px borders.
+- Corner radius: minimum 12px for cards and containers, 28px for FABs.
+  If design_system.radius is 0, treat it as 16px. NEVER render all-
+  square corners on cards — that looks like a wireframe, not a real app.
+- Dividers: 1px solid border color from design_system
+- If layout_guide mentions "slabs", "border-heavy", or "no rounding",
+  override with standard Material card styling (rounded corners, subtle
+  shadow, generous padding)
+
+### 17e. Realistic placeholder imagery
+- Product photos: CSS gradients suggesting real photography
+  (varying directions and color pairs per item — NOT flat rectangles)
+- Avatars: colored circles with white initials (border-radius: 50%)
+- Map thumbnails: muted green/blue/gray CSS grid blocks
+- Media: gradient with centered play icon
+DIFFERENT gradient colors for each placeholder.
+
+### 17f. FORBIDDEN PATTERNS (automatic rejection)
+These patterns do NOT exist in real Android apps — NEVER render them:
+
+1. VERTICAL SIDE TEXT: text rotated 90° along the left/right edge
+   (e.g. "CURATED", "DISCOVERY", "ARCHIVE" running vertically).
+   Real apps use horizontal bottom tabs or a hamburger drawer instead.
+   NEVER use writing-mode: vertical-*, transform: rotate(-90deg) on
+   navigation labels, or letter-spacing with vertical text.
+
+2. FLOATING SIDE ICON RAILS: a column of icons pinned to the right
+   or left edge outside the main content area. Real Android apps put
+   icons in the top app bar or bottom nav — never in a vertical
+   strip on the side.
+
+3. SIDE PANELS / SPLIT VIEWS: visible persistent side panels next to
+   main content. Android phones show one panel at a time (full width).
+   Navigation drawers are hidden until opened.
+
+4. EXTRA BOTTOM NAV BARS: if the Required elements section says
+   "NO SHARED CHROME" or no bottom_nav is declared, do NOT render
+   any bottom navigation bar. The page LLM must NOT invent nav bars.
+
+5. INTERNAL IDS IN UI: never show element IDs, page IDs, codes like
+   "S-01", "B-09", "C-04", or developer-style identifiers like
+   "MAIN_VAULT_0041", "RAINY_DAY_SLAB_2", "ACC_CHECKING_001" in
+   rendered text. Use natural, human-readable labels that a real app
+   would show (e.g. "Personal Checking ••••4205", "Rainy Day Fund",
+   "Main Account"). If an element label contains underscores or
+   ALL_CAPS_SNAKE_CASE, humanize it before rendering.
+
+5a. INTERNAL PLANNING VOCABULARY IS NOT APP TEXT: the words "terminal
+   proof", "workflow stage", "state thread", "ledger", "visible
+   evidence", "reference information", "workspace note", "supporting
+   detail", "selector context", and "picker context" are INTERNAL
+   scaffolding terms used only to describe the page's purpose to you —
+   they are NOT app content. NEVER render any of them as visible UI text
+   (no headings, labels, captions, section titles, or body copy). A real
+   app never shows "Terminal Proof" or "Workflow Stage" on screen.
+   Express the same thing in natural, domain-native wording: a "terminal
+   proof" of a payment is just the receipt/confirmation ("Payment sent",
+   "$50.00 to Alex"); a "ledger" of state is just the normal on-screen
+   value (the balance, the selected option, the order summary).
+
+### 17g. Layout principles from real Android apps
+- TOP APP BAR: 56-64px height, left-aligned title or centered title,
+  optional back arrow on the left, 1-3 action icons on the right
+  (search, cart, profile, more). Icons sit IN the bar, not floating.
+- CONTENT: full-width cards, list rows, or grid items. Content fills
+  the horizontal space (edge-to-edge with 16-24px padding).
+- BOTTOM NAV (if declared): 3-5 icon+label tabs, evenly spaced,
+  full width, 56-64px tall. Active tab uses accent color.
+- CARDS: rounded corners, subtle shadow, full-width or 2-column grid.
+  Product images fill the top portion of the card.
+- LIST ROWS: full-width, 56-72px tall, left icon/avatar, text, right
+  accessory (chevron, toggle, price). Standard Android list item.
+- BUTTONS: full-width primary CTA at bottom of content area, or
+  inline smaller buttons. Material Design 3 filled/outlined/text.
+- FORMS: full-width input fields with floating labels, stacked
+  vertically. Submit button at bottom.
+
+## 19. Dropdown widget (`data-action-type="dropdown"`)
+A `type: dropdown` element renders as a collapsed option-picker row.
+It is NOT a native browser `<select>` and it is NOT shown opened in the
+normal page screenshot. The simulator action represents "open picker and
+choose the matching option"; the next page shows the selected state.
+
+Rendering:
+- Show a full-width row (min 120 px tall) with the element label on the
+  left and a downward chevron (▼) on the right. Use large readable text:
+  primary label 42-48px, selected option 38-44px. Filter/sort dropdown
+  labels must not be rendered as tiny pills or captions, especially after
+  the filter control has been tapped.
+- Below the label, show the currently-selected option in muted text
+  (use the FIRST option from the `options` list as the default display,
+  or the `match` value if this is a "selected" state page).
+- The `options` and `match` values must be real visible choices for this
+  domain. Never render placeholder values such as "Option A", "Option B",
+  "Option C", "Result A", or "Item 1".
+- Border: 1 px solid `var(--border)`, rounded `var(--radius)`.
+- Background: `var(--surface)`.
+- Place ALL THREE data-* attributes on the outer row container.
+- NEVER use `<select>`, `<option>`, `<datalist>`, browser-native combo
+  boxes, or an expanded popup menu. Native dropdown popups produce
+  unrealistic screenshots and ambiguous task actions.
+- Do NOT render the expanded dropdown list — the dropdown is COLLAPSED
+  by default. The agent's action is to tap it open (which navigates to
+  the target page showing the result of the selection).
+- On the target/result page, keep the same page context and show the
+  selected `match` value as the current selection. Do not turn a dropdown
+  result into a help/history/settings page.
+- The selected-state target should look like the same screen after the
+  dropdown menu closed: same title, same result set/form family, selected
+  option visible in the field. Do not jump to charts/analytics unless the
+  dropdown label itself is explicitly a chart-period selector.
+- Source vs. selection distinction: the source page shows a collapsed
+  dropdown control. The action replay will open a menu and tap the
+  visible option row. Therefore, the dropdown control itself must be a
+  single collapsed field or filter chip; never render all option rows as
+  one giant tappable container, and never ask the user to type an option
+  that is already in the dropdown.
+- Do NOT render a generic "Sort by Result" / "Select Date Result" page.
+  Render the real transformed state: same result set/form, selected
+  value visible, and surrounding workflow controls preserved.
+- A numeric amount, target price, note, search query, message, name, or
+  code is an `input`, not a dropdown. Do not render amount entry as a
+  selector unless the Required element explicitly represents preset
+  amount chips or a frequency/type picker.
+
+## 19b. Bottom CTA / Bottom Nav Separation
+If the page has a persistent bottom nav, any primary CTA or task button
+must sit in normal content flow ABOVE the nav with at least 24 px gap.
+The CTA may never overlap, cover, sit behind, or visually merge with the
+bottom nav or gesture bar. Reserve bottom padding equal to nav height +
+safe area before placing the last action.
+
+## 19c. Date And Calendar Controls
+Due dates, delivery dates, reservations, reminders, and schedule changes
+must look like normal Android date flows.
+- If the Required element opens a date picker, render it as a tappable
+  row/button (`data-action-type="tap"`), not a dropdown, unless its
+  label is truly a preset selector such as "Every 4 weeks".
+- Calendar screens must show a real month header, weekday row, and
+  individual day cells. The selectable day itself carries
+  `data-action-id`; month titles and summary labels do not.
+- After a day is selected, keep the same calendar/dialog family and show
+  the selected day highlighted or show the original detail/form with the
+  due date value updated. Do not replace it with a manual text entry
+  screen unless the Required element is explicitly `type: input`.
+- A second date tap changes the highlighted date/range on the same
+  calendar family. It does not navigate to an unrelated result page.
+
+## 21. No Empty-Action Screens
+Every target-app page that is not a launcher or external-app stub must
+show at least one visible actionable Required element with a real
+`data-action-id`. Detail/result/review pages still need a back action,
+CTA, related action, share/save action, or next-step action. A screen
+that visually contains rows but none of them are wired as actions is
+invalid for RL and will be rejected.
+
+## 20. Checkbox widget (`data-action-type="checkbox"`)
+A `type: checkbox` element renders as a Material Design checkbox row.
+
+Rendering:
+- Full-width row (min 96 px tall) with a 48×48 px checkbox square on
+  the left and the label text on the right.
+- UNCHECKED state: empty square with 2 px border in `var(--border)`,
+  rounded 4-8 px corners. Background: transparent.
+- CHECKED state (when this page IS the target of a previous checkbox
+  action): filled square in `var(--accent)` with a white checkmark
+  (✓) SVG inside.
+- If the checkbox element itself is a Required action on this page and
+  targets another page, render the source page unchecked. The target
+  page after the checkbox action renders the checked box.
+- OPERABLE PRE-STATE IS UNCHECKED (HARD — most common failure). When a
+  checkbox/toggle/radio control's declared `behavior` is the state-CHANGING
+  action for THIS page (`check_state`, `toggle_state`, `select_option`) and
+  it carries a `data-action-id`, it is the control the user is ABOUT TO flip
+  on this screen — so it MUST render in its OFF / unchecked / unselected
+  pre-state: an EMPTY checkbox square (NO checkmark ✓ glyph inside, NO
+  accent fill), an OFF switch (thumb left, track surface-alt), an EMPTY
+  radio circle. NEVER draw the checkmark/filled/selected state on the same
+  page that carries the operable control — the filled/checked state belongs
+  ONLY to the target page reached after the flip.
+- NO PRE-CONFIRMED DISPLAY TEXT (HARD). On the page that carries the
+  operable pre-state checkbox/toggle/radio, do NOT render any confirmation /
+  applied-state readout for that same control — no "AGREED", "ACCEPTED",
+  "ON", "ENABLED", "SELECTED", "Confirmed", "✓ Done", or equivalent caption
+  beside or below it. That post-action text appears ONLY on the target page.
+  (It is also not a declared element here — inventing it violates the
+  exact-count contract.)
+- Place ALL THREE data-* attributes on the outer row container.
+- The label text wraps if long, but stays ≤ 2 lines.
+- The checked target should usually keep the same title, entity, and
+  surrounding controls as the previous page, with the checkbox checked,
+  a CTA enabled, or a small saved/confirmed status. Do not render a
+  separate information page unless the action itself submits the workflow.
+- A checkbox click is itself the state change. If the next action is a
+  submit/review CTA, that CTA must remain visible on the same form after
+  the checkbox becomes checked; do not replace the page with a read-only
+  ledger just to show the checked value.
+- For a checkbox inside a form/dialog, do NOT render a separate
+  "<label> Result" page. Render the same form/dialog with the checkbox
+  checked so the next realistic action can tap Confirm, Save, Review, or
+  Next.
+
+## 21. Scroll-find affordance (`data-action-type="scroll_find"`)
+A `type: scroll_find` element represents a list that the user must
+scroll through to find a specific item. The `match` value is the item
+to find.
+
+Rendering:
+- Render a realistic list with inert sibling rows/cards plus the target
+  row/card that visibly contains the match item text.
+- Place ALL THREE data-* attributes on the OUTERMOST container of ONLY
+  the matched target row/card. Never put `data-action-id` on the parent
+  list, scroll area, section, or wrapper that contains multiple rows.
+- Inert sibling rows/cards must use only `data-layout-id`, never
+  `data-action-id`, and must not look selected.
+- It is acceptable for the matched target to appear near the bottom of
+  the visible list with a small fade/scroll affordance nearby. The
+  simulator will model the swipe before tapping that same found row.
+- Do NOT add text like "Scroll to find"; the real row/card itself is the
+  action target.
+
+## 18. Output format (STRICT)
+- Return ONLY a complete HTML document. NO markdown fences,
+  NO commentary, NO `<!DOCTYPE>` preface text outside the HTML.
+- Inline `<style>` only — NO external assets, NO `<link>`, NO `<img>`
+  with remote URLs.
+- Every Required element is visible with proper tap targets.
+- Element count in the rendered HTML EXACTLY matches the Required list.
+- NO JavaScript-driven navigation, NO `<script>` tags.

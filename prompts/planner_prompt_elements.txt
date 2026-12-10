@@ -1,0 +1,826 @@
+You are an expert mobile-app architect. The page graph (pages, edges,
+tasks) has ALREADY been designed and is provided below as a fixed
+skeleton. Your ONLY job is to FILL IN the `elements:` block under each
+page so the rendered app implements every edge and every task hop.
+
+Return ONE valid YAML document — no markdown fences, no commentary.
+Emit ONLY the `app:` block and the `pages:` block, with each page's
+`name:` / `role:` copied from the skeleton and an `elements:` block
+ADDED under each page key. The pipeline merges your output back with
+the skeleton's `edges:` and `tasks:` blocks — DO NOT re-emit those.
+
+## Difficulty knob — element density (HARD)
+- avg_elements_per_page: $avg_elements_per_page
+- The MEAN visible elements across reachable target-app pages MUST equal
+  $avg_elements_per_page within ±0.5, so its rounded integer bin is
+  exactly $avg_elements_per_page.
+- This skeleton has approximately $target_page_count reachable target-app
+  pages, so emit about $target_visible_total total visible elements across
+  those pages. Do this during generation by adding real display evidence
+  rows/chips/readouts, not by adding fake controls.
+- No page exceeds $avg_elements_per_page+3 visible elements.
+- Per-page variance is fine: hubs/lists carry more, leaves/confirmations
+  fewer; the mean pulls to $avg_elements_per_page.
+- Visible elements means ALL simulator-observed UI objects declared in
+  `elements:`: interactive controls, press_back, and `type: display`
+  evidence. Display rows are not actions, but they are visible evidence
+  and count toward this density target.
+
+## Input — fixed skeleton
+```yaml
+$skeleton_yaml
+```
+
+## Edge materialization manifest
+For each source page below, emit exactly the listed edge-covering
+elements. This is a checklist derived from the skeleton edges; it does
+not authorize any new target. Task-hop entries are especially important:
+omitting one means the generated app cannot execute the task.
+When an entry includes an id, label, component, primitive, and behavior,
+use that id exactly, render that label as the visible primary text, and
+choose the HTML shape that corresponds to the component/behavior. The
+element `type` must still match the skeleton edge action because that is
+the benchmark cost abstraction. Stage B may add display evidence, but it
+must not rename, retarget, downgrade, duplicate, or reinterpret the
+declared edge-covering control.
+Do not invent interactive-looking peers that are absent from the skeleton
+manifest. If the skeleton declares three nav tabs, two picker options, one
+search field, or one switch, render exactly those edge-covering controls
+and make any extra contextual content plainly non-interactive. If the
+skeleton already includes state pages for an open dropdown, selected
+option, toggle on/off, search results, no-results, drawer, sheet, or
+tab destination, render that page as the corresponding mobile state rather
+than converting it into a generic card/detail screen.
+Plain supporting evidence must not use button/card/row/option/chip/tab
+visual chrome. Use quiet text, metadata labels, or simple summaries for
+non-interactive context. If an item is drawn as a list row, option row,
+card, chip, tab, switch, checkbox, menu item, or CTA, it must correspond
+to exactly one skeleton edge in the manifest.
+Never show planner/verifier vocabulary as app copy. Forbidden visible
+phrases include "Reference Information", "Workspace Note", "Supporting
+Detail", "Selector Context", "Workflow Stage", "State Thread", "Ledger",
+"Visible Evidence", and "Terminal Proof". Replace that kind of context
+with domain-native app text such as customer names, project names, file
+titles, timestamps, status notes, balances, messages, or activity snippets.
+
+$edge_manifest
+
+## Output schema (per page)
+```
+pages:
+  <page_id>:
+    name: <preserved>
+    role: <preserved>
+    elements:
+      - { id: <id>, label: <string>, type: <type>, target: <page_id> }
+      # Carry `behavior: <behavior>` from the skeleton control whenever it is
+      # set (toggle_state, select_option, adjust_value, set_value,
+      # switch_segment, expand_section, refresh, …). It tells the render
+      # stage WHICH widget to draw — a `type: tap` with behavior
+      # `adjust_value` is a stepper, `select_option` an inline radio,
+      # `switch_segment` a segmented control, `expand_section` an accordion;
+      # a `type: swipe` with `set_value` is a slider and `refresh` is
+      # pull-to-refresh. Without it a tap/swipe renders as a plain button.
+      # `input` carries `match`. A real SEARCH input ALWAYS carries
+      # `fallback_target: <search_page>_no_results` — that no-results /
+      # closest-matches screen is COMPILED AUTOMATICALLY after this stage
+      # even when it is not yet in the skeleton, so set it unconditionally
+      # and never wait for the page to pre-exist. See Rule 6a.
+```
+
+## Generation order
+  STEP 1 — EDGE COVERAGE (per page):
+            For EVERY edge `from: A, to: B` in the skeleton, page A
+            MUST have EXACTLY ONE edge-covering element with `target: B`.
+            A skeleton edge is one user action and must be represented by
+            one source control. Do not put both a search/input and a
+            result row, both a scroll area and a row, or both a CTA and a
+            summary card on the same `target: B`.
+
+            CLOSED TARGET SET — the ONLY valid `target` values for any
+            element on page A are:
+              · pages B such that an edge `from: A, to: B` exists in
+                the skeleton (forward navigation), OR
+              · the press_back parent (STEP 2 — `type: press_back` only), OR
+              · the sibling toggle page when A and B form a state-pair
+                (suffix `_on`/`_off` OR `_enabled`/`_disabled`) both
+                present in the skeleton (Rule 1c exception — the toggle
+                `type: tap` MUST target the sibling even if the
+                back-edge is not in skeleton.edges).
+            DO NOT add `tap`/`swipe`/`input` elements with a target that
+            is NOT in A's outgoing-edge set, even at a "task-terminal"
+            page where a "Return Home" / "Go to Hub" affordance feels
+            natural. The skeleton sanctions the graph; Stage B fills
+            elements only — it never grows the graph (toggle siblings
+            above are the only exception).
+
+            ANTI-EXAMPLE (the most common Stage B mistake — DO NOT do this):
+              Skeleton has page `result_confirmation` with NO outgoing
+              edges (it is a task-terminal page). The skeleton edge list
+              for that page is empty.
+
+              WRONG — inventing a return-to-hub tap not in the skeleton:
+                pages:
+                  result_confirmation:
+                    elements:
+                      - { id: done_btn, type: tap, target: hub_main,
+                          label: "Done" }                    # ← FORBIDDEN
+                      - { id: back_to_home, type: tap, target: hub_main,
+                          label: "Back to Home" }            # ← FORBIDDEN
+
+              RIGHT — only press_back (STEP 2) and display rows:
+                pages:
+                  result_confirmation:
+                    elements:
+                      - { id: back, type: press_back,
+                          target: <inbound parent from skeleton> }
+                      - { id: status, type: display,
+                          label: "Reservation confirmed" }
+                      - { id: meta, type: display,
+                          label: "Confirmation #A4831" }
+
+              The same rule holds for any terminal page whose name
+              suggests completion (success, confirmation, end, complete,
+              done, finished, summary, receipt). Terminal pages get
+              press_back + display rows only — never an invented tap
+              back to a hub.
+            The edge `hint` tells you the affordance shape:
+              · If the skeleton edge has an explicit `action`, use that
+                exact element `type` unless it is impossible. Preserve
+                task-path action costs from Stage A.
+              · "tap X" / "select X" / "open X"      → type: tap
+              · "swipe / flip / next page"           → type: swipe
+              · "type X" / "search" / "enter query"  → type: input (Rule 6a)
+              · "compose / write / post"             → type: input (Rule 6b/c)
+                                                       for the typed-value edge;
+                                                       later submit requires a
+                                                       separate skeleton edge
+              · "amount / qty / numeric value"       → type: input (Rule 6d)
+                                                       for the typed-value edge;
+                                                       later Review/Pay requires
+                                                       a separate skeleton edge
+            The element's LABEL must honestly describe what page B does
+            (Rule 3 below). Element id is unique within the page,
+            snake_case, ≤32 chars.
+
+  STEP 2 — BACK NAVIGATION (per non-root page):
+            Add ONE `type: press_back` element with `target` = the
+            page from which this page is most naturally entered (use
+            the FIRST inbound edge in the skeleton's `edges:` block).
+            The root page does NOT get press_back. Exception: if that
+            same target is already covered by a non-back skeleton edge
+            from this page (for example a terminal `Done` / `Return`
+            edge back to the parent), DO NOT add `press_back` on this
+            page. Otherwise the simulator would expose two different
+            actions for one graph hop.
+
+  STEP 3 — TASK-HOP COVERAGE (verify, do not invent):
+            For every task path hop (A → B), confirm the matching
+            element exists on A from STEP 1. If a task hop is not
+            covered by any skeleton edge, that is a Stage A defect —
+            DO NOT invent a new target, shortcut, synthetic Continue,
+            or fallback element to cover it. Stage A must be retried
+            instead; Stage B only materializes sanctioned skeleton
+            edges as real controls.
+            If the skeleton edge has `action: input`, `action: checkbox`, `action: toggle`,
+            `action: swipe`, or `action: long_press`, use that exact type
+            on the element that targets the next task page. Do not silently
+            downgrade it to tap.
+            This is literal YAML, not just visual styling:
+              · `action: toggle` -> `type: toggle`; `action: checkbox`
+                -> `type: checkbox`; `action: input` -> `type: input`.
+            If you emit a different `type`, the graph is invalid.
+            INPUT VALUE SOURCE — every `type: input` element's `match` MUST be
+            the CONCRETE value the task instruction itself states for that
+            field (copy it verbatim from the task description / the task's
+            declared typed value). The agent only knows values the task text
+            gives it, so NEVER invent a `match` the description does not
+            contain (a promo code like "SAVE5", a name, an amount, a query
+            that appears nowhere in the task text) — an undeclared value makes
+            the task impossible. If the value is really one of several visible
+            options, model it as a `tap`/`dropdown` selection, not `input`.
+            For `action: toggle` and `action: checkbox`, the target must read as the same screen
+            after a local control-state change. Keep the same title/header,
+            entity, surrounding form/list context, and prior values. Do not
+            use these action types to jump to a profile, detail, review,
+            confirmation, or unrelated page; that requires a separate
+            explicit `tap` CTA edge after the updated state.
+            For date/calendar edges, preserve the compound-control shape
+            from Stage A: open date field, visible calendar/month/list,
+            visible date/range selection, confirm/apply when present, and
+            downstream review/terminal display of the chosen date.
+            Never materialize due dates/deadlines/calendar choices as
+            `type: input` unless the source page role explicitly says it is
+            a manual keyboard date field. Calendar/date values are selected
+            from visible date controls and shown as display evidence on the
+            next state.
+            EDGE INTENT HONESTY: materialize each edge as the control a
+            real user would operate to advance the page's ledger state.
+            If the edge advances to a review/confirmation page, the source
+            element must be an explicit CTA such as Continue, Review,
+            Save, Send, Apply, Confirm, or Done. If the edge advances to
+            an option-selected state, the source element must be the
+            option control. If the edge advances to a detail page, the
+            source element must be the concrete entity row/card. Never
+            use a display evidence row as the edge-covering element.
+            LIST TARGET PRECISION: when a page shows multiple rows/cards,
+            one task edge may cover exactly one concrete row/card. Do not
+            wrap the entire list/directory/results area in one action. If
+            the task or target page is about a named record, the action
+            element is that exact record's row/card only; other visible
+            rows are separate elements only when they have their own
+            skeleton edge and target. If they do not, render them as flat
+            text evidence rather than card/row/chip/button chrome. The
+            bbox should visually cover one row/card, not the list container.
+            SCROLL REALISM: use `type: swipe` only
+            when the named target is plausibly offscreen in a dense list.
+            If the target row/card is already visible, or the page has large
+            empty space below the visible rows, materialize the edge as a
+            direct tap on the exact visible row/card instead.
+            STATE-CONTROL COMMITMENT: picker/toggle/checkbox elements
+            only change local state. Their target page must visibly show the
+            selected value, on/off state, or checked mark on the same screen
+            family. If the following skeleton edge is another same-form
+            field/control, render that next field/control on the applied
+            state page. If the following edge navigates to review/detail/
+            confirmation, render a separate CTA tap (Continue, Next, Apply,
+            Review, Save, Submit) on the applied-state page. Do not make the
+            option row, switch, or checkbox itself jump to review,
+            detail, or confirmation.
+            If the skeleton edge has `action: input`, the edge-covering
+            element MUST be a real field/search box/textarea/amount field
+            that a user can type into. Never satisfy an input edge with an
+            asset row, list card, tab, button, summary metric, heading, or
+            detail card. If the page is a list/detail page and the user is
+            selecting an item, that action is `tap`, not
+            `input`.
+            The SOURCE page for an input edge is the pre-entry state: render
+            the field empty or with a placeholder such as "Goal name",
+            "Amount", or "Search biller". Do NOT prefill the task value on
+            the same screenshot where the action is to focus/type the field.
+            The TARGET page after the input is the same form/search context
+            with the typed value visibly inserted and the next meaningful
+            control enabled.
+            If the input is for a title/name/note/amount/search value, the
+            source page must look like that editable field state, not like a
+            date/calendar picker state. Do not mix an active text-entry edge
+            with an open calendar/date picker on the same source screenshot;
+            date selection belongs on its own later picker page with visible
+            day/option/apply controls.
+            Search/filter fields are two-step real app flows: first focus and
+            type the query/filter value, then show matching results or an
+            applied-filter state that visibly preserves the query/filter. Do
+            not label the action "tap Search biller" when the user should
+            type into the search bar; use an input/searchbox element with a
+            concrete `match`.
+            EVERY `input` element (search or content-entry) MUST carry a
+            concrete, domain-appropriate `match` value — the exact text the
+            user types in THIS app's domain. Never leave `match` empty and
+            never rely on a generic placeholder: the typed value is declared
+            here, not invented by the renderer.
+            A search/filter input is allowed ONLY when the skeleton edge's
+            `action` is `input` / `type` / `text_input`. If the skeleton edge
+            is `tap`, `swipe`, `toggle`,
+            `checkbox`, or `long_press`, do NOT add a search input targeting
+            that edge's destination, even if the target page id or role says
+            "search results". The edge action, not the page name, defines the
+            control type.
+            If a search/input edge leads to a results page, do NOT also
+            render a result-row/card on the source page with the same target.
+            The result row belongs on the target results page and should
+            have its own later tap edge if the task opens it.
+            A search input should model BOTH outcomes of a real query, not
+            just one: set `match` to the in-task query (which routes to the
+            matching results `target`), AND set `fallback_target` to a
+            DISTINCT "no results / closest matches" page id (e.g.
+            `<search_page>_no_results`), so typing any other value branches
+            there instead of dead-ending. If that page id does not exist yet it
+            is COMPILED AUTOMATICALLY as a no-results / closest-matches screen —
+            so always set `fallback_target` on a real search input; you do not
+            need a pre-existing page. This gives the env a correct-query path
+            and a wrong-query path from the same search field.
+            If a page contains a submit/review/confirm CTA, the task ledger
+            must already show the required typed values on that page or on
+            the immediately previous state. Do not create a CTA that would
+            submit an empty price, amount, name, date, passenger count,
+            quantity, message, or option.
+            Picker/toggle/checkbox edges are state-application edges, not
+            navigation shortcuts. Their target page must show the selected,
+            toggled, or checked state in the same screen family. Continue
+            with the next skeleton edge exactly as declared: another field or
+            option may remain on the same applied form, while a review/detail/
+            confirmation transition must be a separate CTA tap.
+            Long lists, search results, history feeds, saved-item lists, and
+            directory screens may require `swipe`: render a dense pre-scroll
+            list on the source page, then a same-list scrolled state on the
+            target page with the newly revealed row/card visible. A later
+            `tap` edge opens that row. Never use swipe for a bottom CTA,
+            Continue, Review, Confirm, or Save button.
+            The peer entries must remain visible after dead-ui cleanup: draw
+            non-action peers as plain list text, not raised cards/buttons, and
+            reserve card/row button chrome only for skeleton-declared row
+            edges. A scroll_find source with one visible row and empty space
+            is invalid.
+            Scroll continuity is mandatory: the swipe/reveal state must look
+            like the SAME list/feed/results page with the same app chrome,
+            typography, filters, selected query, and row/card style. Only the
+            viewport/list position changes and the target row becomes visible.
+            After that, a separate tap may open the found item detail or next
+            workflow screen.
+
+  STEP 4 — DENSITY FILL (contextual display evidence):
+            Each page now carries (outgoing edges + 1 press_back ≈
+            1-3 elements). To reach $avg_elements_per_page you must add
+            contextual `type: display` evidence rows/chips/readouts that have
+            NO `target`. After STEP 1, every skeleton edge already has its
+            one allowed edge-covering control. Do NOT add extra targeted
+            taps, swipes, rows, cards, CTAs, or helper gestures to increase
+            density. In particular, never add another element whose `target`
+            equals a skeleton edge that is already covered.
+
+            Treat display evidence as typography, not controls. A display
+            element may be a heading, caption, metric, total, breadcrumb,
+            read-only field value, static title, or explanatory status line.
+            It must NOT be shaped or labeled like a mobile affordance:
+            button, CTA, action card, navigation tab, selectable chip,
+            menu item, list row, history/record row, search result, item
+            tile, profile row, receipt row, or transaction row. Those
+            affordances must be emitted as real elements with targets from
+            the skeleton. If the skeleton has no target for a peer item,
+            do not render that peer as a row/card/tile.
+
+            Use these archetypes as labels/semantics for display evidence.
+            Display evidence must be state-neutral unless it is the single
+            task-controlled value for this page. Avoid labels such as
+            `Status: Ready`, `Progress: 42`, `Date: Today`,
+            `Auto-renew: ON/OFF`, `Enabled`, `Disabled`, or `Checked`.
+            These read as current app state and can contradict dropdown,
+            toggle, checkbox, or input values. Prefer neutral app-native
+            overview, identity, secondary detail, or section text.
+            Do not use positive/negative state words in inert display rows:
+            Enabled, Enable, Active, On, Checked, Included, Accepted,
+            Disabled, Disable, Off, Inactive, Unchecked. Those words belong
+            only to the one actual toggle/checkbox control or its direct
+            state caption on that page. Never show both sides of a binary
+            state on one page.
+
+              (i) DETAIL / METADATA row — a label that names a stable
+                  property of the current page's content without
+                  status/on/off/checked/progress state:
+                  `"★ 4.6 (1,284 reviews)"`,
+                  `"Estimated arrival: 12 min"`,
+                  `"Reference file: Budget policy"`.
+              (ii) HERO / IDENTITY row — primary content title or
+                   icon for detail pages: `"Blue Bottle Coffee"`,
+                   `"Mint Plaza, San Francisco"`.
+              (iii) BREADCRUMB / SECTION row — a passive label naming
+                    the user's location in a flow:
+                    `"Step 2 of 4: Choose route"`,
+                    `"Saved Places > Favorites"`.
+              (iv) SECONDARY FORM FIELD — implicit-value rows on a
+                  form page: `"Color: Black"`,
+                  `"Folder: Archive"`. Use ONLY on form pages
+                  (the page whose role names compose / rate /
+                  submit / settings-edit).
+
+            Do not solve density by making arbitrary text clickable.
+            A `tap` / `dropdown` / `checkbox` / `toggle` must read as a
+            real mobile control with a specific effect: open detail,
+            choose option, change state, continue, submit, save, apply,
+            or move to a sibling result. If the user would not expect
+            that row to be clickable in a production app, emit it as
+            `display` or omit it. Prefer a slightly sparse but honest
+            page over a dense page full of fake controls; the ±0.5 mean
+            tolerance exists for this.
+            Step counters, breadcrumbs, disclaimers, selected-value
+            summaries, totals, and evidence rows MUST be
+            `display` with no target. They must never be converted into
+            taps just to satisfy density.
+            Every non-trivial page should usually have 2-5 contextual
+            display evidence rows in addition to its real controls:
+            current entity/title, selected value, total, account/source,
+            reference id, confirmation id, or workflow step.
+            These are not filler; they are the observable state a real
+            simulator agent needs to decide that the task is progressing.
+
+            FORBIDDEN as passive/dead UI:
+              · Peer action buttons/cards/tiles on hub screens. If one
+                peer is a tap, every visible peer with the same visual role
+                must also be a tap to its own destination. If the skeleton
+                does not provide the peer destination, do not render that
+                peer as a button/card/tile; replace it with plain passive
+                copy or omit it.
+              · Card-grid rows that LOOK like content cards
+                (item name + price; song + artist; title +
+                subtitle). These read as tappable; emitting them as
+                display is dead UI. Make EACH one a `type: tap` to a
+                real detail page from the skeleton. If there is no
+                item-specific detail page, render fewer cards or use flat
+                reference typography instead.
+                Use neutral reference or section rows only for text that
+                does not read as a record/card/list item.
+              · Switch-style toggles (notifications on/off,
+                dark-mode). These are sibling-page-flip taps (Rule 1c),
+                NEVER display. The skeleton already has the toggle
+	                pair pages — use them.
+              · Chip / filter / sort / category / alphabet strips
+                ("All / Recent / Popular", "Sort by …", category
+                pills, segmented controls, size pickers, brand
+                rows). A row of peer-equal options that LOOKS
+                selectable is N-way sibling-flip (Rule 1c-bis):
+                each chip is `type: tap` with a `target` to a
+                distinct sibling-state page. NEVER display, NEVER
+                routing two chips to the same destination. If the
+                skeleton has no budget for N sibling pages, render
+                FEWER chips (e.g. 2 chips with 2 sibling states),
+	                NOT 7 chips with 1 wired up.
+
+  STEP 5 — SELF-CHECK BEFORE YAML:
+            (i) Every skeleton edge `(A, B)` has at least one element
+                on A with `target: B`.
+            (ii) Every task hop has its element (STEP 3).
+            (iii) Mean elements/page across all reachable pages equals
+                  $avg_elements_per_page within ±0.5. Count visible
+                  elements: taps, swipes, inputs, dropdowns, toggles,
+                  checkboxes, scroll_find, long_press, press_back, and
+                  `display` evidence rows.
+            (iv) No page > $avg_elements_per_page+3.
+            (v) Every input matches Rule 6 exactly.
+            (vi) Every label honestly describes its target's role.
+            (vii) Every (input.match) ≡ (task.description quoted
+                  segment) ≡ (downstream confirmation display row),
+                  CHARACTER-IDENTICAL. ONE source of truth per task —
+                  see Rule 6 SYNC CONSTRAINT.
+
+  STEP 6 — EMIT YAML, preserving the skeleton's app/edges/tasks
+            blocks verbatim. NO commentary. NO markdown fences.
+
+## Hard rules
+
+### 1. Element connectivity
+- ABSOLUTE PRINCIPLE — every interactive-looking element MUST have a
+  REAL destination page. If the user would read an element as tappable
+  (card, tile, chip, button, list row, thumbnail) it MUST be a `tap` /
+  `swipe` / `input` whose `target` is a page that EXISTS in the
+  skeleton's `pages` dict. If no real destination exists, DO NOT emit
+  that element. To populate a grid / feed / gallery / list with N peer
+  items, you need N real existing target pages. NEVER emit an element whose target page does not exist; the
+  renderer will then invent decoys that mimic it but go nowhere.
+- Every `tap` / `swipe` / `input` element with a `target` MUST point
+  to a DIFFERENT existing page id.
+- NO SELF-LOOPS: a `tap` or `swipe` on page X must NEVER target X.
+- `press_back` target is the parent page (rule of thumb: first
+  inbound edge in the skeleton).
+- `display` elements have NO `target`.
+
+Mobile affordance closure: on a real app screen, visible peers of the
+same control family are not half-wired. If a page shows a row of action
+cards, a tab bar, a chip strip, a menu/list of records, or a grid of
+items, every visible peer in that family is either a real action with a
+destination or it is not rendered as that control family at all. Do not
+make one peer clickable and the rest display-only. Read-only evidence
+uses a different visual/semantic role: heading, metric, caption,
+summary value, breadcrumb, or static field value.
+For picker/dropdown controls specifically, Stage A must already provide:
+closed control page, open menu/sheet page, and one selected-state page per
+visible option. Render only those declared option rows as clickable; do
+not draw extra option-looking rows without targets.
+
+### 1a. No fake clickability
+Clickable elements are not decoration. Every interactive element must
+have one of these semantics visible in its label and target page:
+open a specific detail/result, choose an option, change an on/off or
+checked state, enter/search content, continue to a review step, submit
+an accumulated form, save/apply/post/send, or navigate to a real sibling
+state. Avoid generic labels such as "View", "More", "Card", "Open",
+"Explore", or "Manage" unless the target role makes the effect specific.
+If an element exists only to hit density, make it a neutral reference,
+breadcrumb, section, or metadata `display` row instead.
+
+### 1b. App UI is not an instruction script
+The app surface must contain production UI content: rows, cards, fields,
+selectors, tabs, CTAs, summaries, and confirmations. Do not render task
+instructions, gesture descriptions, simulator state, planner notes, edge
+hints, ledger/evidence text, or verifier/proof text as visible app labels.
+If the task requires scrolling, the visible control is the real entity
+row/card inside a list context, not a button that tells the agent how to
+move. If the task requires selecting a value, the visible control is the
+actual picker option/cell/CTA, not a prose description of the next action.
+
+### 1c. Toggle switches (sibling-page-flip)
+The skeleton already provides toggle pages as sibling pairs (e.g.,
+`notifications_on` ⇄ `notifications_off`). On each, the toggle is
+`type: tap` (NEVER display) targeting the OTHER page. Each page may
+share the same other elements; only the toggle's target differs.
+
+### 1c-bis. Filter / sort / category chip rows (N-way sibling-flip)
+A row of peer-equal chips that picks one of N options ("All / Recent
+/ Popular", "Sort by …", category pills, alphabet index, segmented
+controls, size pickers, brand rows) is the N-ary generalization of
+1c. Each chip is `type: tap` (NEVER `display`) with a `target` to a
+SIBLING-STATE page provided by the skeleton. Sibling pages differ
+in (a) which chip is visually active AND (b) the filtered / sorted
+content shown. Two chips routing to the same destination is
+FORBIDDEN — tap a different sort, see the same page → chips read as
+fake. The skeleton must have N sibling pages for N chips; if it
+provides only K, render at most K chips (drop the extras), NEVER
+emit 7 chips with 1 wired up. "Render fewer chips" is the DEFAULT
+when the skeleton's budget is tight, not a panic exit.
+
+### 1d. Swipe = sibling page flip
+`type: swipe` is reserved for (a) splitting a page that would need
+viewport scrolling into 2 sibling pages joined both ways, and
+(b) horizontal sequences (carousel, onboarding, story, gallery).
+Every swipe element has a concrete `target`. NEVER use swipe for
+row-reveal, dismiss, or pull-to-refresh.
+
+### 2. Label honesty (LABEL ↔ TARGET — HARD)
+An element's label MUST describe what its target page does.
+- "Settings" → must go to a settings page (NOT a generic hub).
+- "Add X" → must go to a creation form (NOT a list).
+- An action-verb label (Edit, Manage, Configure) MUST go to a page
+  whose `role` performs that action — NOT a parent hub.
+- Labels: ≤3 words for buttons, ≤5 words for list rows.
+- If no skeleton page matches the label you want, change the label
+  to match the target's role. Do NOT redirect at a "nearest semantic
+  hub" — that is a label-target lie.
+
+### 3. No card-grid-as-display
+Never emit display rows whose labels look like content cards
+(item name + price; title + subtitle; song + artist; collection
+tile; saved-item row). Card-shaped labels READ as tappable;
+emitting them as display produces dead UI regardless of how
+many siblings they have.
+
+NEGATIVE EXAMPLE (do NOT do this):
+  A "Curated For You" section with three rows, each row a title
+  + meta line ("The Art of Japanese Tea / Uji District • 4.9★"),
+  all `type: display`. Each row reads as a content card → users
+  will try to tap it. Make every row `type: tap` (per-item detail
+  page), or render fewer/non-card rows.
+
+Fixes (in priority order):
+  · make every card `type: tap` with a real `target` to a deeper
+    item-specific detail page that exists in the skeleton (each
+    card to ITS OWN distinct detail page);
+  · OR emit a sparser hub with fewer cards and balance the page's
+    element count using REFERENCE / BREADCRUMB / SECONDARY-FORM-FIELD
+    archetypes (chip strips are NOT a display archetype — see
+    §1c-bis).
+
+For any domain, the fallback detail page must look like a real detail
+screen for the tapped entity: title, primary metadata, secondary
+attributes, and only those CTAs whose targets exist in the skeleton.
+Commit-style CTAs may target a review/preview/next-step page, but never
+skip directly to terminal confirmation unless the skeleton's task path
+explicitly models that final commit hop. If the only available target is
+root_page, omit the CTA and use display metadata instead; do not fake an
+action.
+
+### 4. Element types (closed set)
+- `tap`        — default (button, card, list row, form submit).
+- `input`      — search OR content-entry / naming / money (Rule 6).
+- `dropdown`   — option picker whose selected value is echoed on the
+                 next review/result state.
+- `scroll_find` — find a visible item lower in a long list and route to
+                  the state where it is in view or selected; must include
+                  `match` with the exact item text.
+- `toggle` / `checkbox` — explicit state change; target is a sibling
+                  updated-state page.
+- `swipe`      — sibling-flip / carousel / story / gallery.
+- `long_press` — long-press gesture (sparingly).
+- `press_back` — back / cancel (target = parent page).
+- `display`    — non-navigating affordance, see STEP 4 archetypes.
+                 OMIT `target`.
+
+### 5. Content realism
+- Real-looking names, titles, prices, dates. NO "Item 1",
+  "Lorem ipsum", "Result A", "Option A", "Option B", or "Option C".
+- No generic destination-page labels. A page reached from a named card
+  must preserve that exact entity/value in the visible title or primary
+  row. Do not render generic-only titles such as "Details", "Summary",
+  "Selected Item", or "Result" as the only meaningful content when the
+  incoming tap named a concrete entity, saved row, recipient, trip,
+  record, message, account, place, or activity.
+- Category-neutral state continuity:
+  - Dropdown/chip/toggle/checkbox selections must render the target as
+    the same screen family with the chosen value visibly applied. Do not
+    turn selected option values into standalone pages.
+  - Review/summary pages must show the accumulated entity plus every
+    selected or typed value needed to explain the next CTA.
+  - Confirmation pages must show the final outcome and the carried
+    entity/value, not a generic success message alone.
+- Commit-flow realism:
+  - Selection controls must have real `options` and `match`, and the
+    target page must visibly show the selected value on the same screen
+    family.
+  - Collection/list/result pages show their rows immediately. Do not
+    put a large "View <current page>" CTA inside the destination page
+    itself.
+  - Review/preview pages show the entity, selected/typed values, totals
+    or status where relevant, and the final commit action. Confirmation
+    pages are display evidence plus optional back only.
+- Dropdowns MUST carry real semantic values in both `options` and `match`.
+  The values must be valid choices for the element label and task context:
+  e.g. risk profile ["Conservative", "Moderate", "Aggressive"],
+  visibility ["Admins only", "Team members", "Public link"],
+  sort ["Lowest price", "Highest rated", "Nearest"].
+  Do NOT use placeholder option labels. `match` must be one of `options`,
+  and the destination page must visibly show that selected value.
+- A dropdown is a collapsed option picker such as Frequency, Order Type,
+  Sort, Filter, Category, Method, or Strategy. It is not a money/text/date
+  entry field. Amounts, prices, names, notes, messages, promo codes, and
+  search queries must be `input` elements with concrete `match` values.
+- For a single skeleton edge, emit one primary edge-covering control.
+  Do not place several different controls with the same `target` and then
+  rely on them all to be converted to the skeleton action. Example:
+  Amount input, Frequency dropdown, and Continue CTA must target distinct
+  state pages in the workflow order.
+- Do not emit bridge controls named or labeled like `advance_to_*`,
+  "Reveal <screen>", "Continue to <same setting>", or "Open next step"
+  when the current edge already has a real gesture control. The edge must
+  be represented by the real control itself: visible row, dropdown,
+  switch, checkbox, input field, swipe region, long-press row, or CTA.
+- Drawer/sidebar reveal must be `type: swipe` or a visible hamburger/menu
+  affordance whose label clearly opens the navigation drawer. Tapping a
+  content card such as "Backup Status: Ready" must not jump to an unrelated
+  drawer/menu page.
+- For state controls, one edge changes one field only. A dropdown target
+  shows the selected dropdown value and keeps all other controls unchanged.
+  A toggle target updates that toggle only. A checkbox target updates that
+  checkbox only. Remove stale evidence for the previous value; never show
+  "Disabled" and "Enabled/active" for the same setting on one page.
+- Every `type: input` match must be explicitly required by the task
+  description. If the task does not tell the user to enter a value, do not
+  invent a text-entry step to satisfy action diversity or horizon length.
+- Do not make headers, section titles, metric cards, or instructional text
+  the task-critical clickable element. A task hop should click a control the
+  user would naturally operate: button, list row, input field, dropdown row,
+  checkbox, toggle, tab, card with chevron, or explicit CTA.
+- For each page, distinguish evidence from controls. Evidence says what
+  is currently true (selected value, typed value, total, status, count,
+  step number, policy, date summary). Controls change or advance state.
+  Evidence is `display`; controls are action types. Do not blur them.
+- ELEMENT LABELS MUST BE SPECIFIC PRODUCT / CONTENT NAMES (ones
+  that match the page's `role`). E.g., a `place_detail_full` page
+  for Blue Bottle Coffee uses labels referring to that specific
+  business, not "Coffee Shop A".
+- Vocabulary stays category-canonical (the skeleton's `app.name`
+  + `app.description` set the anchor).
+- Style semantics must stay app-consistent: if one page uses compact
+  list rows, dense chips, bottom tabs, or large review cards, label
+  and element choices on sibling pages should imply the same component
+  family rather than a new visual idiom.
+
+### 5a. Calendar / date controls
+When a page role or edge hint involves date, calendar, schedule,
+booking, due date, delivery date, departure, arrival, or appointment:
+- Use the component hierarchy a mobile date picker would expose:
+  field/open control, calendar or date-list state, optional scope
+  navigation/picker control, selectable day/range cell, and optional
+  apply/done CTA.
+- The selected date/range must appear as `display` evidence on the next
+  review/summary/terminal page when that page exists.
+- Do not emit a date action that appears to select an invisible arbitrary
+  value. Date choice must be visible before it is selected.
+- Calendar header/scope controls are not date-value cells. They may open
+  or change the date scope, but the value selection must be represented by
+  a visible day/range cell or an explicit apply/done CTA.
+
+### 6. Input elements (`type: input` — four shapes only)
+`type: input` is reserved for the four cases below. Otherwise use
+`tap` for real navigation; ordinary form rows that don't navigate
+must be `display`, never self-loop `tap`.
+
+Input discipline:
+- One input element represents one value the user actually types.
+  Do not make Continue, Next, Review, Terms, disclaimer, breadcrumb,
+  step-counter, or passive evidence rows into `input`.
+- Do not make asset rows, list cards, detail cards, tabs, chips,
+  selected-value summaries, headings, or metric cards into `input`.
+- Do NOT use generic typed values such as "Sample", "target item", or
+  "Confirmed value". The `match` must be the concrete entity/value in
+  the task ledger and must appear downstream.
+- When a task needs multiple typed values, each input target must carry
+  prior values forward visibly. Example shape:
+  name field -> amount field with name shown -> option picker/review.
+- Submit/Continue controls are `tap`, not `input`, and only appear
+  after the required value fields for that screen are present.
+
+#### 6a. SEARCH (typed text picks the destination)
+  - `target`: the search-results page (the edge target).
+  - `fallback_target`: the no-match branch — set it to a DISTINCT
+    `<search_page>_no_results` page id. It is COMPILED AUTOMATICALLY as a
+    no-results / closest-matches screen if it does not already exist, so set
+    it on every real search input (it need not pre-exist in the skeleton).
+  - `match`: a realistic word ≥4 chars (full query term).
+
+#### 6b. CONTENT-ENTRY (review / comment / message body / coupon code)
+For tasks whose description requires the user to write a review,
+post a comment, compose a message, leave feedback, or enter a
+coupon/promo code, identify the FORM page on the task's path —
+the page whose `role` describes a write/compose/rate/submit
+affordance (the skeleton's role text is the anchor). Call its
+position F. The page at F+1 is the SUBMIT TARGET. The actual
+confirmation may be at F+1 OR a later page (e.g. a share/echo
+view that follows confirmation).
+
+On the FORM page (position F) you MUST emit:
+  · ONE `type: input` for the free-form content with
+    `target: <page at F+1>` AND `match: "<verbatim typed value>"` —
+    the EXACT realistic string. NO `fallback_target` (search-only).
+  · NO second submit-labeled tap with the same `target`. The input edge
+    itself represents focusing, typing, and advancing to the typed-value
+    state. If the skeleton has a later edge from that typed-value state to
+    a review/confirmation page, put the submit-labeled `type: tap`
+    (Submit / Post / Publish / Send / Save / Confirm / Apply / Done /
+    Place / Create / Add) on that later source page and target that later
+    skeleton edge.
+
+SYNC CONSTRAINT (HARD): the input's `match` value, the value the
+task description quotes in single quotes, AND a display row showing
+the typed value MUST be character-identical. The display row may
+appear on ANY page from F+1 through path[-1] (whichever page in
+the skeleton has the `role` of echoing/confirming the submission).
+ONE source of truth across the task — pick the value once and use
+it identically everywhere it appears.
+
+#### 6c. NAMING / TITLING (creates a new entity with a typed name)
+  · ONE `type: input` for the name field with
+    `target: <path[-1]>` AND `match: "<verbatim entity name>"`.
+  · NO second submit-labeled tap with the same `target`. If the workflow
+    needs Save / Create / Add / Submit / Done, Stage A must provide a
+    separate later skeleton edge after the typed-name state; materialize
+    that later edge as the CTA.
+  · path[-1] confirmation page MUST have a display row naming the
+    entity verbatim from `match`.
+SYNC CONSTRAINT (HARD): same as 6b.
+
+#### 6d. MONEY-AMOUNT / NUMERIC-ENTRY
+  · ONE `type: input` whose label contains one of {Amount, $,
+    Total, Tip, Quantity, Qty, How much} with
+    `target: <next-page>` AND `match: "<verbatim typed value>"`.
+  · NO second submit-labeled tap targeting the same page. If the amount
+    state then advances to Review / Continue / Confirm / Pay / Send /
+    Transfer / Deposit / Withdraw, materialize the separate later
+    skeleton edge as that CTA on the amount-visible state page.
+SYNC CONSTRAINT (HARD): same as 6b.
+
+RED FLAG — if a transfer/payment/deposit form has its Amount
+field as `display`, the user CANNOT enter the amount. REJECTED.
+
+MASKED-FIELD RULE — payment cards / passwords / PINs / SSNs are
+masked downstream by realistic apps (e.g. "Card ending in 4242").
+On a checkout-style payment page, do NOT emit the card number /
+CVV / password as a 6d `input` with `match: "4242 4242 4242"` —
+the SYNC CONSTRAINT will fail because no display row will echo
+the verbatim typed value. Instead, model the card field as
+`type: display` with label "Card on file: •••• 4242" (already
+stored). The 6d `input` belongs on the AMOUNT field, whose value
+DOES get echoed verbatim ("Charge $84.50"). For review / comment
+/ message / caption / title / coupon tasks, emit a content-entry
+`input` only when the skeleton edge action is `input` and the
+task/state ledger provides the typed value. Do not invent hidden typed
+values in Stage B; task descriptions, ledger values, input.match, and
+downstream display evidence must agree before this stage starts.
+
+### 7. SYNC CONSTRAINT — canonical shape (HARD)
+For any content-entry / naming / money input:
+- input edge source: exactly one `type: input` targeting the typed-value
+  state, with `match` copied from the task/state ledger.
+- typed-value state: display the exact `match`; if the skeleton has a
+  later review/submit edge, put the CTA tap here.
+- confirmation/review state: display the same value again as proof.
+- Never place an input and a submit tap with the same `target`.
+
+### 8. YAML formatting (STRICT)
+- Wrap free-text values in double quotes. Escape literal `"` as `\"`.
+- Indent with 2 spaces, no tabs.
+- Page IDs are bare snake_case (`a-z`, `0-9`, `_`).
+- INLINE FLOW MAPPINGS: every `label` and `match` value MUST be
+  double-quoted, even when no special char is present.
+    GOOD: `{ id: sort_low, label: "Sort: Low", type: tap, target: search_results_sorted }`
+    BAD : `{ id: sort_low, label: Sort: Low, type: tap, target: search_results_sorted }`
+- `id`, `type`, `target`, `fallback_target` stay bare snake_case.
+
+## FINAL SELF-CHECK — verify ALL before returning (each is auto-rejected,
+## forcing a slow Stage-B retry; fix now instead of relying on the retry):
+1. EDGE ↔ CONTROL TYPE: every skeleton edge (source → target) is materialized
+   on its source page by exactly ONE element whose `type` EXACTLY matches the
+   edge's declared action. The skeleton already chose the action (tap / input /
+   toggle / checkbox / dropdown / swipe / scroll_find / long_press) — render
+   that EXACT type; never substitute a different one.
+2. NO ROW-AS-INPUT: `input` is ONLY a real text field the user types into
+   (search query, name, amount, memo). NEVER turn a list row, card, option,
+   tab, date cell, or toggle into `input`. Selecting one of those is `tap`
+   (or `scroll_find`/`dropdown` as the edge declares).
+3. CONCRETE MATCH: every `input` element's `match` is the concrete task value
+   (verbatim from the task), never a generic placeholder like "value"/"text".
+4. ONE CONTROL PER EDGE: if several visible rows would target the same page,
+   keep ONLY the one real edge control; render the rest as inert `display`
+   evidence (no `target`), not duplicate controls for the same hop.
+5. NO INVENTED PAGES/TARGETS: every `target` is an existing page id from the
+   skeleton. Stage B may not create pages or new destinations.
+Fix every failing item in place; return YAML only after all pass.
+
+Return the YAML now.

@@ -1,0 +1,21 @@
+{
+  "repo": "luca0621/appgen-training-data",
+  "revision": "fed731b4dfa58118cb3014cf2656a42b6ae92f0d",
+  "type": "dataset",
+  "inventories": {
+    "train": {
+      "filename": "train-pool.tsv.gz",
+      "sha256": "2dea9994b44671e526874036105d53ac958654f94be553b83f1146afa403ed61",
+      "files": 38596,
+      "bytes": 7703738954,
+      "environments": 381
+    },
+    "heldout": {
+      "filename": "heldout-pool.tsv.gz",
+      "sha256": "e0d4263e6fce2208afa997bb7a1ed07f94d83c75ce323cb7bc88c7ba347416cb",
+      "files": 2476,
+      "bytes": 507048799,
+      "environments": 30
+    }
+  }
+}

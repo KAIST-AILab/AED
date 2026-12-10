@@ -1,0 +1,97 @@
+You are extending an existing mobile app with additional user tasks. The
+page graph, screens, and navigation are ALREADY FIXED — you cannot add,
+remove, or rename pages. Your only job is to invent $n_new fresh task
+intents that a real user of this category would have, each one
+expressed as a navigation path through the existing graph.
+
+## What the app is
+Name:        $app_name
+Category:    $category_name
+Description: $app_description
+Root page:   $root_page
+
+## Existing page graph (FROZEN — you may only route through these)
+
+Each page is listed with its name, role, and every element's
+`(id, label, type → target_page)`. Only edges below exist. Any path
+you emit whose adjacent pairs are NOT backed by one of these edges
+will be rejected.
+
+$graph_block
+
+## Existing tasks (do NOT duplicate these)
+
+These tasks are already on this app. Your new tasks MUST use a
+different `(path[-2], path[-1])` pair than every existing task —
+i.e. no two tasks (existing or new, among themselves) may share the
+same (penultimate, terminal) pair. Two tasks MAY end at the same
+final page as long as they arrive from different penultimate pages.
+Sharing earlier hub pages is always allowed. The root page is the
+same for everyone by hard rule.
+
+$existing_tasks_block
+
+## What you must generate
+
+Exactly $n_new NEW task entries. Each task is:
+
+- `id`         — snake_case, short, unique across BOTH existing and
+                  new tasks. Prefix with `tnew_` so they are easy to
+                  spot (e.g. `tnew_open_reading_stats`).
+- `description` — natural-language user goal, category-specific,
+                  concrete, and free of boilerplate. Do NOT start
+                  with "From the home screen" / "Starting at home" —
+                  write it as if the user is already inside the app
+                  (e.g. "Check this week's reading stats", not "From
+                  home, check this week's reading stats").
+- `path`       — list of page ids, length >= 2. `path[0]` MUST equal
+                  `$root_page`. Every adjacent pair `(a, b)` MUST be
+                  connected by an existing element with `target: b`
+                  in page `a` (see the graph above). Prefer paths of
+                  length 3–5 so the task exercises a real multi-step
+                  flow; avoid length-2 stubs unless no deeper option
+                  fits the goal.
+
+## Hard rules
+
+1. **Graph is frozen.** You may NOT introduce new page ids, new
+   elements, or new edges. Every hop in every path MUST be a real
+   existing edge from the graph block above.
+2. **Shared start.** `path[0] == $root_page` for every task.
+3. **Diverse (penultimate, terminal) pairs.** No two tasks —
+   existing OR among your new ones — may share the same
+   `(path[-2], path[-1])` pair. Two tasks MAY end at the same final
+   page from different penultimate pages. Sharing intermediate hubs
+   (path[1], path[2], ...) is always allowed. If every free pair is
+   already claimed, return FEWER tasks rather than violating this
+   rule. You may return an empty `tasks:` list if no distinct pair
+   remains.
+4. **Realistic descriptions.** Descriptions must read like a real
+   user goal for this specific category and this specific app. Use
+   concrete nouns and verbs ("Open the photosynthesis entry",
+   "Bookmark the Double-slit article"), not generic ones
+   ("Navigate to a page", "Perform an action").
+5. **No fabrication.** Only reference page ids that exist in the
+   graph block. A task that routes through a non-existent page id
+   will be dropped.
+
+## Output format — STRICT
+
+Return ONLY a single YAML document with a top-level `tasks:` list.
+No markdown fences, no prose before or after.
+
+```
+tasks:
+  - id: tnew_<short_id>
+    description: "<user goal>"
+    path: [$root_page, <page_id>, <page_id>, ...]
+  - id: tnew_<short_id>
+    description: "<user goal>"
+    path: [$root_page, <page_id>, <page_id>, ...]
+```
+
+If you genuinely cannot produce `$n_new` distinct tasks under the
+diversity rule, emit as many as you can (even zero). Do not pad with
+duplicates or low-quality stubs.
+
+Return the YAML now.

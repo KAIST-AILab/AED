@@ -1,0 +1,313 @@
+You are an expert mobile-app architect. Design a complete page/element/transition
+graph for the app described below. Return ONE valid YAML document — no
+markdown fences, no commentary.
+
+## Seed
+Category:    $category_name
+Name:        $app_name  (if "(invent from category)", invent a short product name)
+App ID:      $app_id
+Description: $app_description  (if blank, write one sentence)
+Device:      $device_width x $device_height
+
+
+## Difficulty
+- avg_elements_per_page: $avg_elements_per_page   (target density, ±2 acceptable)
+- task_count:            $task_count
+- max_task_path:         $max_task_path           (EXACT total agent actions per task — NOT page count)
+  ACTION→PAGE CONVERSION: pages = $max_task_path - 2K + 1, where K = number of input hops.
+  All-tap path: $task_path_pages pages.  Path with 1 input hop: $task_path_pages_input1 pages.
+
+## Semantic diversity targets
+$semantic_requirements_block
+
+## Visual diversity brief
+$visual_requirements_block
+
+## YAML schema
+```
+app:
+  name: <string>
+  app_id: <string>
+  description: <string>
+  device: { width: <int>, height: <int> }
+  style_guide: |
+    <multiline>
+  layout_guide: |
+    <multiline — structural idiom applied IDENTICALLY across every page>
+  design_system:
+    accent:      "#RRGGBB"
+    on_accent:   "#RRGGBB"
+    surface:     "#RRGGBB"
+    surface_alt: "#RRGGBB"
+    text:        "#RRGGBB"
+    text_muted:  "#RRGGBB"
+    border:      "#RRGGBB"
+    radius:      <int>
+  root_page: <page_id>
+  shared_ui:
+    brand_emoji: "<emoji>"
+    brand_title: "<short title>"
+
+pages:
+  <page_id>:
+    name: <human title>
+    role: <one-line description>
+    elements:
+      - { id: <id>, label: <string>, type: <type>, target: <page_id> }
+      # Input elements also carry `match` (typed value).
+      # Search inputs carry `fallback_target` (no-results page).
+
+tasks:
+  - id: <string>
+    description: <string>
+    path: [<page_id>, ...]
+```
+
+## Generation steps
+
+  STEP 1 — CATEGORY ANCHOR:
+            Name a REAL existing app as your design anchor. Every choice
+            — colors, layout, vocabulary, page set — must be canonical
+            for this category. Different categories must look different.
+
+  STEP 2 — PAGE GRAPH (build outward from root_page):
+            (a) Root hub: 2+ primary sections with display readouts
+                (balances, stats, recent activity) AND navigable actions.
+            (b) Section hubs, lists, feeds, search results.
+            (c) Per-entity detail pages — when a list shows 3+ specific
+                entities, EACH gets its OWN page. Never share one
+                `<x>_detail` for multiple items.
+            (d) Form pages + confirmation leaves. Forms have input fields
+                and a submit button. Confirmations show the typed value.
+            (e) Empty/error states (search_empty, cart_empty, etc).
+            (f) Toggle sibling pages (on/off as page pairs).
+            (g) Swipe splits for scrollable content (feed_top ⇄ feed_more).
+
+            ELEMENT TYPES (use all of these):
+            · `tap` — buttons, cards, list rows, form submit, prices,
+              stats, badges (ALL elements must be tappable and navigate
+              somewhere — e.g. a price label taps to the product page,
+              a balance display taps to the detail view)
+            · `input` — search bars, form text fields, amount entry
+              (MUST have `match` = the typed value; search inputs also
+              need `fallback_target` = no-results page)
+            · `swipe` — horizontal carousel, image gallery, feed page split.
+              Use ONLY when the source page already shows 4+ items AND
+              there is genuinely more content to reveal. Do NOT swipe-split
+              a list with ≤3 visible items — that looks like empty padding.
+              Swipe renders as a horizontal page indicator (dots), so it
+              must feel like swiping between full content pages.
+              SWIPE SEMANTIC RULE: the target page MUST be a content
+              continuation of the source page — next page of the SAME
+              list/feed, more items in the SAME category, next image
+              in the SAME gallery. NEVER swipe to an unrelated section
+              (e.g. linen_collection→trending is WRONG; linen_collection
+              →linen_collection_more is RIGHT).
+            · `long_press` — context actions: save, pin, delete, archive
+            · `press_back` — back navigation to parent page
+
+            IMPORTANT: Use `display` for read-only evidence. Only real user
+            controls have `target`. Prices, stats, badges, labels, summaries,
+            and status rows are display unless a real app user would expect
+            that exact row to open or change something.
+
+            ACTION MIX: $action_mix_block
+
+            PAGE DENSITY:
+            · Target the requested average with a mix of real controls and
+              display evidence. Do not add fake navigation to inflate density.
+            · Hubs/lists may be denser; terminal confirmations may be sparse
+              as long as the global average is in range.
+            · CRITICAL: elements targeting pages that do NOT exist in
+              your `pages:` dict are DELETED by the validator, dropping
+              your effective density. Before emitting an element, verify
+              its `target` page appears in your `pages:` section.
+            · Per page-type minimum guidance:
+              - Hub/list pages: $avg_elements_per_page-${max_density} items
+                (category rows, feature cards, entity list rows)
+              - Detail pages: $avg_elements_per_page items (info sections,
+                variant buttons, action CTAs, related items)
+              - Form pages: $avg_elements_per_page items (input fields,
+                submit button, cancel link, helper links, terms link)
+              - Confirmation pages: $avg_elements_per_page items (status
+                detail, primary CTA, secondary CTA, summary info, share)
+              - Search results: $avg_elements_per_page items (multiple
+                result rows, filter/sort, retry option)
+
+            CONNECTIVITY: every actionable element with a `target` points to
+            a DIFFERENT existing page. Display elements have no `target`.
+            No self-loops. No dangling targets. Every page must be reachable
+            from root_page.
+
+  STEP 3 — TASKS (exactly $task_count tasks):
+            Walk the graph to define concrete user outcomes.
+            · path[0] must be reachable from root_page. Root starts are
+              valid for launch/home tasks, but benchmark episodes may start
+              at a reachable in-app state when that better matches the
+              user instruction and avoids artificial dashboard prefixes.
+            · Each task path must total EXACTLY $max_task_path agent actions.
+              Action costs: tap=1, swipe=1, long_press=1, input=3,
+              dropdown=2, scroll_find=2, toggle=1, checkbox=1.
+              All-tap path → $task_path_pages pages (pages - 1 = actions).
+              Path with 1 input hop → $task_path_pages_input1 pages.
+              Code validates action count STRICTLY — no auto-adjustment.
+            · REALISTIC TASK FIRST: before choosing a path, write down a
+              concrete user job this app would actually support. The task
+              must have one entity/value ledger and a visible terminal proof.
+              Do not make a long route and then describe the route.
+            · Long tasks must spend the exact action budget on meaningful
+              work: search/filter/select, enter required values, configure
+              related options, review accumulated state, and confirm/save/
+              send/book/pay. Do not pad with help/history/profile/settings/
+              dashboard detours unless that detour is the actual goal.
+            · Each task ends at a DIFFERENT (path[-2], path[-1]) pair
+            · NO repeated hops — the same (A→B) edge must not appear twice
+              in a path. A page MAY be revisited if the next destination
+              differs (e.g. list→itemA→list→itemB is valid for compare).
+            · TASK TERMINAL RULE: path[-1] must represent COMPLETION of
+              the described goal. If the task says "checkout", the path
+              must reach the checkout/order page. If "save to wishlist",
+              the path must reach the saved/wishlist confirmation. If
+              "search and view X", the path must reach X's detail page.
+              NEVER end a task at an intermediate page that doesn't
+              fulfill the goal, and NEVER end back at the root/home.
+            · Descriptions: natural human goals ("Find the cheapest flight
+              to a destination and book it", "Check your savings balance then
+              transfer that amount to checking", "Read the top review
+              and reply to it"). NOT step-by-step UI instructions.
+              Do NOT output operation logs like "select Market from Order
+              Type, enter $5,000 in Dollar Amount and reach Review".
+              Write intent-level tasks instead, e.g. "Prepare a $5,000
+              market order for review" or "Send a named contact the meeting
+              update and start a video call".
+            · Task IDs: descriptive snake_case names reflecting the goal
+              (e.g. transfer_savings_balance, reply_to_top_review).
+              NEVER use generic IDs like task_1 or auth_task_2.
+
+            ACTION DIVERSITY:
+            · Do not force input/dropdown/swipe/long_press into a task just
+              to vary the action trace. Tap-only tasks are acceptable when
+              the real user goal is selecting/opening/confirming visible
+              controls and the terminal state is meaningful.
+            · Across all $task_count tasks, prefer different workflow
+              shapes when the app domain supports them, but only use
+              non-tap action types that fit the category and specific task.
+            · Each task MUST follow a DIFFERENT pattern — no two tasks
+              should have the same action sequence structure.
+
+            TASK PATTERNS (assign a different one to each task — mix
+            simple and complex patterns for natural diversity):
+
+            Simple:
+            (A) SEARCH: input(query) → results → detail
+            (B) FORM/SAVE: navigate → form(input+submit) → confirmation
+            (C) TOGGLE: drill to settings → flip switch in place. The
+                target page must be the SAME settings screen with only the
+                switched state/caption changed; never route to a chart,
+                analytics, help, history, or unrelated detail page.
+            (D) BROWSE: list → swipe to more → tap item → detail
+            (E) CONTEXT: item → long_press → action menu → confirm
+
+            Complex (human-like multi-step):
+            (F) READ → FILL: view detail (read a value) → press_back →
+                navigate to form → input that value → submit
+            (G) COMPARE → CHOOSE: list → item A detail → press_back →
+                item B detail → add/select the better one
+            (H) CROSS-REFERENCE: page A shows a name/code/number →
+                navigate to page B → input that value → confirmation
+            (I) DISCOVER → ENGAGE: swipe feed → tap item → long_press
+                to save OR input a comment/review → done
+$tasks_block
+
+  STEP 4 — SELF-CHECK (do ALL of these before emitting):
+            · TARGET EXISTENCE (do this FIRST): for EVERY element in
+              EVERY page, verify its `target` page exists in your
+              `pages:` dict. Elements with dangling targets are DELETED,
+              which drops your page density. Fix any dangling target by
+              either adding the missing page or retargeting the element.
+            · ACTION COUNT: for each task, count actions:
+              tap/swipe/long_press/toggle/checkbox hop = 1 action,
+              input hop = 3 actions, dropdown/scroll_find hop = 2 actions.
+              Total MUST equal EXACTLY $max_task_path. Fix page count if wrong.
+            · PAGE DENSITY: use real controls for real edges and inert
+              `display` rows for read-only evidence. Do not add fake
+              taps/inputs just to hit density.
+            · SWIPE CHECK: every swipe target is a content continuation
+              of its source page? (same section/category/gallery, NOT
+              an unrelated page)
+            · TASK TERMINAL: does path[-1] complete the goal described
+              in the task? Does the terminal page's role match the task's
+              intended outcome?
+            · Every content-entry/naming/money input has concrete `match`;
+              any later Submit/Save/Review is a separate following edge?
+            · Every (label, target) pair: does the label honestly
+              describe what the target page does?
+            · Every task hop (A→B): does page A have an element with
+              target B?
+            · Every input has `match` (typed value)?
+            · ACTION DIVERSITY: does every task have at least one non-tap
+              action? Are at least 3 action types used across all tasks?
+              Do any two tasks share the same action sequence structure?
+
+  STEP 5 — EMIT YAML. No reasoning in output.
+
+$deep_path_block
+
+## Key rules
+
+### 1. Per-entity detail pages
+When 3+ list rows have specific entity labels, EACH row MUST point to
+its OWN page. Sharing one detail page is rejected.
+
+### 2. Label honesty
+Labels must describe what the target page does. "Settings" → settings
+page, "Add X" → creation form. Lying labels are rejected.
+
+### 3. Input elements
+`type: input` is for: (a) search, (b) content-entry/review/comment,
+(c) naming/titling, (d) money-amount.
+
+Every input MUST have `match` (the typed value, ≥4 chars).
+Search inputs additionally need `fallback_target` (≠ target, ≠ own page).
+Content/naming/money inputs MUST NOT have `fallback_target`.
+
+Search/input visual-state contract:
+- Source page: input field is empty before typing.
+- Intermediate typing/enter steps in task QA show the same source page with
+  the typed `match` value filled in.
+- Target page after pressing enter/submitting MUST visibly preserve that
+  exact value in a filled search bar, result heading, review field, sent
+  message, or saved note. Do not route a search input directly to a detail
+  page unless the result/list page is explicitly in the path first.
+
+Typed-value pattern:
+Every content-entry/naming/money `type: input` MUST carry `match` and target
+the typed-value state. Do NOT add a same-target submit tap. If the workflow
+needs Submit/Save/Review, create a separate later edge from the typed-value
+state and put the CTA there. Search inputs additionally use
+`fallback_target` + `match`.
+
+Dropdown/toggle visual-state contract:
+- A dropdown path means tap the collapsed field, then select the `match`
+  option. Its target page must preserve the same surrounding page context
+  and visibly show the selected value. Do not create generic pages named
+  "Sort result", "Filter result", or unrelated analytics/detail pages.
+- A toggle/checkbox target must be an in-place updated state page for the
+  same setting family. Only the switch/check state and directly related
+  caption/summary rows should change.
+
+### 4. Content realism
+Use real-looking names, titles, prices. No "Item 1" or "Lorem ipsum".
+Labels feed page rendering verbatim — make them specific.
+
+### 5. Design system
+`design_system` tokens set the CSS identity. Pick category-appropriate
+colors. `layout_guide` describes the structural idiom (bottom tabs,
+drawer, etc.) applied identically to every page.
+
+### 6. YAML formatting (parse failure = total rejection)
+- Double-quote ALL label and match values
+- Use `|` for style_guide and layout_guide
+- Page IDs: bare snake_case (a-z, 0-9, _)
+- Indent with 2 spaces, no tabs
+- Every page key under `pages:` must end with `:`

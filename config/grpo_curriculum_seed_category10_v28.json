@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "difficulty_metric": "len(task.transitions)",
+  "difficulty_bins": {
+    "easy": "3-4",
+    "mid": "5-8",
+    "hard": "9+"
+  },
+  "expected_environment_count": 10,
+  "expected_task_rows": {
+    "easy": 10,
+    "mid": 18,
+    "hard": 8,
+    "total": 36
+  },
+  "expected_categories": [
+    "communication",
+    "finance",
+    "food_and_drink",
+    "health_and_fitness",
+    "maps_and_navigation",
+    "productivity",
+    "shopping",
+    "social",
+    "tools",
+    "travel_and_local"
+  ],
+  "environments": [
+    {
+      "path": "/data/appgen/preload_v5/easy/tools/g0/tools/fixit_inventory_easy/ui_structure.json",
+      "category": "tools",
+      "band": "easy",
+      "task_lengths": [3, 3, 3, 4, 4]
+    },
+    {
+      "path": "/data/appgen/preload_v5/easy/travel/g0/travel_and_local/vantage_local_easy/ui_structure.json",
+      "category": "travel_and_local",
+      "band": "easy",
+      "task_lengths": [3, 3, 3, 4, 4]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/health/g0/health_and_fitness/vitalitysync/ui_structure.json",
+      "category": "health_and_fitness",
+      "band": "mid",
+      "task_lengths": [6, 6, 6]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/maps/g0/maps_and_navigation/terrapath/ui_structure.json",
+      "category": "maps_and_navigation",
+      "band": "mid",
+      "task_lengths": [6, 6, 6]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/shopping/g0/shopping/luxetime/ui_structure.json",
+      "category": "shopping",
+      "band": "mid",
+      "task_lengths": [6, 6, 6]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/social/g0/social/circl/ui_structure.json",
+      "category": "social",
+      "band": "mid",
+      "task_lengths": [6, 6, 6]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/food/g0/food_and_drink/gustobite/ui_structure.json",
+      "category": "food_and_drink",
+      "band": "mid",
+      "task_lengths": [6, 6, 6]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/productivity/g0/productivity/focusflow/ui_structure.json",
+      "category": "productivity",
+      "band": "mid",
+      "task_lengths": [6, 6, 6]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/communication/g1/communication/flux_chat/ui_structure.json",
+      "category": "communication",
+      "band": "hard",
+      "task_lengths": [9, 9, 9, 9]
+    },
+    {
+      "path": "/data/appgen/preload_v5/base/finance/g1/finance/vantagepay/ui_structure.json",
+      "category": "finance",
+      "band": "hard",
+      "task_lengths": [9, 9, 9, 9]
+    }
+  ]
+}

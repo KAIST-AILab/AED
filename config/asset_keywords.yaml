@@ -1,0 +1,53 @@
+# Category -> media slot -> Unsplash keyword candidates.
+# Used by scripts/build_asset_bank.py to filter the Unsplash Lite dataset
+# (keyword tags ranked by AI confidence) and download real photos into
+# /data/assets/{category}/{slot}/. Renderer injects these where a page
+# declares a media slot.
+#
+# LESSON: use CONCRETE visual nouns only. Abstract words ("product",
+# "lifestyle", "business") pull spurious matches; concrete nouns
+# ("sneakers", "salad", "skyline") rank cleanly by confidence.
+#
+# Slots: hero (wide banner) | card (tile/thumbnail) | avatar (people) | place (location)
+shopping:
+  hero:   [store, shop, fashion, clothes, shopping, mall, boutique]
+  card:   [sneakers, handbag, watch, dress, sunglasses, perfume, backpack, jewelry, shoes, jacket, lipstick, sofa]
+  avatar: [portrait]
+maps_and_navigation:
+  hero:   [cityscape, skyline, aerial, highway]
+  card:   [restaurant, cafe, park, museum, building, bridge]
+  place:  [city, street, landmark, plaza]
+  avatar: [portrait]
+communication:
+  hero:   [bokeh, gradient, neon, abstract]
+  avatar: [portrait]
+  card:   [coffee, desk, phone, laptop]
+social:
+  hero:   [sunset, beach, party, fireworks]
+  card:   [dog, cat, coffee, pizza, flowers, beach, mountain, concert, sushi]
+  avatar: [portrait]
+productivity:
+  hero:   [desk, office, laptop, computer, meeting, table]
+  card:   [notebook, calendar, pen, laptop, coffee, books]
+  avatar: [portrait]
+finance:
+  hero:   [skyline, skyscraper, office, building]
+  card:   [coins, banknote, calculator, wallet, chart, creditcard]
+  avatar: [portrait]
+food_and_drink:
+  hero:   [restaurant, table, kitchen, food, coffee, breakfast]
+  card:   [salad, pizza, coffee, burger, sushi, pasta, cake, sandwich, ramen, steak, pancakes, cocktail]
+  avatar: [portrait]
+travel_and_local:
+  hero:   [beach, mountain, sunset, island]
+  card:   [hotel, beach, mountain, temple, island, road, lake, forest]
+  place:  [landmark, beach, mountain, city, waterfall]
+  avatar: [portrait]
+health_and_fitness:
+  hero:   [gym, yoga, running, fitness]
+  card:   [salad, dumbbell, yoga, jogging, smoothie, bicycle, swimming]
+  avatar: [portrait]
+tools:
+  hero:   [workshop, garage, construction, factory, building, tools]
+  card:   [wrench, hammer, drill, screwdriver, toolbox, gauge]
+  avatar: [portrait]

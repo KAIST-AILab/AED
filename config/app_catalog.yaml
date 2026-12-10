@@ -1,0 +1,153 @@
+defaults:
+  device:
+    width: 1080
+    height: 2400
+
+  difficulty:
+    avg_elements_per_page: 5
+    task_count: 4
+    max_task_path: 8
+
+# Task mode is driven from outside the catalog:
+#   * SFT env generation (scripts/generate_envs.sh) → main.py --task-mode reuse
+#   * Online GRPO (train.py / train_swift.py)        → task_mode picked from
+#     {mix, invent} so the planner reframes the canonical intents OR invents
+#     fresh ones per category.
+# The page graph is always invented from scratch by the planner.
+#
+# Each category carries ~10 diverse task templates covering different
+# operation types (search, create, configure, compare, delete, toggle,
+# form-submit, browse, context-action). In mix/reuse modes a subset is
+# sampled; in invent mode the planner generates fresh tasks from scratch.
+
+apps:
+  - category_name: "Shopping"
+    tasks:
+      - id: search_and_sort_lowest_price
+        name: "Search for a product using a keyword and sort by lowest price"
+      - id: apply_filters
+        name: "Apply filters (price range, brand) to narrow down results"
+      - id: open_product_select_option
+        name: "Open a product detail page and select an option (size/color)"
+      - id: check_top_rated_reviews
+        name: "Navigate to the reviews section and check top-rated reviews"
+      - id: add_to_cart
+        name: "Add a product to the cart"
+
+  - category_name: "Maps & Navigation"
+    tasks:
+      - id: search_location
+        name: "Search for a specific location"
+      - id: find_nearby_places
+        name: "Find nearby places based on the current location"
+      - id: get_directions
+        name: "Get directions (choose between driving or walking)"
+      - id: select_fastest_route
+        name: "Select the fastest route"
+      - id: compare_alternative_routes
+        name: "Compare alternative routes"
+
+  - category_name: "Communication"
+    tasks:
+      - id: send_message_to_contact
+        name: "Send a message to a specific contact"
+      - id: open_existing_conversation
+        name: "Open an existing conversation"
+      - id: start_new_conversation
+        name: "Start a new conversation"
+      - id: attach_and_send_file
+        name: "Attach and send an image or file"
+      - id: search_for_message
+        name: "Use the search function to find a message"
+
+
+  - category_name: "Social"
+    tasks:
+      - id: scroll_feed
+        name: "Scroll through the feed to explore content"
+      - id: like_post
+        name: "Like a post"
+      - id: write_comment
+        name: "Write a comment on a post"
+      - id: open_user_profile
+        name: "Navigate to a user profile"
+      - id: toggle_follow_user
+        name: "Follow or unfollow a user"
+
+  - category_name: "Productivity"
+    tasks:
+      - id: create_task
+        name: "Create a new task"
+      - id: edit_task
+        name: "Edit an existing task"
+      - id: complete_task
+        name: "Mark a task as completed"
+      - id: set_due_date
+        name: "Set a due date"
+      - id: change_priority
+        name: "Change task priority"
+
+  - category_name: "Finance"
+    tasks:
+      - id: check_balance
+        name: "Check account balance"
+      - id: view_transactions
+        name: "View transaction history"
+      - id: filter_transactions_by_date
+        name: "Apply a date filter to transactions"
+      - id: open_transfer_screen
+        name: "Navigate to the transfer screen"
+      - id: enter_recipient_info
+        name: "Enter recipient information"
+
+  - category_name: "Food & Drink"
+    tasks:
+      - id: search_restaurant
+        name: "Search for a restaurant"
+      - id: filter_by_cuisine
+        name: "Apply category filters (e.g., cuisine type)"
+      - id: open_restaurant_detail
+        name: "Open a restaurant detail page"
+      - id: select_menu_item
+        name: "Select a menu item"
+      - id: choose_item_options
+        name: "Choose options (size, add-ons)"
+
+  - category_name: "Travel & Local"
+    tasks:
+      - id: search_destination
+        name: "Search for a destination"
+      - id: set_travel_dates
+        name: "Set travel dates (check-in/check-out)"
+      - id: filter_by_price_range
+        name: "Apply a price range filter"
+      - id: view_accommodation
+        name: "View accommodation details"
+      - id: select_room_option
+        name: "Select a room option"
+
+  - category_name: "Health & Fitness"
+    tasks:
+      - id: log_workout
+        name: "Log a workout"
+      - id: log_body_metric
+        name: "Enter body metrics (e.g., weight)"
+      - id: view_past_records
+        name: "View past records"
+      - id: browse_records_by_date
+        name: "Browse records by date"
+      - id: set_fitness_goal
+        name: "Set a fitness goal"
+
+  - category_name: "Tools"
+    tasks:
+      - id: open_settings_menu
+        name: "Open the settings menu"
+      - id: find_specific_setting
+        name: "Find a specific setting"
+      - id: toggle_setting
+        name: "Toggle a setting on/off"
+      - id: manage_permissions
+        name: "Check and modify permissions"
+      - id: change_language
+        name: "Change language settings"

@@ -1,0 +1,16 @@
+You are a helpful assistant.
+
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "computer_use", "description": "Use a mouse and keyboard to interact with a computer, and take screenshots.\n* This is an interface to a mobile device GUI. You do not have access to a terminal or applications menu.\n* The output coordinate should be in the range of 0-1000, where (0, 0) is the top-left corner and (999, 999) is the bottom-right corner.\n* Make sure to click any buttons, links, icons, etc with the cursor tip in the center of the element.", "parameters": {"properties": {"action": {"description": "The action to perform.", "enum": ["left_click", "left_click_drag", "type", "key", "status"], "type": "string"}, "coordinate": {"description": "(x, y): Normalized coordinates (0-1000) of the position to click.", "type": "array"}, "startCoordinate": {"description": "(x, y): Start coordinates for drag.", "type": "array"}, "endCoordinate": {"description": "(x, y): End coordinates for drag.", "type": "array"}, "text": {"description": "Text to type.", "type": "string"}, "key": {"description": "Key to press (Return, Back, Home).", "type": "string"}, "status": {"description": "Task status (complete, impossible).", "type": "string"}}, "required": ["action"], "type": "object"}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call>

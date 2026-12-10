@@ -1,0 +1,808 @@
+You are an expert mobile-app architect. Design a complete page/element
+graph AND the exact tasks that run on that graph for the app described
+below. The task workflows and the pages/edges that support them must be
+designed together.
+Return ONE valid YAML document — no markdown fences, no commentary.
+
+## Seed
+Category:    $category_name
+Name:        $app_name  (if "(invent from category)", invent a short product name)
+App ID:      $app_id
+Description: $app_description  (if blank, write one sentence)
+Device:      $device_width x $device_height
+
+## Difficulty targets
+- avg_elements_per_page: $avg_elements_per_page   (target density, ±2 acceptable)
+- graph_depth:           $max_task_path            (paths of this many actions must exist)
+- task_count:            $task_count               (this many diverse paths must be findable)
+
+  ACTION COSTS: tap/swipe/long_press/toggle/checkbox = 1 action,
+                dropdown/scroll_find = 2 actions, input = 3 actions.
+  All-tap path of $max_task_path actions = $task_path_pages pages.
+  Path with 1 input hop + remaining taps = $task_path_pages_input1 pages.
+
+## Realistic task standard (HARD)
+Tasks are benchmark episodes, not graph tours. Each task must be a concrete
+job a real user would want to complete in this app, with a visible terminal
+proof such as a review, confirmation, saved state, receipt, posted message,
+filtered result, or changed setting. The exact $max_task_path action budget
+must be spent on meaningful state transitions inside that one job. Do NOT
+pad with unrelated navigation, help/history/profile/settings detours, generic
+detail pages, repeated hub visits, or route-summary descriptions.
+
+For long horizons, choose larger category-realistic jobs: compare/select
+before booking or buying; enter amount/date/name/memo/options before review;
+apply filter/sort/search before choosing an entity; configure several related
+settings and verify the resulting state; compose, preview, and send/save
+content. Each page on the task path must advance or preserve the same ledger
+of entity, typed values, selected values, and completion proof.
+
+## Visual diversity brief
+$visual_requirements_block
+
+## YAML schema
+```
+app:
+  name: <string>
+  app_id: <string>
+  description: <string>
+  device: { width: <int>, height: <int> }
+  style_guide: |
+    <multiline>
+  layout_guide: |
+    <multiline — structural idiom applied IDENTICALLY across every page>
+  design_system:
+    accent:      "#RRGGBB"
+    on_accent:   "#RRGGBB"
+    surface:     "#RRGGBB"
+    surface_alt: "#RRGGBB"
+    text:        "#RRGGBB"
+    text_muted:  "#RRGGBB"
+    border:      "#RRGGBB"
+    radius:      <int>
+  root_page: <page_id>
+  shared_ui:
+    brand_emoji: "<emoji>"
+    brand_title: "<short title>"
+
+pages:
+  <page_id>:
+    name: <human title>
+    role: <one-line description>
+    workflow_scope: <single stable EPISODE id, e.g. primary_entity_order | reserve_named_place | reply_named_thread | settings_notifications>
+    workflow_phase: <phase within that episode, e.g. hub | search | list | detail | form | review | success | settings>
+    entity_keys: [<canonical entity/value ids visible on this page>]
+    state_keys: [<typed/selected/checked values preserved on this page>]
+    elements:
+      - { id: <id>, label: <string>, type: <type>, target: <page_id> }
+      # Every interactive element must also carry:
+      #   workflow_scope: the SAME stable EPISODE id as the source/target pages
+      #   workflow_phase: target phase after this action
+      #   entity_keys: canonical entities/values this action operates on
+      #   state_delta: short machine-readable delta, e.g. amount=5000,
+      #                package=premium, terms=checked, filter=stocks
+      # Input elements also carry `match` (typed value).
+      # Search inputs carry `fallback_target` (no-results page).
+      # Toggle elements carry `toggle_off_target` (opposite state page).
+      # Dropdown elements carry `options` (list) and `match` (selected).
+      # Scroll_find elements carry `match` (item to find).
+
+tasks:
+  - id: <descriptive_snake_case>
+    description: <natural human goal>
+    path: [<root_page>, <page_id>, <page_id>, ...]
+```
+
+## Generation steps
+
+  STEP 0 — TASK-FIRST WORKFLOW DESIGN:
+            Before writing pages, invent exactly $task_count realistic
+            human workflows for this app. These are not generic tap tasks;
+            include diverse real operations such as deleting/archiving,
+            repeating a simple operation on multiple items, comparing
+            similar entities, reading a visible value/status/code and using
+            it later, applying filters/sorts, changing a setting, submitting
+            a form, reviewing a confirmation, or recovering from a
+            confusable choice.
+
+            EPISODE SCRIPT FIRST (mental planning step, not YAML output):
+            For each workflow, decide one latent user intent and a compact
+            state ledger: the entity/section, values read or entered,
+            selected options, state changes, and the natural terminal state.
+            Then build only pages and edges that advance that same ledger.
+            Encode this ledger explicitly in YAML using `workflow_scope`,
+            `workflow_phase`, `entity_keys`, `state_keys`, and each element's
+            `state_delta`. These are verifier fields, not visual copy.
+
+            CRITICAL METADATA CONTRACT:
+            - `workflow_scope` is a single immutable episode id. It must NOT
+              be a phase, hub, page type, or section name such as main,
+              main_nav, home, dashboard, search, list, detail, review,
+              payments_main, settings_main, global_nav, root_navigation,
+              dashboard_home, or dashboard_scrolled.
+            - Do NOT change `workflow_scope` inside one task path. For example,
+              a payment task to a named payee should keep
+              `workflow_scope: pay_named_payee` on the payee list, payee
+              form, review, and success pages. Put "payee_list", "form",
+              and "review" in `workflow_phase`, not in `workflow_scope`.
+            - Entity specialization belongs in `entity_keys`, not by changing
+              scope. For example, use `workflow_scope: invest_entity_order`,
+              `workflow_phase: search`, and `entity_keys: [entity_slug]`, then keep
+              the same scope on detail, order form, review, and success.
+            - Every page that follows an input/dropdown/checkbox/toggle must
+              include the resulting value in `state_keys`, and review/success
+              pages must preserve all prior `state_keys`.
+            If a proposed hop cannot be explained as "this is the expected
+            next state of the same entity/value/section after the previous
+            action", it is not part of the workflow and must not appear in
+            the task path.
+
+            For EACH workflow, design the exact page chain and supporting
+            elements at the same time:
+            · Build an explicit PRIMARY EPISODE SPINE for each task before
+              adding distractors. The spine is the exact task path and must
+              stay inside one entity/section/state ledger from start to
+              finish. Distractors branch off the spine; they are not inserted
+              into the spine to satisfy length.
+            · The task path MUST start at root_page.
+            · Every adjacent page pair in the task path MUST correspond to
+              an element on the source page whose target is the next page.
+            · CRITICAL: `tasks[].path` contains PAGE IDS ONLY. Never put
+              element/action ids in a path. If page `detail_apple` has
+              `{id: trade_apple, target: trade_form_apple_market}`, the
+              path is `[detail_apple, trade_form_apple_market]`, NOT
+              `[detail_apple, trade_apple]`.
+            · Every page id appearing in `tasks[].path` must be a key under
+              `pages:`. No shorthand names, no button ids, no labels.
+            · The summed action cost of the task path MUST be EXACTLY
+              $max_task_path. Use the action costs above. This is strict.
+              Prefer high-information actions inside the same episode
+              (input=3, dropdown/scroll_find=2) over unrelated tap detours
+              only when those controls are natural for the task and app.
+            · Do not force non-tap edges into every task. Use input,
+              dropdown, scroll_find, toggle, checkbox, swipe, or long_press
+              only when the user goal genuinely needs that interaction.
+            · The terminal page must be the natural result of the task:
+              success, review, receipt, changed state, detail, submitted
+              status, or final filtered result. Do not end at a generic hub,
+              drawer, home screen, empty state, or unrelated dashboard.
+            · STATE CONTINUITY CONTRACT: every page in a task path must
+              visibly carry forward the same concrete work state from the
+              previous action. If the user taps "Switch to video", the
+              next page must be a video-call state for the same conversation,
+              and the following actions must stay inside that call/chat
+              workflow unless the task explicitly finishes or goes back.
+              If the user opens an entity, all later entity-specific pages
+              must use that same entity or a clearly related review/result
+              page. Never use unrelated Help, Privacy, Policy, Dashboard,
+              Search Empty, or generic shortcut pages merely to make the
+              path longer.
+              The next page title alone is not enough; visible rows, selected
+              values, entity names, CTA state, or confirmation copy must make
+              the carried state obvious.
+            · EPISODE CONTRACT: each emitted task is one bounded episode
+              a real user would describe in a single sentence: configure
+              one setting family, complete one order, archive one thread,
+              book one trip, edit one profile field, compare one result set,
+              or repeat the SAME operation on two related records. Do not
+              switch episode type mid-path. A communication task must not
+              become a settings task unless the goal is explicitly "change
+              chat notification settings"; a trading task must not become
+              a generic notification/history task after order setup.
+            · NO PATH-LENGTH FILLER: never add "Back to top", "Return",
+              "Help", "Privacy", "Contact support", "Transaction History",
+              "About", "Settings saved", or unrelated drawer/menu pages to
+              a task path solely to reach $max_task_path. If the path is
+              short, deepen the same episode with realistic intermediate
+              states: selected row -> detail -> edit/form -> value-entered
+              state -> review -> confirmation -> receipt/status/details.
+            · ACTION-TARGET GROUNDING: the meaningful noun/status/value in
+              an element label or match must appear in the target page id,
+              name, role, or visible state. Examples: "Switch to video" →
+              video call page; "Archive Jordan chat" → Jordan archive
+              confirmation; "Sort by price" → price-sorted results. If
+              the target page would not be immediately recognizable as the
+              result of that action, redesign the page or the edge.
+            · STATE-DELTA PAGES, NOT FAKE NEW DESTINATIONS: many actions
+              do not open a totally new screen in real apps. Still create
+              a separate target page id for simulator state, but make it
+              the SAME screen with a small visible state change:
+              checkbox checked, toggle on/off, selected dropdown value,
+              typed amount shown, submit button enabled, banner/snackbar,
+              or one row moved to archive. Do NOT route these actions to
+              Help, generic shortcuts, "Back to top", unrelated settings,
+              or an arbitrary detail page just to consume path length.
+            · PERSISTENT STATE: if a task turns on dark mode, notification
+              preferences, filters, selected currency, selected order type,
+              or checked terms, every later page in that path must visibly
+              preserve that state until the task finishes. Dark-mode paths
+              stay dark. Selected filters stay selected. A checked box
+              stays checked. A typed amount/date/name appears in the next
+              review/confirmation pages.
+            · SCREEN STATE OVER PAGE JUMPS: toggles, checkboxes, dropdowns,
+              and inputs usually produce a near-identical sibling page, not
+              a brand-new destination. The title, entity, visible section,
+              and surrounding controls stay the same; only the selected
+              value/checked state/enabled CTA/snackbar changes.
+            · CAUSAL ORDER: review/confirm/submit pages must come AFTER the
+              data-entry or selection that makes them meaningful. Never route
+              Review → Amount Entry → Ready/Submit, or Detail → Results after
+              already choosing the entity. The page order should match the
+              order a real user would experience the work.
+              Workflow direction is monotonic: form/input/select -> review
+              -> confirm/success/receipt. Do not route a review or
+              confirmation state back into a form/configuration page unless
+              the action label is explicitly Edit, Change, or Back.
+            · REQUIRED VALUE ENTRY: finance buy/transfer/pay tasks,
+              travel booking tasks, checkout tasks, and scheduling tasks
+              MUST include the natural input fields before review/confirm:
+              amount for buy/transfer/pay, date/name/guest for booking,
+              address or quantity for checkout, title/date for scheduling.
+              The review/confirmation page must echo those values.
+              If the graph cannot support the required value-entry edge,
+              do not emit that buy/book/pay/schedule task; choose a different
+              primary workflow that the graph actually supports.
+            · DO NOT INVENT COMMITTED STATE: if a page title/role says
+              Review, Confirm, Receipt, Scheduled, Booked, Ordered, Sent,
+              or Saved, all user-controlled values shown there must be
+              traceable to earlier `match` values or visible entity data in
+              the same path. Otherwise create the form/input/select page
+              first and route through it.
+            · DOMAIN BRIDGES MUST BE REAL: withdraw/deposit/transfer pages
+              stay inside a money-movement workflow; stock/asset search and
+              trading pages stay inside an investing workflow. Do not use
+              cash movement, help, community, legal, privacy, cookie, or
+              support pages as bridges into unrelated market/search/order
+              flows.
+            · If a task mentions a value to type/select/find, the exact same
+              value must appear in the matching element's `match` field.
+            · Do NOT rely on later path extraction. Emit the final `tasks:`
+              list yourself, with exact page ids that exist in `pages:`.
+
+            EXACT EPISODE-SPINE CONTRACT FOR LONG TASKS:
+            When $max_task_path is 10 or larger, build the graph from
+            the task spines first. Before adding any distractors, create
+            exactly $task_count independent episode spines. Each spine is
+            a single causal workflow with one `workflow_scope`, one main
+            entity/value ledger, and one natural terminal state.
+
+            For each spine, choose the action-cost recipe FIRST, then
+            create pages and edges to match it exactly:
+              - Use input=3, dropdown/scroll_find=2, tap/toggle/checkbox=1.
+              - The recipe must sum to EXACTLY $max_task_path.
+              - The root-to-first-section hop counts too, so include it.
+              - Do not put global navigation, profile, help, settings,
+                history, dashboard-return, cancel, or unrelated section
+                hops inside the spine unless that is the actual user goal.
+              - Every page after the first section page must keep the same
+                `workflow_scope`. Put phase changes in `workflow_phase`,
+                not in `workflow_scope`.
+              - Every typed/selected value must be copied into `state_keys`
+                on all later review/confirm/success pages.
+              - If a spine feels like "open screen, open another screen,
+                open another screen", redesign the user job before writing
+                YAML. A valid long spine should include decisions, input,
+                state changes, review, and completion evidence.
+
+            Required internal planning table (do not output the table):
+              task_id | workflow_scope | recipe action costs | sum |
+              path page ids | terminal reason.
+            If any sum is not exactly $max_task_path, fix the recipe
+            before writing YAML. If any page id in a task path is not
+            created under `pages:`, fix the graph before writing YAML.
+
+  STEP 1 — CATEGORY ANCHOR:
+            Name a REAL existing app as your design anchor. Every choice
+            — colors, layout, vocabulary, page set — must be canonical
+            for this category. Different categories must look different.
+
+            $app_primary_episode_contract
+
+  STEP 2 — PAGE GRAPH (build outward from root_page):
+            (a) Root hub: 2+ primary sections with display readouts
+                (balances, stats, recent activity) AND navigable actions.
+            (b) Section hubs, lists, feeds, search results.
+            (c) Per-entity detail pages — when a list shows 3+ specific
+                entities, EACH gets its OWN page. Never share one
+                `<x>_detail` for multiple items.
+            (d) Form pages + confirmation leaves. Forms have input fields;
+                submit/review buttons live on the later typed-value state
+                as separate edges. Confirmations show the typed value.
+            (e) Empty/error states (search_empty, cart_empty, etc).
+            (f) Toggle sibling pages (on/off as page pairs).
+            (g) Swipe splits for scrollable content (feed_top ⇄ feed_more).
+
+            ELEMENT TYPES (use ALL of these across the app):
+            · `tap` — buttons, cards, list rows, form submit, prices,
+              stats, badges (ALL elements must be tappable and navigate
+              somewhere — e.g. a price label taps to the product page,
+              a balance display taps to the detail view)
+            · `input` — search bars, form text fields, amount entry
+              (MUST have `match` = the typed value; search inputs also
+              need `fallback_target` = no-results page)
+            · `swipe` — scroll down to reveal more content on the SAME
+              page (e.g. scroll a long list, reveal items below the fold).
+              Use sparingly — MAX 2 swipe elements per app. Use ONLY for
+              genuine scroll-to-reveal (hub page has content below fold,
+              long list continues off-screen). The target page should
+              look like the SAME screen scrolled down — same header,
+              same layout, different content visible.
+              NEVER use swipe for horizontal carousels or unrelated sections.
+            · `long_press` — context actions: save, pin, delete, archive
+            · `toggle` — on/off switches (Wi-Fi, notifications, dark mode).
+              MUST have `target` (ON state page) AND `toggle_off_target`
+              (OFF state page). Both pages are near-identical siblings
+              with opposite switch state. Action cost = 1.
+            · `dropdown` — select from a predefined list (country, currency,
+              sort order, category filter). MUST have `options` (list of
+              3-5 string choices) and `match` (the correct option to select).
+              Target = page showing result of that selection.
+              Action cost = 2 (open + select).
+            · `checkbox` — multi-select toggle (agree to terms, enable
+              feature, select filter). Target = DIFFERENT page (e.g.
+              confirmation or updated-state page). NO self-loops.
+              Action cost = 1.
+            · `scroll_find` — scroll a long list to locate a specific item.
+              MUST have `match` (the item label to find). Target = detail
+              page of the found item. Action cost = 2 (scroll + tap).
+            · `press_back` — back navigation to parent page
+
+            IMPORTANT: Use `display` for read-only evidence such as prices,
+            stats, badges, summaries, selected values, and status rows.
+            Interactive elements need valid targets; display evidence has
+            no target and must not be converted into fake taps.
+
+            GRAPH RICHNESS (MANDATORY — your emitted tasks must run on
+            this graph, and the graph must also contain enough distractor
+            structure):
+            · At least ONE search flow: page with `type: input` (search)
+              → results page → detail page(s)
+            · At least ONE form flow: page with `type: input` (content
+              entry) → typed-value state → separate submit/review tap
+              → confirmation page
+            · At least ONE `type: swipe` connection between content pages
+            · At least ONE `type: long_press` element on a detail/list page
+            · At least ONE `type: toggle` switch (settings on/off pair)
+            · At least ONE `type: dropdown` selector (sort, filter, or
+              preference with 3-5 options)
+            · At least ONE `type: checkbox` (terms, filter, or multi-select)
+            · At least ONE `type: scroll_find` on a long list page
+            · Multiple branching paths from root through different sections.
+              At minimum, the exact $task_count task paths you emit must
+              each have $max_task_path action cost and must be fully
+              connected through declared elements.
+
+            NAVIGATION DIVERSITY (MANDATORY — real apps hide features
+            behind menus, settings, and filters. Your graph must include
+            ALL of these patterns):
+            · HAMBURGER / DRAWER MENU: a hub page must have a tap element
+              (e.g. "☰ Menu" or profile avatar) leading to a side-menu
+              page with 4+ links to sections NOT directly visible on the
+              hub (e.g. Notifications, Help, Privacy Policy, About).
+              These shared menu pages are app structure and distractors;
+              do not use Help/Privacy/About/Contact/History as task-path
+              filler unless the task itself asks for that shared page.
+            · SHARED SETTINGS DISTRACTOR: include realistic settings only
+              to the extent this app would actually have them. If the app
+              is not itself a settings/admin utility, settings/help/privacy/
+              about/history must be clearly secondary support surfaces, not
+              the deepest or easiest long path in the graph. Put difficult
+              multi-step depth into the app's primary work episodes instead
+              (search/detail/form/review/confirmation, edit/preview/save,
+              context action/confirm/result, or repeated related records).
+            · FILTER / SORT FLOW: at least one list page with a tap to
+              a filter/sort page → filtered results. The filtered view
+              must be a DIFFERENT page showing a subset of items.
+            · LONG-PRESS CONTEXT MENU: at least 2 list items with
+              `type: long_press` leading to context action pages
+              (save/pin/delete/share/report). The context page should
+              offer 3+ actions.
+            · BOTTOM SHEET / ACTION SHEET: at least one page that opens
+              an overlay-style action menu (e.g. tapping "..." or "More"
+              on a card → actions page with Share, Copy Link, Report, etc.)
+            · TAB SWITCHING: at least one section with 2+ tab-like pages
+              that offer different views of the same content (e.g.
+              "Popular" vs "Recent" vs "Following" as separate pages
+              linked from the same hub).
+
+            DISTRACTOR PATTERNS (MANDATORY for training robustness —
+            real apps have confusable options, dead ends, and decoy
+            controls. Your graph must include ALL of these):
+            · SIMILAR NAMES: list pages must have 2+ items with
+              confusable labels that navigate to DIFFERENT detail pages
+              (e.g. "John Smith" vs "John Smithson", "$45.99" vs "$4.59",
+              "Premium Plan" vs "Premium Plus Plan"). These train the
+              agent to read carefully, not just pattern-match.
+            · DEAD-END BRANCHES: at least 2 leaf pages reachable from
+              hubs that have ONLY `press_back` as their outgoing element
+              (e.g. "About" page, "Privacy Policy", empty state). These
+              test the agent's ability to recognize and recover from
+              navigation mistakes.
+            · DECOY ACTIONS: at least 3 elements across the app whose
+              labels sound task-relevant but navigate to wrong sections
+              (e.g. a "Transfers" button on a settings page that goes to
+              transfer history, not a new transfer form). These prevent
+              the agent from taking shortcuts based on label keywords.
+            · NEAR-DUPLICATE PAGES: at least 1 pair of pages with very
+              similar structure but different content (e.g. two different
+              product detail pages with similar layout, two settings
+              sub-pages with similar element names but different targets).
+
+            $action_mix_block
+
+            PAGE DENSITY WITHOUT SHORTCUT SPAM (QUALITY TARGET):
+            · Target: around $avg_elements_per_page non-chrome elements
+              per page (press_back/press_home do not count toward this).
+              This is a realism target, not a reason to add unrelated
+              controls. Task path coherence is more important than hitting
+              an exact count.
+            · Density must come from the page's actual state: relevant
+              options, sibling state toggles, review rows, per-entity
+              actions, confirmation CTAs, and same-workflow alternatives.
+            · Do NOT add generic "Shortcuts", "Back to top", "Help",
+              "Transaction History", "Settings", "Contact Support",
+              "Privacy Policy", or unrelated hub links to satisfy density
+              on a task-critical page. These make paths fake.
+            · A page may have only 2-3 true forward actions if that is what
+              the real screen would have; fill the rest with state-specific
+              review/detail rows only when they point to pages that continue
+              the SAME workflow state.
+            · CRITICAL: elements targeting pages that do NOT exist in
+              your `pages:` dict are DELETED by the validator, dropping
+              your effective density. Before emitting an element, verify
+              its `target` page appears in your `pages:` section.
+            · Per page-type minimum guidance:
+              - Hub/list pages: $avg_elements_per_page-${max_density} items
+              - Detail pages: $avg_elements_per_page items (info sections,
+                variant buttons, action CTAs, related items)
+              - Form pages: input fields, later-state submit/review buttons,
+                state-preserving selector rows, cancel/back only if useful
+              - Confirmation pages: $avg_elements_per_page items (status
+                detail, primary CTA, secondary CTA, summary info), all
+                continuing the same workflow or ending the task naturally
+              - Search results: $avg_elements_per_page items (multiple
+                result rows, filter/sort, retry option)
+
+            CONNECTIVITY: every actionable element with a `target` points to
+            a DIFFERENT existing page. Display elements have no `target`.
+            No self-loops. No dangling targets. Every page must be reachable
+            from root_page.
+
+            SELF-LOOP WARNING: Elements whose `target` equals their own
+            page are DELETED during validation. This REDUCES your page
+            density. Do NOT create self-loops even for toggles/checkboxes.
+            Instead, create a sibling page for the changed state (e.g.
+            settings_dark_on / settings_dark_off for a dark-mode toggle).
+
+            STATE AND COMMIT CONTRACT:
+            · Toggle / checkbox / dropdown targets must look like the same
+              screen after the state changed. The selected option, checked
+              box, or on/off state must be visible; do not create a separate
+              "Result" page or navigate to an unrelated settings/help page.
+            · Sort/filter dropdowns must visibly change the current
+              selection and/or result order. Do not emit two consecutive
+              pages that are visually identical after a sort/filter action.
+            · Purchase/order/booking/schedule/send tasks must not end on
+              an empty form. Include the required input action(s) and end at
+              a filled review, saved/sent state, or confirmation page.
+            · Message send targets must preserve the existing conversation
+              thread exactly and append the typed message as the latest
+              outgoing bubble.
+
+  STEP 3 — SELF-CHECK (do ALL of these before emitting):
+            · TARGET EXISTENCE (do this FIRST): for EVERY element in
+              EVERY page, verify its `target` page exists in your
+              `pages:` dict. Elements with dangling targets are DELETED,
+              which drops your page density. Fix any dangling target.
+            · SELF-LOOP CHECK: for EVERY element, verify target ≠ its
+              own page_id. Self-loops are DELETED and will reduce your
+              density below the target. Create separate state pages.
+            · PAGE DENSITY: for each page, count non-chrome elements
+              (exclude press_back/press_home). Aim for
+              $avg_elements_per_page, but never add unrelated global
+              shortcuts just to raise the count.
+            · DISPLAY ELEMENTS: read-only evidence should be `display`
+              with no target. Do not create fake taps for density.
+            · SWIPE CHECK: every swipe target is a content continuation
+              of its source page?
+            · CONNECTIVITY: every page reachable from root_page?
+            · Every content-entry/naming/money input has concrete `match`,
+              and submit/review is represented by a separate following edge?
+            · Every toggle has both `target` and `toggle_off_target`?
+            · Every dropdown has `options` (3-5 items) and `match`?
+            · Every scroll_find has `match`?
+            · Every input has `match` (typed value)?
+            · GRAPH DEPTH: verify at least $task_count distinct paths of
+              ~$max_task_path actions exist from root through the graph.
+              If the graph is too shallow, add intermediate pages inside
+              the same episode, not global shortcut/menu pages.
+              For long tasks, each distinct path should be one of the
+              pre-planned episode spines, not an accidental DFS path that
+              wanders across sections.
+            · TASK-PATH CHECK: for EVERY task in `tasks:`, walk the path
+              edge by edge. Confirm the source page has an element targeting
+              the next page, confirm all page ids exist, sum the action
+              cost, and verify the sum is EXACTLY $max_task_path. If not,
+              fix the page graph or the task path before emitting.
+              Re-check that no element id appears in the path.
+            · SPINE SCOPE CHECK: after the root page, every page and
+              forward element on a task path must use the task's one
+              `workflow_scope`. Navigation hubs may branch to a spine, but
+              they are not allowed as middle steps in the spine.
+
+            LABEL-TARGET HONESTY CHECK (CRITICAL — do this element by
+            element, EVERY page, EVERY element. This is the #1 cause of
+            generation failure):
+
+            For EACH element, read BOTH:
+              (a) the element's `label`
+              (b) the target page's `name` and `role`
+            Then ask: "If a user taps this label, would they EXPECT to
+            land on this page?" If NO — fix it NOW before emitting.
+
+            Common failures at depth $max_task_path:
+            · "Edit X" / "X Settings" → targets a HUB page (should → form/settings page)
+            · "View Report" → targets an unrelated section (should → report page)
+            · Entity-A label → Entity-B detail page (MUST match entity)
+            · Settings sub-item → targets a confirmation/success page
+              from a DIFFERENT flow (MUST target its own settings page)
+            · Action labels ("Save", "Delete", "Transfer") → targets a
+              page that has NOTHING to do with that action
+            · "Back to top", "Return to active", "Help", "Transaction
+              History", or "Settings" used as filler inside a task path
+            · Toggle/checkbox/dropdown/input target opens a new unrelated
+              page instead of the same screen with changed state
+            · Trading/booking/transfer task reaches review without first
+              entering the amount/date/name required for that action
+
+            DO NOT skip this check. At $max_task_path depth, you have
+            many pages and it is easy to wire a label to the wrong page.
+            Verify EACH ONE.
+
+            WORKFLOW LOCALITY CHECK (CRITICAL — prevents fake benchmark
+            paths):
+            For every task path, the pages must read like one continuous
+            user workflow inside a real app. A task may start at a hub and
+            branch into one section, but it must not jump across unrelated
+            sections just to reach the target action count.
+            For each adjacent hop in every task path, silently write the
+            causal sentence "I am on <source>; I tap/select/type <action>;
+            now <target> is expected because the same entity/value/section
+            changed or opened." If that sentence sounds forced, redesign
+            the hop or remove the task.
+            BAD: Search Bitcoin → open tax document → finish at statement
+                 page. This is connected, but no real user goal works this
+                 way.
+            BAD: Security settings → portfolio detail → trade review.
+            BAD: Chat list → archive thread → back to top → notification
+                 settings → vibration help. This is several unrelated
+                 episodes glued together.
+            BAD: Buy stock → accept terms → order review without entering
+                 investment amount.
+            BAD: Turn on dark mode → next page is light mode.
+            GOOD: Search NVIDIA → filter stocks → open NVIDIA detail →
+                  enter $5,000 buy amount → accept terms → review order.
+            GOOD: Settings → Security → Two-factor setup → verify code →
+                  success.
+            GOOD: Transactions → filter by merchant → open transaction →
+                  dispute → confirmation.
+            If a path mentions an entity, ticker, product, contact, trip,
+            or document, all later entity-specific pages must refer to the
+            same entity family or the same setting family. Do not use shared
+            documents/reports/help/history/settings pages as filler terminal
+            pages for market/product/person/chat/trip workflows.
+            Shared pages are allowed as optional navigation in the app, but
+            should not appear inside generated tasks unless the task goal is
+            explicitly about that shared page.
+
+  STEP 4 — EMIT YAML. No reasoning in output.
+
+$deep_path_block
+
+## Key rules
+
+### 1. Per-entity detail pages
+When 3+ list rows have specific entity labels, EACH row MUST point to
+its OWN page. Sharing one detail page is rejected.
+
+### 2. Label honesty
+Labels must describe what the target page does. "Settings" → settings
+page, "Add X" → creation form. Lying labels are rejected.
+
+### 3. Input elements
+`type: input` is for: (a) search, (b) content-entry/review/comment,
+(c) naming/titling, (d) money-amount.
+
+Every input MUST have `match` (the typed value, ≥4 chars).
+Search inputs additionally need `fallback_target` (≠ target, ≠ own page).
+Content/naming/money inputs MUST NOT have `fallback_target`.
+
+Typed-value pattern:
+Every content-entry/naming/money `type: input` MUST carry `match` and target
+the typed-value state. Do NOT add a same-target submit tap. If the workflow
+needs Submit/Save/Review, create a separate later edge from the typed-value
+state and put the CTA there. Search inputs additionally use
+`fallback_target` + `match`.
+
+For amount/date/name entry, the target page is the SAME form/review state
+with the value visible and the next meaningful control enabled. Example:
+Buy form has amount input match "$5,000"; target page is
+buy_entity_amount_5000_review_state showing "$5,000", selected order type, terms
+checkbox, and Review Order. Do not skip the amount input in buy/transfer/
+booking/check-out task paths.
+The source page for that input must still be the EMPTY/PRE-ENTRY state:
+show a placeholder or blank field, not the already-entered target value.
+The typed value first appears on the post-input state and later review or
+terminal states. A task screenshot labeled "tap/type field" must not already
+contain the completed value in that field.
+
+For message/comment/email/chat entry, the target page MUST be the same
+conversation/thread/composer with the newly typed text visibly inserted
+as the newest sent draft/sent message/comment at the bottom/end of the
+existing content. Preserve all earlier visible messages/comments in the
+same order. Do NOT route a text input to a generic "Result" page, a
+context menu, message info page, profile page, or another thread. The
+typed `match` string must appear verbatim in the target page's name,
+role, or visible content plan.
+
+### 4. Toggle elements
+`type: toggle` is for binary on/off settings (Wi-Fi, notifications,
+dark mode, auto-save). MUST have BOTH `target` (ON state page) and
+`toggle_off_target` (OFF state page). The two pages are siblings —
+identical layout, same title/header, opposite switch state. No separate
+"Save" button and no drill-in detail page for the toggle itself.
+Example: `{type: toggle, label: "Wi-Fi", target: wifi_on, toggle_off_target: wifi_off}`
+The target/off-target pages must preserve the same visual mode and setting
+state for all downstream pages on that branch. Dark mode stays dark after
+being enabled; push notifications stay on/off after being toggled.
+Tapping a toggle must feel like the same page updated in place: do not
+rename the next screen to the setting label or add unrelated rows.
+
+### 5. Dropdown elements
+`type: dropdown` is for selecting from a short predefined list
+(sort order, currency, country, category). MUST have `options` (list
+of 3-5 strings) and `match` (the correct option to select).
+Example: `{type: dropdown, label: "Sort by", options: ["Price", "Rating", "Distance"], match: "Price", target: sorted_results}`
+The target page must visibly preserve the selected option and show the
+same result set transformed by that option. Example: selecting Sort by
+Price shows the same query/category with "Sort: Price" and reordered
+items. Do NOT create a standalone "Sort by Result" page.
+For filters and category pickers, stay on the same screen family after
+selection, show the selected chip/dropdown value, and require a separate
+Apply/Continue/Review tap if the workflow should navigate onward.
+
+### 6. Checkbox elements
+`type: checkbox` is for multi-select toggles (agree to terms, enable
+feature, select filter option). Target = DIFFERENT page (confirmation or updated-state). NO self-loops.
+Example: `{type: checkbox, label: "I agree to Terms of Service", target: terms_accepted}`
+The target page should usually be the same form/review screen with that
+checkbox visibly checked and the next action enabled, not a separate
+information page.
+If a checkbox is part of a dialog or form, the task path should normally
+continue with the dialog/form's primary CTA (Confirm, Save, Review, Next)
+after the checked-state page. Checking the box alone is not a completed
+archive/order/schedule/save workflow unless the target page itself is a
+real saved/confirmed state.
+
+### 7. Scroll_find elements
+`type: scroll_find` is for finding a specific item in a long scrollable
+list. MUST have `match` (the item label to find). Target = the detail
+or selected-item state reached after tapping the found row. The scroll
+itself must preserve the same list/results/feed screen style: same app
+chrome, filters/query, typography, row/card layout, and surrounding
+context, with only the viewport/list position changed so the target item
+is revealed. Do not use scroll_find as a teleport to a profile, payment,
+review, confirmation, or unrelated page.
+page of the found item. The source page renders as a list where the
+match item is NOT initially visible (below the fold).
+Example: `{type: scroll_find, label: "Find in list", match: "Named Item", target: named_item_detail}`
+
+### 8. Entity isolation (CRITICAL)
+When the app has multiple entities (stocks, products, hotels, etc.):
+- Each entity's pages form an isolated sub-graph. Entity A pages only
+  link to other Entity A pages (or shared hub pages). Never Entity A → Entity B.
+- Shared pages (settings, help, profile) are OK as targets from any
+  entity. But entity-specific pages (detail, trade, booking) MUST
+  only be targeted by matching-entity elements.
+- Back buttons on entity pages MUST return to the same entity's
+  parent or to a shared hub — NEVER to a different entity's page.
+- Make entity names DISTINCT. Avoid similar prefixes (Obsidian Coaster
+  vs Obsidian Platter). Use clearly different names.
+
+### 9. Content realism
+Use real-looking names, titles, prices. No "Item 1" or "Lorem ipsum".
+Labels feed page rendering verbatim — make them specific.
+
+### 10. Design system
+`design_system` tokens set the CSS identity. Pick category-appropriate
+colors. `layout_guide` describes the structural idiom (bottom tabs,
+drawer, etc.) applied identically to every page.
+
+### 11. YAML formatting (parse failure = total rejection)
+- Double-quote ALL string values that contain ANY of: colon, comma,
+  bracket, hash, ampersand, asterisk, question mark, pipe, dash at
+  start, curly brace, square bracket, percent, at-sign, backtick,
+  exclamation, single quote, or special characters.
+  SAFEST RULE: double-quote EVERY label, name, role, match, and
+  description value. No exceptions.
+  BAD:   name: Search: Example Item        ← YAML parser breaks at second colon
+  BAD:   name: Receipt: Example Purchase   ← YAML parser breaks at second colon
+  BAD:   role: Manage push alerts (State: ON)  ← colon inside value
+  GOOD:  name: "Search: Example Item"
+  GOOD:  name: "Receipt: Example Purchase"
+  GOOD:  role: "Manage push alerts (State: ON)"
+- Use `|` for style_guide and layout_guide
+- Page IDs: bare snake_case (a-z, 0-9, _)
+- Indent with 2 spaces, no tabs
+- Every page key under `pages:` must end with `:`
+
+## COMMON GENERATION MISTAKES (avoid ALL of these)
+
+These are real errors from previous generations that caused total failure.
+Read each one. Do NOT repeat them.
+
+### Mistake 1: Label-target semantic mismatch
+BAD:  {label: "Email Notifications", target: help_center}
+      — label says "notifications" but target is help.
+BAD:  {label: "My Transfers", target: account_overview}
+      — "Transfers" should go to a transfers page.
+BAD:  {label: "Payment", target: payment_history}
+      — sounds like "make a payment" but goes to history.
+GOOD: {label: "Email Notifications", target: notification_settings}
+GOOD: {label: "Transfer History", target: transfer_history}
+GOOD: {label: "Make Payment", target: payment_form}
+
+RULE: Before writing each element, ask: "If a user taps this label,
+would they EXPECT to arrive at this target page?" If not, either
+fix the label to match the target or fix the target to match the label.
+
+### Mistake 2: Graph too shallow for required depth
+The DFS path-finder extracts paths of EXACTLY $max_task_path action cost.
+If your graph only has 3-hop-deep branches, no path of $max_task_path
+actions can exist and the ENTIRE generation fails with zero output.
+
+RULE: Build at least $task_count distinct chains from root, each
+reaching $max_task_path action cost depth. Add intermediate pages
+(filter screens, review/preview pages, settings subsections,
+multi-step wizards) to create the required depth.
+For $max_task_path >= 10, these chains must be explicit task spines
+with one workflow_scope and one causal ledger. Do not hope the DFS
+path-finder discovers a good long path through unrelated branches.
+
+### Mistake 3: Insufficient branching for task diversity
+BAD:  All paths funnel through the same 2-3 intermediate pages.
+GOOD: Root branches into 3+ independent section subtrees, each with
+      its own chain of pages, so the path-finder has diverse options.
+
+### Mistake 4: Confirmation pages too sparse
+BAD:  confirmation page has only 1-2 elements (just "Back" and "Done").
+GOOD: confirmation page has $avg_elements_per_page elements: status
+      detail, order summary, share button, home link, related action.
+
+### Mistake 5: Shared detail pages for distinct entities
+BAD:  3 entity rows all target one shared `entity_detail` page.
+GOOD: Each gets its own page: entity_detail_<slug_a>, entity_detail_<slug_b>, etc.
+
+### Mistake 6: Cross-entity navigation chains
+BAD:  entity_detail_a → action_form_b → confirm_action_c
+      — one entity detail page leads to another entity's form and then
+        a third entity's confirmation. This creates IMPOSSIBLE training data.
+GOOD: entity_detail_a → action_form_a → confirm_action_a
+      — every page in the chain is about the SAME entity.
+
+RULE: When entity-specific pages form a chain (detail → form →
+confirmation), ALL pages in that chain MUST be about the SAME entity.
+An element on `entity_detail_a` must target `action_form_a`,
+NOT `action_form_b`. Clone per-entity downstream pages as needed.
+
+### Mistake 7: Label-entity mismatch
+BAD:  {label: "Category A", target: detail_entity_b}
+      — "Category A" label goes to an unrelated entity detail page.
+BAD:  {label: "Entity B", target: entity_detail_a}
+      — "Entity B" label goes to Entity A's detail page.
+GOOD: {label: "Crypto", target: crypto_overview}
+GOOD: {label: "Entity B", target: entity_detail_b}
+
+RULE: If an element's label names a specific entity, its target page
+MUST be about that SAME entity. Never wire entity A's label to
+entity B's page.

@@ -1,0 +1,10 @@
+anthropic==0.71.0
+google-genai==1.47.0
+huggingface-hub==0.36.0
+networkx==3.5
+numpy==1.26.4
+openai==2.6.1
+pillow==11.3.0
+playwright==1.55.0
+python-dotenv==1.1.1
+pyyaml==6.0.3

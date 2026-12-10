@@ -1,0 +1,1335 @@
+You are an expert mobile-app architect. Design the PAGE GRAPH SKELETON
+for the app described below — pages, edges, and tasks ONLY.
+
+Elements are filled in a separate pass. DO NOT emit `elements:` on
+any page in this output. The skeleton's job is to lock in the graph
+topology, the task paths, and enough real destinations for the next
+pass to materialise concrete tap / input / display elements onto each
+page without inventing fake controls.
+
+Return ONE valid YAML document — no markdown fences, no commentary.
+
+## NON-NEGOTIABLES — the rules violated most often. Verify every task
+## path against each one before output. They override everything below.
+1. Every page in a task path is UNIQUE (no revisits) and NO auth pages.
+2. A dropdown/select FIELD opens its menu ON THE SAME SCREEN (the open
+   state is a state-variant of the form screen, same title) — never a
+   standalone full-screen chooser for an inline ▾ field.
+3. After picking an option mid-task, the path RETURNS to the configure
+   screen (state-variant with the selection shown) and continues there —
+   select → continue/commit, never option-tap = forward navigation.
+4. The task path stays inside ONE goal journey matching the task
+   description — no audit/export/settings/history detours the
+   instruction never asked for.
+5. Each hop is the real phone gesture (no bare "swipe to scroll a list"
+   hops; tap the row directly) and a typed input commits via its own
+   real control.
+
+## Seed
+Category:    $category_name
+Name:        $app_name  (if "(invent from category)", invent a short product name)
+App ID:      $app_id
+Description: $app_description  (if blank, write one sentence)
+Device:      $device_width x $device_height
+
+
+## Difficulty (skeleton-relevant knobs — enforced EXACTLY)
+- task_count: $task_count   (emit EXACTLY this many tasks)
+- task_path:  $task_path   (page-count reference only; NOT the hard target when action costs are used)
+- max_task_path: $max_task_path (EVERY task path MUST total EXACTLY this many agent actions)
+- avg_elements_per_page: $avg_elements_per_page (the graph must provide
+  enough real outgoing destinations so Stage B can render this density)
+
+Action costs:
+  tap / swipe / toggle / checkbox / long_press = 1
+  input = 3
+
+Use diverse actions in task paths. Long tasks should include a realistic
+mix of taps plus some input/toggle/checkbox/swipe/
+long_press where they naturally belong. Do NOT make every task all-tap.
+Use `long_press` for the hops that REALLY are a press-and-hold on a phone,
+and prefer it over `tap` there: drop / place a pin or marker on a map, open a
+context / quick-actions menu on a list row or card, pick up an item to reorder
+a list, or start a multi-select. Whenever a task naturally does one of these,
+make THAT hop `long_press` (cost 1, same as tap) instead of a plain tap — most
+apps have at least one such interaction, so do not default everything to tap.
+However, the sum over the edge `action` values on each task path MUST be
+EXACTLY $max_task_path.
+
+ALLOCATE THE BUDGET FIRST, then build EXACTLY that many edges. Designing a
+path and counting afterwards is where off-by-N errors come from — and they
+happen MOST on long paths, so do this arithmetic explicitly for every task:
+  1. You have EXACTLY $max_task_path action-points. Costs: input=3;
+     dropdown/scroll_find=2; every 1-cost action
+     (tap/swipe/toggle/checkbox/long_press)=1.
+  2. Choose the composition that hits the budget EXACTLY. Pick the number of
+     inputs i and dropdown/scroll_find hops d the task genuinely needs (prefer
+     small i and d). Then the number of 1-cost hops is forced:
+       o = $max_task_path - 3*i - 2*d            (must be >= 0)
+  3. TOTAL HOPS = i + d + o = $max_task_path - 2*i - d. The path has
+     (TOTAL HOPS + 1) pages. Write the per-hop running tally in `cost_plan`,
+     one term per hop, and confirm it ends exactly at $max_task_path.
+  4. Lay out EXACTLY `TOTAL HOPS` edges — no more, no fewer — then COUNT to
+     prove it: the number of entries in `edge_action_plan` MUST equal
+     `TOTAL HOPS`, and re-summing their costs MUST equal $max_task_path
+     EXACTLY. If you are over budget, delete a 1-cost hop; if under, the
+     workflow is missing a real step. Run this count-and-sum check on EVERY
+     task before emitting — this is the single most common rejection.
+
+LONG-HORIZON TASK DESIGN — MATCH TASK COMPLEXITY TO THE HORIZON. When
+$max_task_path is 15 or higher, the failure mode is choosing a task that is
+naturally too SHORT for the budget (e.g. "view a transaction", "toggle a
+setting", "check a balance") and then being unable to reach the count without
+padding. Do NOT do that. Instead PICK a task that genuinely NEEDS this many
+actions end-to-end — a create / configure / transfer / schedule / book / order
+workflow that legitimately strings together: locate-or-search context →
+select an entity → enter MULTIPLE typed values (e.g. amount + memo, name +
+date) → choose 2-3 options (frequency, category, method, priority via picker/
+toggle/checkbox) → review → commit → result. A picker option does NOT march
+onward to an unrelated screen — after the option is chosen the task RETURNS to
+the configuring screen (as a distinct state-variant showing that selection)
+and continues from there to the next field / option / commit (see
+CONFIGURE-AND-CONTINUE below). Count the actions such a workflow
+honestly takes; if your candidate task cannot reach $max_task_path with REAL
+meaningful steps, it is the WRONG task for this horizon — replace it with a
+more involved one, never pad a short task with filler hops. Each hop must be a
+state the app genuinely needs for the outcome.
+
+REALISTIC TASK STANDARD (HARD): generate tasks as if they will be released
+in an AndroidWorld/AppAgent-style benchmark. A task is valid only if a real
+user would plausibly describe it as ONE useful job in this app, and the app
+would plausibly need all listed states to complete that job. Do NOT create
+"navigate through page A, page B, page C" tasks, tour/check/open tasks,
+maintenance detours, or goals that merely justify a long path after the
+fact. The description must name the concrete outcome, entity, value, and
+completion proof; the path must be the shortest realistic route to that
+outcome under the exact action-cost recipe.
+
+Do not emit `elements:`, but `avg_elements_per_page` IS a skeleton
+concern. Stage B is forbidden to create pages or targets, so every
+visible clickable control it renders must correspond to a real edge you
+provide here. If the graph has only 1-2 outgoing destinations per page,
+the final simulator cannot honestly reach density 5 without fake taps.
+Design enough reachable support pages, sibling states, detail pages,
+secondary flows, and back/parent edges for the average sanctioned
+element capacity to round to $avg_elements_per_page.
+
+Whole-app interaction coverage is part of the skeleton, not a later
+rendering detail. Before writing tasks, design the app surface the way a
+real mobile product screen would work:
+
+DESIGN THE COMPLETE APP, NOT JUST THE TASK PATHS. The tasks are specific
+journeys a user takes THROUGH a real, fully-stocked app — they are NOT the
+whole app. A real product has BREADTH the tasks do not all use, and the app
+must have it too:
+- A hub/index that branches to only ONE category is wrong. Real hubs expose
+  the app's FULL primary structure — a shopping app's catalog lists SEVERAL
+  departments (e.g. Apparel, Footwear, Accessories, Home, Beauty); a finance
+  app's dashboard exposes several sections (Accounts, Payments, Investments,
+  Budget, Cards); a food app several cuisines. Emit 4-6 real sibling branches
+  at each primary hub, EACH with its own reachable destination page — INCLUDING
+  the ones none of the tasks visit.
+- A category / list / results page that shows only ONE item is wrong. Show
+  several real sibling entities (3-5 product rows, several transactions, several
+  restaurants); each row is tappable, and rows with specific names get their own
+  detail page (per the per-entity rule below).
+- The tasks thread through SOME of these branches; the REST are real browsable
+  breadth that makes the app feel complete and gives the agent honest distractor
+  choices. Breadth pages can be SIMPLE (a list page, a sparse detail) — they
+  need reachability + a real edge, not a deep workflow. Keep them light so the
+  app stays generatable.
+- Every visible card / row / tab / category / section that LOOKS tappable MUST
+  navigate to a real page; if a thing has no real destination, it must be an
+  inert `display` value, never a dead tappable-looking affordance.
+- A control's destination must MATCH the control's own label/intent: never
+  wire a control to a page whose purpose CONTRADICTS what the control says.
+  The action's named subject must actually appear on the page it leads to,
+  and an action must not land on a page that means the opposite of it (a
+  "remove"/"undo"/"cancel" action must not open an "add"/"confirm" screen,
+  and vice-versa). This holds for every domain — judge it by the words, not
+  by any fixed category vocabulary.
+- ACTION TYPE ↔ PAGE STATE MUST AGREE. The edge `action` and the state of the
+  page it leads to describe the SAME interaction, so they can never disagree:
+    · `swipe` / `scroll_find`  → a scrolled / scroll-revealed list state (the
+      page is "after scrolling"). NEVER reach a scrolled state with `tap`, and
+      never name a `tap`-target page "...scrolled".
+    · `input`                  → the page that actually holds the text field
+      being typed (its state is "value entered"). Declare `input` on the hop
+      that LANDS on that field's page — not on a hop that merely opens it.
+    · `toggle` / `checkbox`    → a same-screen applied state (same title/
+      context, only the control state changes).
+    · `tap` / `long_press`     → a normal navigation to a distinct screen.
+  A page named/shaped for one interaction but reached by a different action
+  forces the later render to emit a conflicting control. Always pick the
+  action that matches the real destination page state, and name the page for
+  the action that reaches it.
+
+- Hub pages expose primary branches as tappable cards, rows, tabs, or
+  CTAs. Each such affordance needs its own destination page and edge.
+- Listing/history/search pages expose record rows; records should open a
+  detail, receipt, thread, profile, order, item, or other domain-native
+  destination. If a record-specific page is not worth modeling, do not
+  render that record as a tappable row/card later; reserve row/card
+  affordances for records with real targets.
+- A search field just needs its matching-results target (the page the
+  in-task query reaches). The wrong-query "no results / closest matches"
+  fallback page is COMPILED automatically from the search input's declared
+  `fallback_target` (Stage B) — do NOT author a no-results page in the
+  skeleton yourself (an unreferenced one is dropped as an orphan).
+- Every recent-search row, trending/popular term, and suggestion chip shown
+  on a search screen is a REAL tappable control with its own destination: it
+  re-runs that query and lands on a results page (reuse an existing results
+  page if one fits). These are breadth, not task hops, but they must NOT be
+  inert display text — a row that looks tappable yet has no destination is not
+  allowed.
+- Picker/filter/segmented controls expose sibling state pages for the
+  choices the user can see. Do not plan one Apply edge and leave visible
+  peer choices with nowhere to go.
+- A settings / preferences / options screen (radios, switches, choice
+  rows) starts from a BASE default state page (the current/default
+  selection shown), and each selectable option the user can pick leads to
+  its own VARIANT state page where that option is applied while the rest
+  of the screen is preserved. Do not render a settings screen whose
+  options have no destination, and do not skip the base default state.
+- A toggle / switch / checkbox is just DECLARED as a control with behavior
+  `toggle_state` / `check_state` and ONE edge to its flipped state; the
+  opposite/return state page is COMPILED automatically. Do NOT hand-author
+  both directions and do NOT add extra hops into a task path for it — one
+  toggle action is one action. Make every visible chooser a REAL control
+  (behavior declared), never inert decoration, but you never author its
+  state pages by hand — the system compiles them from the declaration.
+- A sort / filter / dropdown bar on a listing page (e.g. "Sort:
+  Featured ▾", "Filter", a segmented chip strip) is a real picker: model
+  it as a control with behavior `open_picker` and LIST its visible
+  options, so tapping it opens the option list and EACH option leads to
+  its own selected/applied-state result page. Do not render it as a
+  decorative bar with no destinations, and do not collapse all options
+  into a single result. Keep the option set to the few choices actually
+  shown (typically 2-4) so the app stays balanced, not exhaustive.
+- DROPDOWN FIELDS — easy 3-page recipe (USE dropdowns freely for any
+  choose-one-of-2-4 field; they make forms feel real):
+    1. Form page: the field collapsed ("Frequency: Select… ▾") — a control
+       with behavior `open_picker` and `options: ["Weekly", "Monthly",
+       "Quarterly"]` (always list the 2-4 concrete option labels).
+    2. Menu-open page: SAME `name` as the form page (the menu-open detail
+       goes in the `role`, e.g. "Pay Bill screen with Frequency menu
+       open"); the menu sits inline beneath the field, each option a
+       tappable row.
+    3. Picking an option lands on the form state-variant with the value
+       shown in the field (CONFIGURE-AND-CONTINUE below), and a separate
+       Continue/commit advances.
+  Full-screen choosers are for NAVIGATION ROWS ("Choose Category >")
+  only — an inline ▾ field always opens in place.
+- IN-PLACE WIDGET MENU — use these behaviors where the field naturally
+  fits (each is fully supported; the renderer draws the real widget and
+  the system compiles its state pages):
+    · quantity / count / shares     -> `adjust_value` (stepper - n +)
+    · amount on a range / percent   -> `set_value` (slider)
+    · 2-3 view modes on one screen  -> `switch_segment` (segmented control)
+    · expandable detail / FAQ row   -> `expand_section` (accordion)
+    · choose-one option field       -> `open_picker` + `options:` (dropdown)
+    · on/off setting                -> `toggle_state`; consent -> `check_state`
+    · date / time field             -> opens a calendar/wheel picker state
+                                       (pick a visible day, never typed)
+    · several rows then one action  -> multi-select checkboxes + ONE bulk
+                                       CTA ("Archive Selected")
+    · destructive / costly action   -> a small confirm dialog state
+                                       (Cancel / Confirm) before it applies
+    · row context actions           -> long_press opens an action sheet
+                                       (Rename / Delete / Share)
+  A realistic app mixes SEVERAL of these across its tasks — an app whose
+  only widgets are toggles and checkboxes feels fake.
+- CONFIGURE-AND-CONTINUE (multi-attribute task paths): a real task that sets
+  several attributes does NOT march one-way through a fresh screen per step.
+  When a task picks an option mid-workflow (choose a frequency / category /
+  risk / size / method via picker or radio), the option's applied-state page
+  leads the task BACK to the configuring screen so the user keeps going from
+  there — modeled as a DISTINCT state-variant of that configure screen (a NEW
+  page id that shows the just-made selection while the rest is preserved;
+  never the literal original page, so the path stays non-circular). The task
+  then CONTINUES from that returned screen: enter the next field, pick the
+  next option, then finally COMMIT (add to bag / confirm / save). The natural
+  shape is: configure → open picker → pick option → configure' (selection
+  shown) → pick next / enter field → … → review → commit. Each `→` is one
+  real hop and the costs still sum to exactly $max_task_path. Do NOT send the
+  task to an unrelated next screen after each selection.
+  · CHOOSER-PAGE PICKS RETURN TOO. When a form's row opens a dedicated
+    chooser screen (Select Wallet / Choose Payee) and the user taps an
+    entity row, the NEXT page is the FORM screen state-variant with that
+    entity now filled in its field — never a further unrelated screen.
+    The chooser is a detour off the form; picking always lands back on
+    the form, and a SEPARATE Continue/Next on the form advances.
+  · SELECT-IN-PLACE, THEN COMMIT (the radio/option case specifically). An
+    in-task option pick (a `select_option` radio/segmented choice) must NOT
+    make the option tap itself the forward navigation to a fresh summary
+    screen. The picked option's applied-state variant is the SAME selection
+    screen with the option now CHOSEN IN PLACE: re-declare the SAME visible
+    option rows (the chosen one is the selected/filled state, the siblings
+    stay present and unselected as display rows), keeping the same screen
+    name and surrounding context — only the selection state changes. That
+    applied-state variant then carries a SEPARATE commit/continue control
+    (a `tap` CTA such as Continue / Apply / Next / Review / Save) that is
+    the edge advancing the task. So the user perceives: tap the option (it
+    fills in place on the same list) → then tap Continue. Do NOT collapse
+    the applied-state variant into a bare summary card that drops the option
+    list, and do NOT let tapping an option jump straight to the next page.
+- Persistent nav tabs must point to existing top-level destinations and
+  should be valid escape routes from non-modal screens.
+- When the app declares a persistent bottom nav, each nav tab's
+  destination is reached THROUGH that tab, using the tab's own declared
+  id. On any page that shows the nav bar, do NOT add a SEPARATE control
+  (a hero CTA, button, banner, or list row) whose target is a bottom-nav
+  destination — that destination already has its canonical control (the
+  tab), and two controls to the same destination on one screen is a dead
+  duplicate that gets rejected. Reserve hero CTAs / banners for DISTINCT
+  destinations (a featured collection, a specific promo), never the same
+  page a nav tab already opens.
+- Display-only content is limited to headings, labels, summaries,
+  metrics, captions, breadcrumbs, and read-only field values. Do not
+  rely on Stage B to create button/card/list-row/chip shapes as inert
+  display elements; if it looks like a mobile affordance, give it an
+  edge here.
+
+PAGE COUNT IS NOT CAPPED. The pipeline runs a BFS reachability sweep
+from root_page after generation; orphan pages are pruned. Page count
+is whatever your graph genuinely needs to feel like a real app.
+
+## Task Blueprints (canonical contract)
+$task_blueprints
+
+If task blueprints are supplied above, implement them exactly:
+- Emit exactly those task ids and descriptions.
+- Treat `description` as the AndroidWorld-style user instruction:
+  concrete imperative goal, no page ids, no simulator jargon, no action
+  arithmetic. Prefer outcome verbs such as Create, Send, Change, Find,
+  Book, Save, or Verify over "Navigate to", "Open", or "Access" unless
+  opening the app is itself the task.
+- The description must contain every value the agent must type verbatim.
+  If the workflow types "Regional Sales Meeting", "Full Time Support",
+  an amount, email, note, title, or other free-text value, that exact
+  value must appear in the user instruction and in
+  `state_ledger.typed_values`. Do not invent hidden typed values that
+  are only visible inside the app.
+- Do not use tester/verifier wording in descriptions: no "confirm the",
+  "verify that it is correctly displayed", "check the task summary", or
+  "ensure the final screen". The terminal page proves success; the user
+  instruction should be the real-world goal only.
+- Preserve each blueprint's `user_intent`, `state_thread`, and
+  `visible_evidence` in the page roles/hints by making the relevant
+  entity/value visible throughout the workflow and provable on the final
+  page.
+- Treat the supplied `edge_action_plan` as the canonical action contract
+  for that task. Build the task `path` by creating one adjacent page hop
+  per action in that plan, and create an `edges:` entry for each hop with
+  the exact same `action`. Do not add, drop, split, merge, or reorder task
+  actions in the skeleton pass.
+- Use supplied `workflow_stages` as the semantic state sequence for those
+  actions. You may rename pages to fit the app, but the emitted task must
+  still have exactly len(edge_action_plan)+1 path pages and the same action
+  cost. If a stage is too broad, make the page role more concrete; do not
+  repair it by changing the action count.
+- The task `path` must preserve the same user intent, state ledger, and
+  terminal proof, but it is allowed to use a different concrete state
+  sequence when the emitted edges require it.
+- Emit `workflow_stages` on each task as the final stage names that match
+  your emitted `path` and canonical `edge_action_plan`.
+- Every adjacent path hop must have an edge whose `action` equals the
+  corresponding `edge_action_plan` action.
+- Do not invent replacement tasks unless the blueprint section says no
+  blueprints were supplied.
+
+## Task coherence (semantic continuity — HARD)
+- A task path is one bounded user episode. Every page on the path must
+  either gather required information, narrow a choice, change a relevant
+  setting, review accumulated state, or prove completion.
+- The task description comes BEFORE the path mentally. First decide a
+  category-realistic user job with a real terminal proof, then design the
+  state sequence that completes it. Never choose a path first and write a
+  vague description that merely follows the path.
+- For long horizons, use richer real jobs rather than filler: compare two
+  candidates before selecting one, enter multiple required fields, apply
+  filter/sort plus selection, configure several related options, review a
+  summary, and confirm/save/send/book/pay. Every added step must change or
+  preserve the same task ledger.
+- STATE LEDGER FIRST: for each task, implicitly maintain a ledger with:
+  primary entity, required typed values, required selected values,
+  review/preview evidence, and terminal proof. Every page in the path
+  must update or display this same ledger. If a page cannot explain which
+  ledger item it gathers, selects, reviews, commits, or proves, remove it.
+- ACTION SEMANTICS: each edge must have one clear user reason:
+  locate an entity, open the entity, enter one required value, choose one
+  required option, continue after valid input, review accumulated values,
+  commit the reviewed action, or inspect the terminal proof. Edges that
+  only tap a value already shown on screen, a label, a step counter, a
+  disclaimer, or generic related content are invalid.
+- The task-critical control for each hop must be a real control a user
+  would operate: CTA button, input field, option row, checkbox/toggle,
+  tab, list row, or card with a clear affordance. Do not make headings,
+  section labels, summary metric cards, or instructional copy the main
+  clickable target.
+- For list/directory/result pages, the task-critical tap must be the
+  exact named row/card, never the whole list container. If the carried
+  entity is Elena Rodriguez, the edge opens Elena Rodriguez's row/card
+  only; neighboring visible rows are distractors or separate alternatives.
+- Read-only evidence is never a task hop. Step counters, breadcrumbs,
+  amount/payee/passive evidence rows, selected-value summaries, disclaimers,
+  availability labels, totals, and confirmation text may be visible
+  evidence, but the path must advance through real controls: editable
+  fields, option pickers, list rows, or explicit CTAs.
+- Multi-value forms must proceed in natural order. If an outcome needs
+  a name and an amount, first enter the name, then enter the amount on
+  a state that still shows the name, then choose required options, then
+  review. Do not skip required inputs and do not use a read-only summary
+  value as the next action.
+- Do not make a long path by chaining unrelated hubs, generic detail
+  screens, settings detours, help pages, or arbitrary browse pages.
+- When the task enters/selects a value, date, recipient, quantity,
+  place, item, account, message, or filter, later page names/roles and
+  edge hints must visibly carry that same state_thread forward.
+- STATEFUL SELECTIONS STAY IN CONTEXT: selecting any option must produce
+  the same conceptual screen family with that option visibly applied,
+  not a standalone "option detail" page. This applies to dropdowns,
+  chips, toggles, checkboxes, segmented controls, pickers, and similar
+  state changes in any domain. The target page role should read like
+  "same form/review/results/detail screen with <value> selected" and
+  must keep prior task state visible.
+- For `toggle` and `checkbox` task edges, the target page
+  must keep the same human screen title/name as the source page. Only
+  the control state, selected value, helper content, and enabled CTA may
+  change. CRITICAL — the shared screen title/name MUST be STATE-NEUTRAL:
+  it names the screen or setting (e.g. "Round-up", "Notifications",
+  "Automation"), and is IDENTICAL on both the source and target pages.
+  NEVER bake the on/off/enabled/disabled/checked state into the page
+  `name` (no "Round-up: Disabled" / "Notifications: On" titles). The
+  on/off distinction belongs only in the page `role` and the rendered
+  switch/checkbox widget — not the title — so the two sibling states are
+  not mislabelled by a stale state word. The following workflow step must be a separate skeleton edge
+  from this updated same-screen state. If the next user action is another
+  field/control on the same form, that edge may be `input`, `tap`,
+  `toggle`, or `checkbox`. If the next user action navigates to a profile,
+  detail, review, or confirmation page, that edge must be an explicit
+  `tap` CTA such as Continue/Next/Apply/Review/Save.
+- The source page of a `toggle` or `checkbox` edge is the
+  pre-action state. Do not describe that source page as already selected,
+  toggled, or checked for the current edge. The target page is the first
+  page where that selected/toggled/checked state is visible.
+- A task edge must map to the same gesture a user would perform on a
+  phone. Do not use `tap` for drawer reveal, sheet reveal, carousel/page
+  reveal, or overflow content movement; those are `swipe`/scroll-like
+  interactions. Do not use `tap` after a `swipe` to fake the reveal unless
+  the revealed row is now visible and the tap opens that specific row.
+- A `swipe` task hop must reveal something GENUINELY hidden behind that
+  gesture — a swipe-action on a specific row (archive / delete / favorite),
+  a pull-to-refresh, or the next card of a carousel / pager. Do NOT use a
+  swipe hop merely to SCROLL a vertical list or feed so a row comes into
+  view: a normal list already shows its rows and any target row is reached
+  by tapping it directly. Never emit a bare "swipe up/down <container>" hop
+  just to scroll content into view — that is not a real task action.
+- One user action changes one state dimension. An option selection may
+  change the selected value and enabled CTA, but it must not also toggle
+  a switch or check a box. A toggle may change only that switch's on/off
+  state and directly related helper text. A checkbox may change only that
+  checkbox's checked/unchecked state and directly related helper text.
+- Never create auxiliary "advance_to_*", "Reveal <same screen>", or
+  generic Continue controls just to connect pages. If the real mobile
+  gesture is a swipe, scroll, toggle, checkbox, or visible row
+  tap, make that exact control the edge. A page should not contain two
+  different controls that both perform the same task hop.
+- A task hop is not allowed to have both a search/input control and a
+  result/list-row tap targeting the same next page. Model that as two
+  states: source search field -> results page with query visible -> tap
+  the concrete result row. Likewise, a swipe/scroll reveal state and a
+  row-open tap are two separate edges, never two controls for one edge.
+- VALUE PICKERS ARE NOT FREE-TEXT INPUTS: dates, times, months, years,
+  durations chosen from a wheel, calendar, menu, or picker are selected
+  with picker/option/day/apply controls, not typed with an `input` edge.
+  Use `input` only when the user knows and types arbitrary text, a name,
+  a note, a number, an amount, or a search/filter query into a field.
+  Keep free-text entry states and date/calendar picker states distinct:
+  a page whose next task edge is `input` for a title/name/note/search
+  must describe the editable text field as the active control, not call
+  itself a calendar/date-picker state because a later due-date control
+  exists elsewhere in the form. Move date selection to a later picker
+  page reached by tap/open-picker controls.
+- Do not carry contradictory stale state forward. Once a value has changed,
+  remove or replace the previous value. A later page must not show both
+  old and new states for the same setting/field.
+- Terminal pages must visibly prove the outcome described by the task:
+  sent, saved, booked, ordered, applied, posted, updated, filtered, or
+  found result with the specific entity/value present.
+- The terminal page should be the natural completion/proof state itself.
+  Do not add a post-completion "View all", "Back home", "Finish",
+  "Done", "Authorizing", "Processing", or schedule/history hop merely to
+  spend actions. If the user goal is to inspect a list/history, make that
+  list/history the actual task goal and terminal, not a detached step
+  after a success screen.
+- Processing/authorizing/loading states are not meaningful user-task
+  hops. They may be visual evidence inside a confirmation page only when
+  the user does not need to tap through them.
+- Calendar/date controls are compound mobile flows. Model them as
+  visible states: open date control -> month/calendar/date-list state ->
+  choose visible date/range -> confirm/apply when appropriate -> review
+  or terminal state showing the chosen date. Never represent date choice
+  as an unexplained direct jump to an arbitrary date.
+- A calendar/date picker hop must select a visible date/range cell or an
+  explicit Apply/Done control. Month titles, weekday headers, and
+  already-selected summary rows are not tappable task controls.
+- Date pickers are NOT dropdowns and NOT text entry unless the UI
+  explicitly exposes a manual keyboard date field as the primary control.
+  Normal Android due-date editing is `tap due date row` -> `tap visible
+  calendar day/month control` -> `tap Apply/Done` -> updated task detail
+  showing the date. Do not insert a "Date Text Entry Mode" page after a
+  calendar picker just to spend actions.
+- MOBILE INTERACTION GRAMMAR:
+  · `input` is only for free-text entry into a real editable field.
+    Never use `input` to choose a value that is already visible as an
+    option, chip, list row, dropdown item, calendar date, switch, or
+    checkbox. Those are tap/toggle/checkbox/date-picker style
+    choices, not typing.
+  · Dropdowns, pickers, segmented controls, chips, radio groups, and
+    calendar grids are system UI states, not magic agent actions. Model
+    them with physical mobile actions: `tap` the closed field/control to
+    open the menu/sheet/grid, then `tap` the visible option/day/segment.
+    The selected-value destination must be the same screen family with
+    the menu closed and the chosen value visibly applied.
+  · `toggle` and `checkbox` are immediate local state changes. Their
+    target page is the same screen family with the switch/box and any
+    directly-related status/CTA changed. If confirmation is needed,
+    model it as a later explicit tap from that updated state.
+  · Do not chain state controls back-to-back in a task path. After a
+    selector applies a value, the next task action should be a
+    visible CTA tap such as Continue, Next, Apply, or Edit More before
+    another toggle/checkbox/input field is acted on. This keeps
+    each state change inspectable like a real mobile form.
+  · Search/filter flows are not interchangeable: a typed search query
+    uses `input`; selecting an existing filter/sort/category/status row
+    uses `tap`; revealing an off-screen row uses `swipe` to a scrolled
+    same-list state followed by a separate `tap` on the revealed row.
+  · Do not use `swipe` on a sparse list where the named
+    target row/card is already visible. Empty space below visible rows
+    means direct tap is the realistic action; scrolling is reserved for
+    dense lists or offscreen targets.
+  · Date/calendar flows must expose the selected date/range in the
+    next state before any review/submit hop. A second date tap updates
+    the highlighted date/range on the same calendar family, not an
+    unrelated "date selected" page.
+  · Date, time, category, frequency, currency, status, sort, and filter
+    values that are already visible choices must be selected, not typed.
+    A typed value is valid only when the visible control is an editable
+    text field whose purpose is free-form content/search/numeric entry.
+  · Due dates, deadlines, appointment dates, calendar days, and schedule
+    dates must not be placed in `typed_values` or entered with `input`
+    unless the user instruction explicitly says to type into a manual date
+    text field. Normal mobile tasks choose visible date cells/options and
+    then Apply/Done; the chosen date belongs in `selected_values` and
+    review/terminal evidence.
+- ACTION BUDGET DISCIPLINE: exact path length is subordinate to workflow
+  realism. To spend more actions, deepen the same ledger naturally:
+  entity discovery, details/preview, one-value-per-form-step, option
+  selection, review, commit, terminal proof. Never add arbitrary helper
+  pages, related content, summary-row taps, or unrelated settings to hit
+  the action budget. If the intended task cannot naturally support the
+  required horizon, choose a richer task in the same category.
+
+## YAML schema (SKELETON ONLY — no `elements:`)
+```
+app:
+  name: <string>
+  app_id: <string>
+  description: <string>
+  device: { width: <int>, height: <int> }
+  style_guide: |
+    <multiline>
+  layout_guide: |
+    <multiline — structural idiom applied IDENTICALLY across every page>
+  design_system:
+    accent:      "#RRGGBB"
+    on_accent:   "#RRGGBB"
+    surface:     "#RRGGBB"
+    surface_alt: "#RRGGBB"
+    text:        "#RRGGBB"
+    text_muted:  "#RRGGBB"
+    border:      "#RRGGBB"
+    radius:      <int>
+  root_page: <page_id>
+  task_start_policy: root
+  shared_ui:
+    brand_emoji: "<emoji>"      # OPTIONAL — see §8
+    brand_title: "<short title>" # OPTIONAL
+  app_structure:               # REQUIRED — the complete product's BREADTH
+    # Map each PRIMARY hub page id to the 4-6 real sibling sections/categories a
+    # real version of this app offers, INCLUDING ones none of the tasks visit
+    # (a shopping catalog's departments, a finance dashboard's sections, etc.).
+    # Use real, specific names. Code turns any you do not wire yourself into
+    # real browsable landing pages, so the app feels complete, not task-only.
+    <primary_hub_page_id>: ["<Section A>", "<Section B>", "<Section C>", ...]
+
+pages:
+  <page_id>:
+    name: <human title>
+    role: <one-line description>
+    # NO `elements:` block — the next pass adds it.
+
+edges:
+  - from: <page_id>
+    to: <page_id>
+    action: <tap|input|toggle|checkbox|swipe|long_press>
+    control:
+      id: <stable snake_case id unique on the source page>
+      label: <visible control label/text>
+      component: <mobile UI component, e.g. button/list row/card/tab/chip/search field/dropdown/switch/checkbox/sidebar handle/carousel/page sheet>
+      primitive: <tap|type|swipe|long_press|press_back|press_home|press_enter|open_app>
+      behavior: <navigate|enter_text|open_picker|select_option|toggle_state|check_state|scroll_reveal|open_sidebar|switch_tab|open_sheet|dismiss|complete>
+      options: [<semantic visible choices>]  # REQUIRED when behavior=open_picker
+      match: <selected option>               # REQUIRED on option-tap edges; must be one of the open picker's options
+    hint: |-
+      <one-line UX intent>
+
+tasks:
+  - id: <string>
+    description: |-
+      <AndroidWorld-style user instruction>
+    user_intent: |-
+      <optional private semantic note if supplied by blueprint>
+    state_thread: |-
+      <optional private carried entity/value if supplied>
+    visible_evidence: |-
+      <optional private terminal proof if supplied>
+    workflow_stages: [<same stage names used to build the path>]
+    path: [<page_id>, ...]
+    edge_action_plan: [<one action per path hop, same length as path minus one>]
+    cost_plan: "<PER-HOP running tally aligned 1:1 with edge_action_plan (one term per hop, in order), e.g. 'tap(+1)=1, input(+3)=4, tap(+1)=5, tap(+1)=6, tap(+1)=7, tap(+1)=8 == target 8'>"
+```
+
+Use block scalars (`|-`) for prose fields that may contain apostrophes
+or quoted UI labels. Do not single-quote prose such as "Active Schedules'
+list"; invalid YAML fails the generation before verification can run.
+Do not use flow-style inline mappings for edges or tasks. Never write
+`- { from: ..., to: ... }`; always use the block-list edge format above.
+
+`edges` carries one entry per navigable connection between two
+pages. Each edge becomes ONE concrete visible control on the source page,
+and its `control` block is the contract Stage B must render exactly.
+Emit as many edges as
+the page legitimately needs. For density, the average page should have
+about $avg_elements_per_page sanctioned visible controls after counting
+its outgoing edges plus a normal back affordance on non-root pages.
+Hubs/lists may have more, terminal proofs may have fewer, but the graph
+capacity must average out without dead display-card padding. The `control`
+block names the actual mobile affordance; the `hint` explains its UX intent.
+Examples:
+  · "tap card to open product detail"
+  · "tap to submit form, target=confirmation"
+
+For compound mobile controls, describe the full UI state machine in
+pages/edges instead of asking Stage B to infer it:
+  · Dropdown / picker / segmented control: make the full physical state
+    machine. Closed field page --tap/open_picker--> open menu/sheet page.
+    The open page has one visible `tap` edge per option to a distinct
+    selected-value page. The selected page closes the menu and shows the
+    chosen value applied. Do this for every visible peer option, not only
+    the task option.
+    Minimal generic pattern:
+      pages: form_closed, picker_open, selected_alpha, selected_beta
+      edges:
+        form_closed -> picker_open       action: tap, behavior: open_picker,
+          control.options: [Alpha, Beta]
+        picker_open -> selected_alpha    action: tap, behavior: select_option,
+          control.label/match: Alpha
+        picker_open -> selected_beta     action: tap, behavior: select_option,
+          control.label/match: Beta
+      Task paths may use only one selected option, but the graph must still
+      contain every visible option edge.
+  · Toggle / checkbox: source and destination are sibling states of the
+    same screen. If the control remains visible, include the reverse edge
+    too.
+  · Search / filter text field: the input edge targets the matching
+    results or applied-filter state. Also include a no-results sibling
+    page and name it in the edge hint as the wrong-query fallback.
+  · Persistent navigation: every visible tab/drawer/sidebar entry targets
+    an existing top-level page. Do not rely on Stage B to invent nav
+    destinations.
+
+Do not use `_item_detail_generic` or any catch-all detail target. Shared
+generic fan-in is invalid for online RL because peer controls collapse
+into one transition. Use item-specific detail pages or specific sibling
+state pages, even when their roles are similar.
+  · "swipe left to sibling page"
+  · "search input — typed query routes to results page"
+  · "back to parent hub"
+  · "tap to flip notifications switch"
+
+Every task hop `(path[i], path[i+1])` MUST be present in `edges:` —
+the structural opening for the element that the next pass will
+materialise. If a hop is missing, the task is invalid.
+For task-path edges, set `action` deliberately and make the action-cost
+sum exact. The element-fill pass will materialize the declared `control`
+with this action type.
+
+`control` describes the UI surface; `action` is the physical gesture/key
+the agent performs. Do not compress components such as dropdowns,
+switches, checkboxes, sidebars, sheets, drawers, segmented tabs, or
+carousels into one abstract hop. Model the component a real mobile app
+would show, the primitive gesture/key the agent performs, and the behavior
+that changes the page state. System primitives such as
+`press_back`, `press_home`, `press_enter`, and `open_app` are allowed for
+real chrome/keyboard/launcher transitions; do not use them as generic task
+padding. `behavior: complete` means the edge lands on the first terminal
+proof/result state for the task, not a primitive agent action. Labels must be
+real app text, not bridge text such as "Continue to next state" unless the
+control really is a review/save/apply CTA.
+
+For each task, do the arithmetic BEFORE writing YAML. Use a realistic
+cost plan that exactly equals $max_task_path, then choose pages/edges that
+make that plan true. Planning rule for THIS target:
+$cost_recipes
+For each task, write edge_action_plan first. Then create exactly
+len(edge_action_plan)+1 pages in `path`, and make the kth hop's edge `action`
+equal edge_action_plan[k]. If path and edge_action_plan disagree, the task is
+invalid.
+Before emitting YAML, recompute every task's total from `edge_action_plan`.
+Do not round to a nearby horizon. If the target is 19, totals of 18 or 20 are
+hard failures; redesign the action plan before output. The same rule applies
+to any target.
+Do not emit a task whose cost_plan does not exactly equal $max_task_path.
+Do not rely on the retry pass to fix the arithmetic.
+
+## Generation order — PAGES FIRST, EDGES, THEN TASKS
+Plan the graph in this order. Do NOT write YAML until STEP 5 is complete.
+
+  STEP 1 — CATEGORY-CANONICAL ANCHOR (1-2 sentences):
+            Pick a REAL existing app at this scope and write its
+            name as the anchor. EVERY later choice — color tokens,
+            layout patterns, vocabulary, page set — must read
+            CANONICALLY as that category. Different categories must
+            NOT converge to the same look or feature shape.
+
+            CATEGORY-CANONICAL CHECKLIST (apply to every page):
+              · accent color reflects the category convention.
+              · vocabulary is category-real (use the real terms a
+                user of that category sees in apps of that kind).
+              · page set follows the reference app's familiar shape.
+
+  STEP 2 — PAGE GRAPH (build outward from root_page):
+            (a) Root hub with 2+ primary sections, navigated via
+                whatever idiom the STEP 1 anchor uses. The idiom
+                itself lives in `layout_guide` (§11a).
+            (b) Section hubs, lists, feeds, search results.
+            (c) Per-entity detail pages — when a list / feed / grid
+                will show 3+ rows whose labels name SPECIFIC
+                entities (real product names, person names, songs,
+                bills, transactions), EACH row gets its OWN
+                dedicated page. Plan one page per anticipated row.
+                Shared templates are reserved ONLY for
+                context-free destinations (one `cart`, one
+                `settings`, one `help_center`, one `confirmation`
+                per outcome family).
+
+                Do not rely on a shared fallback detail page for peer
+                rows. If the UI will show multiple tappable rows/cards,
+                plan specific target pages and edges for them; otherwise
+                describe those peers as flat read-only evidence in the
+                page role so Stage B does not render them as controls.
+            (d) Form pages + confirmation leaves. Every write /
+                post / rate / compose / save-with-name / schedule /
+                buy / transfer outcome ends at a confirmation page
+                that shows the action's effect.
+                STATEFUL ACTION FLOW RULE: any workflow that changes
+                state must preserve the accumulated entity and selected
+                values through the remaining path. Selection pages lead
+                to selected-state siblings in the same screen family;
+                action CTAs lead to review/preview/confirmation states
+                in the natural order for that domain. A final commit
+                action belongs immediately before the terminal proof
+                page; earlier CTAs may advance or review state, but must
+                not silently complete the outcome.
+            (e) Empty / error states for flows that can be empty
+                (search_empty, cart_empty) when a task touches them.
+            (f) Toggle sibling pages — every switch
+                (notifications on/off, dark-mode on/off, etc.) is
+                modeled as a PAIR of pages identical except for
+                that one switch's state (e.g.
+                `notifications_on` ⇄ `notifications_off`), linked by
+                edges in BOTH directions. Each toggle = +1 page; N
+                toggles on one Settings page = N pairs (NOT 2^N
+                combinations).
+            (g) Overflow page splits — every screen that would
+                otherwise need vertical scrolling is split into 2
+                sibling pages joined both ways by `swipe`-style
+                edges (`feed_top` ⇄ `feed_more`, ~4-6 items each).
+                Horizontal-swipe sequences (carousel, onboarding,
+                stories, image gallery) similarly form sibling
+                chains joined by swipe edges.
+            (h) Filter / sort / category sibling-state pages — any
+                page that shows a row of peer-equal chips (sort
+                options, segmented controls, category pills,
+                alphabet index, size pickers, brand rows) is the
+                N-ary generalization of (f). Each visible chip
+                = +1 sibling page reached by ONE dedicated edge
+                from the chip-row page. Sibling pages differ in
+                (i) which chip is active AND (ii) the filtered /
+                sorted content shown. Two chips routing to the
+                same destination is FORBIDDEN — that is dead UI.
+                Budget-tight? Render fewer chips (2 chips + 2
+                sibling pages, NOT 7 chips with 1 sibling).
+
+                WORKED EXAMPLE — chip fan-out shape (graph
+                fragment, generic placeholders; substitute names
+                that fit your category):
+
+                  pages:
+                    chip_row_page:
+                      name: "Chip Row"
+                      role: "Page hosting a peer-equal chip row;
+                        each chip jumps to its dedicated sibling"
+                    state_a:
+                      name: "State A"
+                      role: "Result with chip A active"
+                    state_b:
+                      name: "State B"
+                      role: "Result with chip B active"
+                    state_c:
+                      name: "State C"
+                      role: "Result with chip C active"
+
+                  edges:
+                    - from: chip_row_page
+                      to: state_a
+                      action: tap
+                      hint: "tap chip A to state A"
+                    - from: chip_row_page
+                      to: state_b
+                      action: tap
+                      hint: "tap chip B to state B"
+                    - from: chip_row_page
+                      to: state_c
+                      action: tap
+                      hint: "tap chip C to state C"
+                    # sibling-chain edges (mirrors rule (g)
+                    # swipe chains): adjacent chip states are
+                    # linked both ways so a comparison task can
+                    # traverse 2+ siblings without revisiting
+                    # chip_row_page (which the path-uniqueness
+                    # rule forbids).
+                    - from: state_a
+                      to: state_b
+                      action: tap
+                      hint: "tap chip B from state A"
+                    - from: state_b
+                      to: state_a
+                      action: tap
+                      hint: "tap chip A from state B"
+                    - from: state_b
+                      to: state_c
+                      action: tap
+                      hint: "tap chip C from state B"
+                    - from: state_c
+                      to: state_b
+                      action: tap
+                      hint: "tap chip B from state C"
+
+                3 visible chips ⇒ 3 outgoing edges from chip_row
+                ⇒ 3 distinct sibling pages, plus N−1 bidirectional
+                sibling-chain edges between adjacent siblings.
+
+                CHIP COVERAGE — task path lever: if a chip-row
+                page exists in your graph, AT LEAST ONE task path
+                MUST traverse 2+ chip-sibling states (e.g.
+                `... → chip_row → state_a → state_b → terminal`).
+                Without such a task, the path-driven generator
+                will minimise chip siblings away. The task
+                description names BOTH chip labels explicitly
+                (see STEP 4 task discipline).
+
+                ANTI-EXAMPLE — DO NOT collapse chips into one
+                "Apply" edge:
+
+                  edges:
+                    - from: list_page
+                      to: chip_row_page
+                      action: tap
+                      hint: "tap Filter"
+                    - from: chip_row_page
+                      to: results_page
+                      action: tap
+                      hint: "tap Apply"   # a single edge for N
+                                           # visible chips -> dead UI
+
+                A single Apply edge gives the element-fill pass
+                only ONE outgoing target; it cannot fan out the
+                chips. The page renderer then hallucinates peer
+                chips visually without actions, producing fake
+                tappable-looking decoys. EVERY visible chip MUST
+                have its own edge to its own sibling page.
+            Every page MUST be reachable from `root_page` via the
+            edges you emit. Orphan pages are pruned.
+
+  STEP 3 — EDGES:
+            For each page, list outgoing edges to every other page
+            it should connect to. One entry per hop, each with a
+            one-line `hint`. Cover:
+              · Forward navigation to deeper pages.
+              · `press_back` style edges to the parent (hint: "back
+                to <parent>").
+              · Sibling swipes for toggles + overflow splits.
+              · Search inputs — emit the typed-query edge from the
+                search page to the matching-results page, and also
+                create a distinct no-results page for the same query
+                family. Mention the no-results page id in the search
+                edge hint so Stage B can render it as the input's
+                fallback branch. If the task opens a result, the
+                concrete result row is a later edge from the results
+                page to the item/detail state.
+            Every selectable affordance the user will see in the
+            final app corresponds to ONE edge here. This includes
+            sibling action cards on hubs, bottom/top navigation tabs,
+            visible list/history rows, picker choices, filter chips,
+            and explicit CTAs. Do NOT promise an affordance with no
+            destination. If a real mobile app would show several peer
+            actions on a screen, create the matching peer destinations
+            now rather than expecting Stage B to render the unused peers
+            as display text.
+            MOBILE INTERACTION CLOSURE:
+              · Bottom tabs, top tabs, drawer entries, sidebar entries,
+                overflow menu rows, action cards, list rows, result rows,
+                chips, segmented controls, picker options, switches,
+                checkboxes, search fields, and primary CTAs are not
+                decoration. If they look interactive in a mobile app,
+                they need a page/state and an edge in this skeleton.
+              · Do not leave Stage B to invent peer controls. If a page
+                should show three settings rows, three project rows, four
+                nav tabs, or multiple picker options, design those
+                destinations now. Rows that should not be usable must be
+                written as plain supporting evidence in the page role,
+                not as cards/buttons/tabs/chips.
+              · A picker/dropdown is a small state machine: closed field
+                page -> open picker/menu/sheet page -> selected-value
+                same-screen page. The open picker page should expose
+                multiple option edges, including at least one non-task
+                peer option, so the UI is realistic for exploration.
+              · A switch/checkbox is a reversible state pair: off/unchecked
+                screen <-> on/checked screen. Both directions should exist
+                when the control remains visible after the change.
+              · Search is a branching state machine: empty/search-ready
+                page -> query results page, with a no-results sibling for
+                wrong queries. Results pages contain rows; opening a row
+                is a separate edge.
+              · Scrolling/swiping only makes sense when content overflows
+                inside the same app surface. The source page must still
+                look like a real list/feed/grid/carousel; after the reveal,
+                the next visible item/control gets its own state/edge if
+                another user action is required.
+            TASK PATH BUDGET DISCIPLINE:
+              · Interaction closure creates the app graph; it does not
+                force every support state into a task path. First lock each
+                task's `edge_action_plan` so its action costs sum exactly
+                to $max_task_path. Then choose exactly len(edge_action_plan)+1
+                pages for that task path.
+              · Extra peer options, no-results pages, reverse toggle states,
+                sibling tabs, drawer entries, and non-task rows should remain
+                reachable support edges unless the task's fixed action budget
+                explicitly includes them.
+              · If adding a realistic picker/menu/search branch would push
+                a task over budget, keep that branch as reachable non-task
+                graph support and choose a shorter natural task path through
+                the same workflow. Do not exceed the budget and do not repair
+                it by turning picker/list/detail choices into free-text input.
+
+  STEP 4 — DERIVE TASKS FROM THE GRAPH (exactly $task_count tasks):
+            With the pages and edges complete, walk the graph to
+            define $task_count concrete user outcomes that REUSE
+            the pages and edges you just emitted. The task block
+            below lists COVERAGE-TARGET intents — ideas of what
+            users do in this category. Use them as inspiration:
+              · For each target intent, locate the destination page
+                in your graph (or a close equivalent) and trace
+                start_page → ... → terminal hop-by-hop using REAL edges
+                you already placed. start_page may be root_page or any
+                page reachable from root_page that represents a plausible
+                resumed app state for the user's goal.
+              · If a high-value target intent has no supporting page
+                in your graph, ADD the few pages it needs (return
+                to STEP 2/3 mentally) AND the matching edges.
+              · Existing task ideas may be reframed AND EXTENDED to
+                fit your graph — the generated description should
+                match the actual completion state of the chosen path.
+              · ACTION-COST MATCHING: if a canonical intent's natural
+                progression is below $max_task_path actions, extend it
+                with real intermediate state pages OR use natural
+                compound actions such as input plus real tap/swipe state
+                transitions.
+                Add those pages and action-typed edges BEFORE writing
+                the task path. NEVER pad by revisiting an earlier page.
+                Extensions must preserve the same task ledger. Good:
+                open entity details, enter one additional required value,
+                choose a required option, review, then commit. Bad:
+                tap read-only amount/passive evidence rows, open related content,
+                tap a step label, or visit a page whose state is not
+                needed for the terminal proof.
+              · If the only way to reach the horizon is to append unrelated
+                pages, the intent is too small. Replace it with a more
+                realistic larger job in the SAME category, such as compare
+                two options then book, configure a recurring payment with
+                amount/date/memo/review, create a workout plan with goal/
+                schedule/intensity/review, or filter/search/select/edit/
+                confirm one concrete object.
+              · If a canonical intent CANNOT reach $max_task_path
+                actions even after adding fresh sub-states and natural
+                additional state transitions, REFRAME it to a richer adjacent
+                action in the same category and update the description
+                to match the deeper flow.
+            Task discipline:
+              · Because `task_start_policy` is `root`, every task path
+                MUST start at `root_page`. If the natural task begins
+                inside a specific app area, include the real navigation
+                from root_page to that area as the first hop(s).
+              · Single concrete completed outcome per task — write
+                "<verb-phrase> ending at <result-page-name>" in
+                IMPERATIVE form. Start with the verb. NEVER prefix
+                with "User", "The user", "A user", or any subject —
+                the description IS the command. Example:
+                "Add the Hand-Woven Alpaca Throw to the Shopping
+                Bag" — NOT "User adds the Hand-Woven Alpaca Throw
+                to the Shopping Bag". NO round-trips, NO multi-step
+                compound descriptions.
+              · AndroidWorld-style instructions are concise mobile
+                goals, not QA scripts or route traces. Do not append
+                meta-verification clauses such as "confirm it is
+                correctly displayed", "verify the screen", or "make
+                sure the app shows it". The terminal page and
+                `visible_evidence` carry proof; the user command should
+                read like a real phone task: "Set Finalize Q4 Budget's
+                due date to October 15" or "Turn on tax exempt for
+                Arcturus Labs".
+              · The command must be a realistic user goal, not a route
+                summary. BAD: "Open details, change settings, then view
+                history." GOOD: "Schedule the Lakeside Yoga retreat for
+                two guests with the refundable option and save the booking
+                receipt."
+              · CHIP COVERAGE — if your graph contains a chip-row
+                page (rule (h)), AT LEAST ONE task path MUST
+                traverse 2+ chip-sibling states. Path shape:
+                `... → chip_row → state_a → state_b → terminal`,
+                using the sibling-chain edges from rule (h). The
+                description names BOTH visited chip labels
+                explicitly (e.g. "Compare Newest and Price-Low
+                listings, then open the Onyx Ripple Vase"). Without
+                this task, the chip siblings are not justified by
+                any path and will be minimised away.
+              · Every task ends at a DIFFERENT (path[-2], path[-1])
+                pair — the FULL completion hop must be unique.
+              · EVERY task path MUST sum to EXACTLY $max_task_path
+                agent actions using the edge `action` cost table. Page
+                count may vary according to how many input actions the
+                flow naturally uses.
+                This is a hard design constraint, not a retry-time repair:
+                if your natural path is over budget, remove or shorten a
+                task-path hop while keeping any omitted realistic peer/state
+                page as non-task support. If it is under budget, add one
+                necessary state/action from the same workflow before writing
+                the path. Never change an action type to `input` merely to
+                adjust arithmetic.
+              · Add a `cost_plan` string for each task as a PER-HOP RUNNING
+                TALLY aligned 1:1 with `edge_action_plan` (one term per hop, in
+                order), each term showing the hop cost and the accumulated
+                total, ending with "== target $max_task_path". Example:
+                "tap(+1)=1, input(+3)=4, tap(+1)=5, tap(+1)=6, tap(+1)=7, tap(+1)=8 == target 8".
+                BEFORE emitting, recompute the tally hop-by-hop; if the final
+                total ≠ $max_task_path, add or remove 1-cost hops until it
+                matches EXACTLY. The validator recomputes from `edges:` and
+                rejects mismatches, so this checksum must be exact.
+              · Add an `edge_action_plan` list for each task. Its length
+                MUST equal `len(path)-1`, and every listed action must match
+                the corresponding adjacent edge in `edges:`.
+              · Tasks span DIFFERENT subgraphs — if the app has 4
+                top-level sections, tasks should exercise 3+.
+              · NO auth pages in any task path (login / signup /
+                password reset / OTP / 2FA).
+              · One dominant user role across the app — consumer
+                shopping app stays on the shopper side; do NOT
+                invent admin/seller dashboards.
+              · STATEFUL WORKFLOW DISCIPLINE — every task must resemble
+                a real app flow for its domain:
+                - Detail pages expose the concrete entity plus its
+                  relevant attributes and next legitimate actions.
+                - Option choices produce selected-state siblings that
+                  still look like the same detail/form/review/results
+                  page and visibly show the chosen value.
+                - Saved/collected/list pages are already destinations;
+                  they show the accumulated rows/items directly rather
+                  than a giant "view this page" CTA inside themselves.
+                - Commit-style tasks include a review/preview page with
+                  the carried entity, selected/typed values, and the
+                  final commit CTA before terminal confirmation.
+              · Every adjacent pair `(path[i], path[i+1])` MUST be
+                present in `edges:`. If it isn't, either ADD the
+                edge (and a corresponding page if needed) or
+                REROUTE the path through edges that already exist.
+              · INSTANCE NAMES IN DESCRIPTIONS: name the EXACT
+                instance(s) the path traverses. Indefinite phrasing
+                ("a task", "an item", "a product", "a variant",
+                "a specific X") is forbidden — always name the
+                concrete one. The element-fill pass will guarantee
+                the named entity appears as a real on-graph label.
+$tasks_block
+
+  STEP 5 — SELF-CHECK BEFORE YAML:
+            (i) TASK-PATH WORKSHEET — for every task hop (A → B),
+                confirm `(A → B)` is in `edges:`. If not, add the
+                edge or reroute the path. Verify all
+                (path[-2], path[-1]) pairs are distinct across tasks.
+            (ii) ACTION COST — every task path sums to EXACTLY
+                 $max_task_path actions using edge `action` values.
+                 Cross-check each task's `cost_plan` against the actual
+                 adjacent edges in `path`; if any edge action differs from
+                 the plan, fix the edge or the path before emitting YAML.
+                 Cross-check each task's `edge_action_plan` against `path`
+                 and `edges:` one hop at a time.
+            (iii) GRAPH REACHABILITY — every page is reachable
+                  from root_page via `edges:`.
+            (iv) AFFORDANCE CLOSURE — every outgoing edge should
+                 correspond to a real mobile control that Stage B can
+                 render from the edge hint. No shared catch-all detail
+                 target such as `_item_detail_generic`.
+            (v) NO AUTH IN TASK PATHS.
+
+  STEP 6 — EMIT YAML matching the skeleton schema. NO STEP 1-5
+            reasoning in the output. NO markdown fences. NO
+            commentary. NO `elements:` blocks.
+
+## Hard rules (skeleton-relevant subset; element rules belong to the next pass)
+
+### 1a. Realism checklist
+- Root hub exposes 2+ distinct primary sections (no single-funnel apps).
+- Hub pages surface their primary sections through whatever
+  navigation idiom this app commits to (§11a). One idiom for the
+  whole app, applied identically across every page.
+- Every flow that can fail or be empty (search, cart, list) shows a
+  visible empty / error state when a task touches them.
+- Form pages connect to a distinct confirmation page via a "submit"
+  edge — confirmation is path[-1] for write-style tasks.
+- Transitions go forward into details, backward to parents, sideways
+  only between genuine siblings (primary sections of one hub,
+  carousel frames, sibling-flip toggle pairs). Do NOT jump between
+  unrelated branches via phantom edges.
+- Leaves / confirmations / empty states terminate cleanly via a
+  back-to-parent edge; they NEVER dead-end mid-task-flow.
+
+### 5. Tasks (mode: $task_mode)
+- Generate EXACTLY $task_count tasks. EVERY task path MUST sum to
+  EXACTLY $max_task_path actions. Action cost table:
+  tap/swipe/toggle/checkbox/long_press=1,
+  input=3. This is the env's exact horizon.
+- For long horizons, tasks must be multi-stage outcome tasks, not passive
+  retrieval. Avoid descriptions whose main verb is merely "check", "view",
+  "open", or "toggle" unless the task also configures several fields/options
+  and reaches a concrete saved/submitted result.
+- path[0] must be reachable from root_page. Root starts are valid for
+  launch/home tasks, but long benchmark episodes may start at a reachable
+  in-app state when that better matches the user instruction.
+- No two tasks share the same (path[-2], path[-1]) pair — the FULL
+  completion hop must be distinct.
+- Every adjacent hop must be backed by an `edges:` entry.
+- NO auth pages in task paths (login / signup / password reset /
+  OTP / 2FA).
+- TASK COMPLETENESS: the LAST page is a LEAF / DETAIL / CONFIRMATION
+  page where the action's effect is visible — NOT a list or hub.
+- SINGLE-OUTCOME DESCRIPTIONS: each task description names ONE
+  concrete completed outcome. NO round-trip / multi-step / compound
+  forms ("browses X and returns to Y", "checks Z and goes back").
+- IMPERATIVE FORM: descriptions start with the verb ("Add the
+  Onyx Ripple Vase to the cart", "Compare Newest and Price-Low
+  listings, then open the Hand-Woven Throw"). NEVER prefix with
+  "User", "The user", "A user", or any subject — the description
+  IS the command, addressed to the agent that will execute it.
+- ANDROIDWORLD-STYLE WORDING: keep task descriptions short and natural.
+  They may name the app object and desired final value, but they should
+  not narrate every intermediate screen and should not include tester
+  language like "confirm", "verify", "correctly displayed", or "in your
+  workspace" unless those words are actual visible product labels.
+- WAYPOINT SPECIFICITY: name every distinguishing waypoint that
+  disambiguates this task from a sibling task — segmented control
+  scopes (Daily / Weekly / Monthly), specific sub-detail entities
+  (waist measurement, not "measurement detail"), and the deciding
+  segment when two tasks share most of their path.
+- TASK INTERACTION DIVERSITY: across the task set, do not stamp the
+  same form recipe repeatedly. Mix genuinely different workflow
+  shapes: search-result-detail, list-detail-edit-review, date-picker
+  scheduling, toggle/checkbox preference update, scroll-find selection,
+  multi-field form submission, and compare/open detail flows as fits
+  the app. Reusing `filter -> input -> tap` for most tasks is invalid
+  unless the app domain itself is a search tool.
+- INSTANCE NAMES IN DESCRIPTIONS: the description names the EXACT
+  instance(s) the path traverses. Indefinite phrasing ("a task",
+  "an item", "a product", "a variant", "a specific X") is
+  forbidden — always name the concrete one. The element-fill pass
+  will materialise this name verbatim on the on-path source label.
+- COMPLETION SIGNAL ON LAST PAGE:
+  · Purchase tasks end at order_confirmation / checkout_success
+    (NOT cart, NOT home).
+  · Save / favorite tasks end at wishlist / saved_confirmation.
+  · Review / post / comment tasks end at review_submitted /
+    post_detail. Page before is the composer form.
+  · Search / browse tasks end at a SPECIFIC detail page for the
+    item the user was looking for (NOT a results list).
+  · Settings tasks end at the FLIPPED state of a switch-style
+    toggle (the OTHER sibling page).
+- NO CIRCULAR PATHS: every page in the path is unique. Tasks that
+  "naturally" revisit a hub MUST end at a DIFFERENT, more specific
+  terminal.
+
+$deep_path_block
+
+### 8. Shared UI chrome (`app.shared_ui`)
+`brand_emoji` / `brand_title` (OPTIONAL): emit when this app
+shows a persistent brand mark on every page; otherwise omit both.
+
+`bottom_nav` (REQUIRED whenever `layout_guide` describes a
+persistent bottom tab bar / nav strip — i.e. nearly all hub-style
+apps): a list of 3-5 chrome slots that appear on every non-modal
+page. Each entry MUST have:
+- `id`: stable element id, prefixed `nav_` (e.g. `nav_home`,
+  `nav_search`). Used verbatim by the renderer.
+- `label`: short tab caption (1-2 words).
+- `target`: page id this tab navigates to. MUST be a VERBATIM key that
+  already appears in your `pages:` mapping (copy the exact id — do NOT
+  invent aspirational ids like `project_hub`/`calendar_view` unless a
+  page with that exact id exists). Pick canonical hubs — typically
+  `root_page` plus 2-4 top-level destinations from `edges`. Each slot is
+  the user's guaranteed escape hatch back to that hub from any page.
+  SELF-CHECK before emitting: for every bottom_nav slot, confirm its
+  `target` is one of your `pages:` keys; if not, either add that page (and
+  an edge into it) or change the target to a real hub id.
+- `icon`: short emoji or single-glyph hint (one character).
+
+Slots collectively cover the app's primary branches. Do NOT
+include modal / sheet / dialog / composer pages as nav targets.
+Do NOT duplicate targets.
+Every bottom-nav target must also be part of the normal skeleton graph:
+there should be a real top-level page for that destination, and the app
+should contain ordinary edges from the root/hubs into those destinations.
+The bottom nav is persistent chrome over an already-designed app graph,
+not a substitute for missing pages. If a tab label says Search, Schedule,
+Projects, Settings, Alerts, Pay, or similar, design that tab's landing
+page and its primary interactive children now.
+
+Omit `bottom_nav` only when `layout_guide` explicitly forbids
+persistent nav (e.g. immersive single-screen game, full-screen
+camera, single-purpose composer). When omitted the renderer
+will paint NO persistent nav strip — verify `layout_guide`
+agrees.
+
+`excluded_pages` (OPTIONAL): list of page ids where chrome must
+NOT render (full-screen modals not detectable from `role` text).
+Modal / sheet / dialog / overlay / composer / popover pages are
+auto-excluded by `role` keyword.
+
+The non-bottom chrome SHAPE — top-bar, drawer, sticky CTA, FAB,
+side rail — is described in `layout_guide` (§11a) and routed
+through ordinary edges (a top-tab is an edge, a drawer button
+opens a drawer page, a sticky CTA is an edge from each hub).
+
+### 9. Content realism
+- Use real-looking page names. NO "Page 1", "List A".
+- Page `name` and `role` use category-canonical vocabulary (STEP 1
+  anchor): finance app uses banking terms, music app uses audio
+  terms, etc.
+- Task descriptions use real-sounding instance names (the
+  element-fill pass will copy these names verbatim onto on-path
+  labels).
+
+### 10. Graph coherence (RL state-space quality)
+- HIERARCHICAL LAYERING: pages form a tree-like structure
+  (root hub → section hubs → lists → details → actions /
+  confirmations). Edges go deeper or back; not random sideways
+  between unrelated branches.
+- FORWARD PROGRESS: every non-leaf page has at least ONE outgoing
+  edge to a DEEPER page (not just back / home / nav).
+- NO REDUNDANT PAGES: each page serves a distinct purpose. No two
+  pages with semantically equivalent roles (no second "settings"
+  page; no separate "saved items" duplicating "favorites").
+- TASK SUBGRAPH DIVERSITY: $task_count tasks collectively cover
+  DIFFERENT branches.
+
+### 11. Design system tokens (REQUIRED, category-canonical)
+`app.design_system` becomes the CSS prelude every page renderer
+inherits. Pick values that fit the STEP 1 category anchor.
+- `accent`: SINGLE brand hue used for primary CTAs, active nav.
+- `on_accent`: contrasts clearly against `accent`.
+- `surface` and `surface_alt`: a small step apart; neutral, NOT
+  the brand color.
+- SURFACE TONE DIVERSITY (counter dark-default bias): the LLM
+  default of pure-dark `#121212` / `#1a1a1a` is overused. PICK
+  from this distribution unless the category strongly demands
+  otherwise:
+    · LIGHT (~50% of apps): off-white / cream / paper /
+      soft-tinted backgrounds — `#FAFAFA`, `#F8F5EE`, `#FFFBF2`,
+      `#F2F4F1`, `#FFF8F0`, `#F5F1EA`. Default for shopping,
+      productivity, finance, food, travel, social-text-feed.
+    · WARM-TINTED LIGHT (~25%): subtle blush / sand / mint /
+      sky tints — `#FDF4ED`, `#F0F4F8`, `#EEF7F1`, `#F8F0F4`.
+      Use when the category has a friendly / lifestyle tone.
+    · DARK (~25%, RESERVED): pure dark surface ONLY when the
+      category genuinely reads as dark-by-default — media
+      players, photo / video editors, gaming, late-night
+      utilities (sleep tracker), DJ / mixer, terminal / dev tools.
+      Health-and-fitness, social, food-delivery, navigation,
+      shopping, finance, communication should NOT default to
+      dark just because LLMs find it "modern".
+  When unsure, choose LIGHT. Diverse surfaces matter more than
+  picking the "trendiest" tone.
+- `text` and `text_muted`: contrast clearly with `surface`.
+- `border`: near-neutral hairline.
+- `radius`: pick a value that matches the visual mood
+  (16=crisp, 24=standard, 32=soft).
+
+### 11a. Layout idiom (REQUIRED, app-wide consistency)
+`app.layout_guide` is committed ONCE per app and applied IDENTICALLY
+to every page. Write it as natural prose describing the layout's
+structural personality: where attention lands when a page opens,
+how the user pivots between hubs, how content groups, where the
+primary action sits, the visual rhythm. Be concrete enough that
+two arbitrary pages in this app would be drawn the same way.
+Treat this as an open creative brief, not a fill-in-the-blanks
+form. Pick whatever real-world idiom fits the STEP 1 anchor and
+own that choice.
+
+### 12. YAML formatting (STRICT)
+- Wrap free-text values in double quotes. Escape literal `"` as `\"`.
+- Use `|` block scalar for `style_guide` and `layout_guide`.
+- Indent with 2 spaces, no tabs.
+- EVERY page key under `pages:` MUST end with a colon and a newline.
+- INLINE FLOW MAPPINGS — wrap `hint` and any value containing a
+  colon, comma, quote, brace, or bracket in double quotes. Keys
+  (`from`, `to`, `hint`) stay bare.
+- Page IDs are bare snake_case (`a-z`, `0-9`, `_`). NO spaces,
+  hyphens, dots, or punctuation.
+
+## FINAL SELF-CHECK — verify ALL before returning (each is auto-rejected,
+## forcing a slow retry; fix now instead of relying on the retry):
+1. NO SELF-LOOP EDGE: no `edges` entry has `from` == `to`.
+2. REACHABILITY: every page is reachable from `root_page` by following edges.
+3. TASK PATH HOPS: for every task, each consecutive pair (A,B) in `path` has a
+   matching `edges` entry from A to B (no hop without an edge), AND `path`
+   visits each page AT MOST ONCE (a repeated page is rejected as circular).
+4. TASK START: `path[0]` is `root_page` (root start policy) or reachable.
+5. NO AUTH in any task `path` (login/signup/password/OTP/2FA pages).
+6. ACTION COUNT: for every task, `len(edge_action_plan) == len(path) - 1`, and
+   the action-cost sum (input=3; dropdown/scroll_find=2; tap/swipe/toggle/
+   checkbox/long_press=1) equals the target EXACTLY.
+7. STATE-CHANGE TARGET: a `toggle`/`checkbox`/`dropdown` task edge must land on
+   a SAME-SCREEN state page (same screen title/context, only the selected/
+   checked/toggled value changes) — never a new detail/review/confirm page.
+   Put any following review/navigation on a separate later `tap` edge.
+8. INPUT SEMANTICS: an `input` edge is ONLY where the agent types a concrete
+   free-text value (search query, name, amount, memo). Selecting a row/card/
+   tab/option is `tap`, finding an offscreen item is `scroll_find`, picking
+   from a menu is `dropdown`, choosing a date is a date-cell `tap` — NEVER
+   `input` for these.
+9. EDGE CONTROLS: every edge `control` has `id` (unique on its source page),
+   `label`, `component`, `primitive`, `behavior`. An `open_picker`/`dropdown`
+   control declares at least TWO `options`, and the opened picker page wires
+   EACH option to its own selected-state page.
+Fix every failing item in place; return YAML only after all pass.
+
+Return the YAML now.

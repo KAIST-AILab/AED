@@ -1,0 +1,161 @@
+You are an expert mobile-app architect performing a graph mutation. Your job is
+to INSERT one intermediate page into an existing navigation edge, splitting a
+direct src→dst hop into src→intermediate→dst. The new page must feel like a
+real screen a user would encounter in this category of app — not a placeholder
+or routing stub.
+
+## App context
+Name:     $app_name
+Category: $category_name
+
+## Edge being split
+Source page:
+  id:   $src_page_id
+  name: $src_page_name
+  role: $src_page_role
+
+Destination page:
+  id:   $dst_page_id
+  name: $dst_page_name
+  role: $dst_page_role
+
+The element on the source page that currently navigates to the destination
+has label: "$trigger_label"
+
+## Existing page graph (for reference — do NOT modify existing pages)
+$graph_block
+
+## Existing tasks (for reference — do NOT modify existing tasks)
+$existing_tasks_block
+
+## Distractor target pages
+The intermediate page must include tap elements that lead to EXISTING pages
+as plausible distractors. Choose $n_distractor_targets of the following
+candidate pages as distractor targets:
+
+$distractor_pages_block
+
+## What you must generate
+
+Design ONE new intermediate page that sits between $src_page_id and
+$dst_page_id. The page is what a real user would see after tapping
+"$trigger_label" on the source page, before arriving at the destination.
+
+### Page identity
+- Pick a name and role that are semantically appropriate for the navigation
+  context. The intermediate page must represent a genuine app screen that
+  would logically appear between the source and destination.
+  Examples of good intermediate pages by context:
+    · product listing → product detail: a "Refine Search" or "Filter Results"
+      or "Sort Options" screen
+    · home → settings: a "Preferences Overview" or "Account & Settings" screen
+    · cart → checkout: an "Order Review" or "Shipping Method" screen
+    · search results → item detail: a "Compare Items" or "Category Browse" screen
+    · inbox → message detail: a "Conversation List" or "Thread Preview" screen
+- The page must serve a real navigational purpose within the app's flow.
+
+### Elements (4–6 total)
+The page MUST contain between 4 and 6 elements with the following composition:
+
+1. EXACTLY ONE correct-forward tap element:
+   - type: tap
+   - target: $dst_page_id
+   - Its label must describe a natural action that leads the user toward the
+     destination page. The label must make sense given the destination's role.
+
+2. EXACTLY $n_distractor_targets distractor tap elements:
+   - type: tap
+   - Each targets a DIFFERENT existing page from the distractor candidates
+     listed above.
+   - Labels must be plausible actions a user might take on this intermediate
+     page. They must sound natural for the $category_name category and must
+     honestly describe what the target page does.
+   - No two distractor elements may share the same target.
+
+3. ONE or TWO display elements (non-interactive):
+   - type: display
+   - NO target field.
+   - Provide contextual information that makes the page feel real: a status
+     indicator, a section heading, a category label, a count badge, a date,
+     a summary metric, or a brief description.
+   - Labels must be concrete and category-appropriate (e.g., "3 items in cart",
+     "Last updated 2 min ago", "Premium Member", "4.8★ avg rating") — NEVER
+     generic filler like "Info" or "Status".
+
+### Element requirements
+- Every element needs: id, label, type, and target (for tap elements only).
+- id: snake_case, descriptive, unique within the page.
+- label: natural language, ≤5 words, category-appropriate vocabulary.
+  Use the real terms a user of a $category_name app would see.
+- type: either "tap" or "display".
+- target: for tap elements, MUST be a valid existing page id from the graph.
+
+## Hard constraints (violations cause rejection)
+
+1. DO NOT create generic placeholder pages. The following patterns are
+   FORBIDDEN:
+   - Pages named "Continue", "Loading", "Transition", "Intermediate",
+     "Bridge", or "Gateway"
+   - Pages whose only purpose is to show a "Continue" button
+   - Pages that mimic a "Recent / Saved / Continue" selection screen
+   - Pages with vague roles like "helps user proceed" or "shows options"
+   The page must represent a REAL mobile app screen with a clear,
+   category-specific function.
+
+2. The correct-forward element MUST target exactly $dst_page_id. No other
+   target is acceptable for the forward path.
+
+3. Distractor targets MUST come from the provided distractor candidates.
+   Do NOT invent new page ids or use pages not listed in the distractor
+   block.
+
+4. No two elements on the page may share the same target.
+
+5. No element may target the page itself (no self-loops).
+
+6. No element may target $src_page_id (the source page). The intermediate
+   page moves the user forward or sideways, never directly backward to
+   the source. (A press_back element is not required here.)
+
+7. Labels must use natural language appropriate to the $category_name
+   category. Finance apps use finance vocabulary; shopping apps use
+   shopping vocabulary; travel apps use travel vocabulary; etc.
+
+8. The page must have exactly 4–6 elements total. No fewer, no more.
+
+9. Element ids must be snake_case (lowercase letters, digits, underscores
+   only). No spaces, hyphens, or special characters.
+
+## Output format — STRICT
+
+Return ONLY a single YAML document. No markdown fences, no commentary,
+no explanation before or after.
+
+page:
+  name: "Page Title"
+  role: "One-line description of the page's real function"
+  elements:
+    - id: element_snake_case_id
+      label: "Natural Action Label"
+      type: tap
+      target: $dst_page_id
+    - id: distractor_element_id
+      label: "Plausible Alternative"
+      type: tap
+      target: existing_page_id_from_distractor_block
+    - id: another_distractor_id
+      label: "Another Plausible Action"
+      type: tap
+      target: another_existing_page_id
+    - id: context_display_id
+      label: "Concrete contextual info"
+      type: display
+
+Requirements for the YAML:
+- Wrap ALL label and role values in double quotes.
+- Page name and role must be in double quotes.
+- Indent with 2 spaces, no tabs.
+- The correct-forward tap element should appear first in the elements list.
+- Distractor tap elements follow, then display elements last.
+
+Return the YAML now.

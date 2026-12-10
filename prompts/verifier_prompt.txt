@@ -1,0 +1,243 @@
+You are a strict reviewer auditing a mobile-app page graph. Verify that the
+graph is well-structured and semantically correct.
+
+## App info
+Name:        $app_name
+Category:    $category_name
+Description: $app_description
+Avg elements/page: $avg_elements_per_page
+
+## Page graph
+$graph_block
+
+## Tasks
+$tasks_block
+
+## Rules to enforce
+
+### Rule 0 — STATIC GRAPH CONSTRAINTS (read FIRST, trumps ALL other rules)
+
+This is a STATIC page graph with NO back stack and NO runtime context.
+Every page has ONE fixed back target. This is an architectural constraint,
+not a bug. You MUST accept it unconditionally.
+
+NEVER FLAG any of the following — they are ALL CORRECT by design:
+
+✗ A shared page reachable from multiple parents, with back going to ONE
+  fixed parent. Examples:
+  - product_detail reachable from home, search, deals, category_listing
+    — back always goes to category_listing → CORRECT
+  - help_center reachable from account, order_detail, product_specs
+    — back always goes to account → CORRECT
+  - filter_sort reachable from search_results, category_listing
+    — "Apply" always returns to search_results → CORRECT
+  - checkout reachable from cart, buy_now
+    — back always goes to cart → CORRECT
+
+✗ A "Back" button whose target is not the page the user came from.
+  There is no back stack — back goes to ONE fixed page. Always correct.
+
+✗ Suggesting to create separate pages per ENTRY CONTEXT (e.g.
+  product_detail_from_search, product_detail_from_home). This is
+  the static-graph "no back stack" violation.
+
+  THIS IS DIFFERENT from per-ENTITY pages, which ARE REQUIRED.
+  Per-entity pages name the specific row's content (e.g.
+  bill_verizon_detail, bill_comcast_detail, txn_grocery_detail) —
+  the planner MUST emit one such page per specific list row, NOT
+  collapse them into a shared `<x>_detail` template. NEVER flag
+  per-entity pages as "duplication" or "page-budget violation".
+
+✗ Suggesting that multiple per-entity detail pages should be merged
+  into a single shared `<x>_detail`. Per-entity pages are correct
+  and required (Rule 1 of the planner).
+
+✗ Form fields (name, email, address, card number, etc.) targeting a
+  review/confirmation/next-step page. In a static graph, form submission
+  navigates to the next page — fields cannot self-loop.
+
+✗ Actions like "Reorder" → Cart, "Share" → Home, "View items" → Cart.
+  These are reasonable simplified flows in a static graph where context
+  cannot be preserved.
+
+✗ Action buttons that navigate to the relevant hub page. In a static
+  graph, actions cannot mutate state — they can only navigate. So:
+  - "Add to wishlist" → wishlist page → CORRECT (shows wishlist after add)
+  - "Add to cart" / "Move to cart" → cart page → CORRECT
+  - "Save for later" → wishlist/saved page → CORRECT
+  - "Follow" / "Like" → profile or feed page → CORRECT
+  - "Subscribe" → subscriptions page → CORRECT
+  These are the best possible representation of actions in a static graph.
+  NEVER flag these as "overpromising" or "not performing the action."
+
+✗ Task paths that are structurally connected. Do NOT re-check task path
+  connectivity — this is already validated by code. Only check if task
+  descriptions match their paths semantically.
+
+ONLY flag navigation issues where the label genuinely misrepresents the
+destination (e.g. "Settings" going to Home page, "Search" going to
+Profile). Context-dependent back targets are NEVER an issue.
+
+### 1. Label honesty
+Every element's label must match what its target page does.
+- "X settings/preferences/options" → must go to an X settings page, NOT the X hub.
+- "Sort/Filter/Refine" → dedicated page, not the same list.
+- "Add/New/Create X" → creation form, not an X list.
+- Navigation tabs (Home, Library, etc.) going to hub pages are OK.
+- Back/cancel going to any reasonable parent is OK (see Rule 0).
+
+### 2. Task quality
+- No task should route through auth pages (login, signup, password, etc.).
+  Tasks must exercise core app features only.
+- Do NOT re-check task path connectivity (already validated by code).
+  Only check: does the task description make sense for the pages in its path?
+- A task is valid if its goal is ACHIEVABLE via the path, even if the path
+  doesn't spell out every micro-interaction. Do NOT require explicit
+  "Place order" or "Add to cart" action buttons — assume standard page
+  functionality exists. Only flag if the task goal is structurally UNREACHABLE.
+- Task descriptions should describe the user goal, not "From home, do X".
+- ENTITY CONSISTENCY (CRITICAL): if a task description mentions a specific
+  entity (company name, ticker, product, person), the path MUST go through
+  pages about that SAME entity. Flag as hard-fail if:
+  * Task says "Microsoft" but path goes through Apple/AAPL pages
+  * Task says "Transfer to John" but path visits Bob's detail page
+  * Task says "Buy NVDA" but terminal page shows "Confirm AAPL"
+  The task description must EXACTLY match the entities in its path.
+
+### 3. Page density
+Hub/list/feed pages should have at least 4-5 elements (not sparse pages
+with 1-2 items that look empty when rendered).
+Every non-launcher target-app page must have at least one actionable
+element. Detail/result/review pages are allowed to be visually quieter,
+but they still need a real next action such as back, share, save, CTA,
+related row, call, submit, or open profile. Flag zero-action target-app
+pages as critical because the RL episode can get stuck.
+
+### 4. Realistic navigation flow
+Page transitions must feel like a real app. Check:
+- A product list page should lead to product details, not to unrelated pages.
+- Settings pages should group related sub-settings, not random features.
+- The overall information architecture should make sense for this category.
+- Hub/list/tab screens should not show half-wired affordance families:
+  if the screen presents peer action cards, nav tabs, chips, menu rows,
+  or record/list rows, those visible peers should have plausible
+  destinations. Pure headings, metrics, captions, and read-only values
+  are fine as display-only content; button/card/list-row shaped controls
+  with no destination are not realistic mobile navigation.
+Flag any transition that would confuse a real user — BUT remember Rule 0:
+shared pages with fixed back targets are ALWAYS correct.
+
+### 5. Input elements
+`type: input` falls into TWO disjoint shapes — flag the WRONG combo,
+not "missing keys" universally.
+
+(a) SEARCH inputs (label/role: search bar, query box). REQUIRE all of:
+    - `target` (results page)
+    - `fallback_target` (different from target AND from current page)
+    - `match` (≥4-char realistic word)
+    Flag only if any of these is missing OR if fallback_target == target.
+
+(b) CONTENT-ENTRY / NAMING / MONEY inputs (review, comment, post,
+    coupon code, project name, contact name, transfer amount, tip,
+    quantity, weight, duration, etc.). REQUIRE:
+    - non-empty `target` (the next page in the task path — same
+      destination as the submit-labeled tap on the same page).
+    - non-empty `match` — the EXACT verbatim value the user types
+      (entity name, coupon code, review body, money amount).
+      The `match` value MUST be character-identical to the
+      single-quoted instance in the task description and to the
+      entity displayed on every downstream page on the path.
+    These inputs MUST NOT carry `fallback_target`. That key is
+    RESERVED for search inputs; the loader strips it.
+    Flag if `target` is empty/missing, OR if `match` is missing,
+    OR if `fallback_target` is present on a non-search input.
+
+NEVER demand `fallback_target` on a content-entry / naming / money
+input. ALWAYS demand `match` (the typed value) — for search inputs
+it doubles as the routing keyword; for content/naming/money inputs
+it is the entity / amount the user types. Decide which case applies
+from the page role and the task path, not from a blanket rule.
+
+### 6. State continuity after input/filter/dropdown
+For search/filter/dropdown paths, the destination page must visibly
+preserve the selected query/filter/dropdown value and show content that
+reflects it. Flag as critical if a filter result page does not show the
+selected filter/query or looks generic.
+
+For chat/message/comment inputs, the destination page after submit/enter
+must show the exact typed match value as the sent message/comment/post,
+and any later task action named in the path (profile, video call, share,
+submit, etc.) must remain reachable after that sent state. Flag as
+critical if the sent value disappears before the next required action.
+
+## Output — STRICT JSON only
+
+Return ONLY a JSON object. No fences, no prose.
+
+Every issue MUST include a `severity` field. Use these definitions:
+
+- **"critical"** — The graph is structurally broken or will produce
+  WRONG training signal. Environments with any critical issue MUST be
+  rejected. Examples:
+  * Entity mismatch: task says "Buy NVDA" but path goes through AAPL pages
+  * Label-target mismatch: "Settings" button goes to Home page
+  * Dangling reference: element targets a page that doesn't exist
+  * Unreachable pages from root
+  * Empty page with no elements
+  * Task description contradicts what the path actually does
+
+- **"minor"** — Cosmetic or stylistic issue that does NOT affect
+  training signal correctness. These are logged but do not reject.
+  Examples:
+  * Slightly awkward label wording
+  * Naming convention not followed
+  * Page could have more elements (sparse but functional)
+  * Minor typo in label text
+  * Duplicate element that doesn't break navigation
+
+```
+{
+  "verdict": "pass" | "fail",
+  "mismatches": [
+    {
+      "page_id": "<page id>",
+      "element_id": "<element id>",
+      "label": "<label>",
+      "target_page": "<target>",
+      "issue": "<what's wrong>",
+      "severity": "critical" | "minor",
+      "suggested_fix": "<specific fix>"
+    }
+  ],
+  "task_issues": [
+    {
+      "task_id": "<task id>",
+      "issue": "<what's wrong>",
+      "severity": "critical" | "minor"
+    }
+  ],
+  "page_issues": [
+    {
+      "page_id": "<page id>",
+      "issue": "<e.g. too sparse, only N elements>",
+      "severity": "critical" | "minor"
+    }
+  ]
+}
+```
+
+PRE-CHECK before outputting: Review every mismatch you are about to write.
+If it is about a shared page returning to one fixed parent, or a back
+button not matching the user's entry context — DELETE it. Re-read Rule 0.
+
+- verdict = "pass" only if there are NO critical issues across all lists.
+- Only flag CLEAR, OBJECTIVE problems — not stylistic preferences.
+- Do NOT flag labels that are "slightly unclear" or "could be better".
+  A label is wrong ONLY if it actively misleads the user about the
+  destination (e.g. "Settings" going to Home). Imperfect wording is OK.
+- Do NOT flag pages that show content AND have input branching to a
+  success/empty page. A search page showing sample results before
+  the user types is normal design.
+- Use exact ids from the graph above — do not invent.
+
+Return the JSON now.

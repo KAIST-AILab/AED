@@ -1,0 +1,95 @@
+{
+  "files": {
+    "added_tokens.json": {
+      "git_sha1": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    "appgen_system_prompt.txt": {
+      "git_sha1": "d815f160627fefa58ad9892e8243d5150f4ddb0b",
+      "size": 2431
+    },
+    "args.json": {
+      "git_sha1": "59c5d619808abfe09350b8ac2845c3d2f76d6436",
+      "size": 22589
+    },
+    "chat_template.jinja": {
+      "git_sha1": "124386803f142761528f710e77ae483f5f8c4fc4",
+      "size": 5292
+    },
+    "config.json": {
+      "git_sha1": "0840b70cd1d2aecae4d0bb862e31185ea8871c97",
+      "size": 1649
+    },
+    "generation_config.json": {
+      "git_sha1": "9a7dcbe7624a85aa6b33b11acced8e86653e93cf",
+      "size": 213
+    },
+    "merges.txt": {
+      "git_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    "model-00001-of-00004.safetensors": {
+      "sha256": "84065570ff07daaa8df1e29911f3819adfe853bd1b561184917ddc3dd858589b",
+      "size": 4998056552
+    },
+    "model-00002-of-00004.safetensors": {
+      "sha256": "7c524bed07a3b474060a665d0c2ba26e1a9c07a80daa994a9492dbeaea21a29e",
+      "size": 4915962464
+    },
+    "model-00003-of-00004.safetensors": {
+      "sha256": "218fb5fc9dc5af0871b3fe68ad7b4c6e949ceea296b0868f7eac87fc530d5ffb",
+      "size": 4915962496
+    },
+    "model-00004-of-00004.safetensors": {
+      "sha256": "1b02be53ff5743e688df02b647bc12a3f062e43b7228c8bef0da80f8dd7a5515",
+      "size": 2704357976
+    },
+    "model.safetensors.index.json": {
+      "git_sha1": "6d4d74c934b05b8addb0744305eef3674650cd8b",
+      "size": 67795
+    },
+    "preprocessor_config.json": {
+      "git_sha1": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+      "size": 390
+    },
+    "publication_identity.json": {
+      "git_sha1": "c7acf41ef4ba53e4051c67ceb0afa80e8feabf91",
+      "size": 677
+    },
+    "run_manifest.json": {
+      "git_sha1": "b0bd098f30f3e41d349307c7e9a840a9c84dd0e6",
+      "size": 14606
+    },
+    "special_tokens_map.json": {
+      "git_sha1": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    "tokenizer.json": {
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "size": 11422654
+    },
+    "tokenizer_config.json": {
+      "git_sha1": "fec7f182135c384a08ea2fc9635566ca79c45afc",
+      "size": 5445
+    },
+    "trainer_state.json": {
+      "git_sha1": "f3ce5189695b7d306678da3e82e5f10871bd7e44",
+      "size": 5890
+    },
+    "training_verification.json": {
+      "git_sha1": "ccc33f82dc5fd1199df295a38d9afc77ee2e597a",
+      "size": 2225
+    },
+    "video_preprocessor_config.json": {
+      "git_sha1": "e32b1d90356f74457edbfca27aa1e121dab7cdc7",
+      "size": 817
+    },
+    "vocab.json": {
+      "git_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    }
+  },
+  "repo": "namhokaist/appgen-qwen3-vl-8b-sft-ngc-amex-avariant-E-ngc-lr2p5e7-1ep",
+  "revision": "6cdf0aa413850771f9a6f4c4da38f53d9d060f1c",
+  "type": "model"
+}
