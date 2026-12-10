@@ -1,21 +1,26 @@
 # AED: Adaptive Environment Design
 
-Training and evaluation code for **Adaptive Environment Design for Generalizable
-Mobile GUI Agents**, AAAI 2027. This repository includes AppGen environment
-generation, SFT data preparation and training, adaptive UED-GRPO, checkpoint
-export, and Dockerized benchmark evaluation.
+This is the repository for **Adaptive Environment Design for Generalizable Mobile GUI Agents** (AAAI 2027). AED trains a vision-language agent to operate mobile apps from screenshots. AppGen creates interactive apps with navigation graphs and tasks whose success the simulator can verify. AED uses those outcomes to choose which apps the agent practices next.
 
-**Evaluation is complete:** all nine benchmark suites have three valid runs.
-AndroidWorld scores **49.71 ± 0.90%** and app generalization scores
-**48.67 ± 4.16%** (mean ± sample standard deviation). See the
-[full results](repro/results/2026-12-10/summary.csv) and
-[evaluation instructions](repro/README.md).
+## How the pieces fit together
 
-**Training is a reconstructed recipe.** Its code, pinned inputs, and generation
-image are available. Full SFT/GRPO image validation and distributed training
-smokes remain pending; the exact training lineage of the released checkpoint
-is not fully established. See [validation status](docs/release_status.md) and
-[provenance](docs/reproducibility.md) for the evidence and remaining gaps.
+1. **Generate or load apps.** AppGen plans screens and transitions from an app category, renders the screens with Chromium, and verifies the resulting environment. The published pools let researchers start with existing graphs, screenshots, and tasks. [Environment and data guide](docs/data.md)
+2. **Teach the action format.** Supervised fine-tuning (SFT) starts from Qwen3-VL-8B-Instruct. The published navigation, grounding, and completion examples pair a screenshot and instruction with a target `mobile_use` action. [SFT recipe](docs/training.md#supervised-fine-tuning)
+3. **Train with an adaptive curriculum.** The agent tries each task several times. The simulator checks completion, and the curriculum uses the mix of successes and failures to prioritize apps for replay. First visits score new environments. Replayed tasks supply policy updates through group relative policy optimization (GRPO). The training guide also covers reward and replay ablations, resuming a run, and exporting its checkpoint. [Adaptive training recipe](docs/training.md#adaptive-ued-grpo)
+4. **Measure generalization.** Researchers can evaluate a local export on 107 tasks across 30 held-out AppGen apps. The separate Docker benchmark workflow evaluates the released checkpoint on seven static GUI suites, 116 AndroidWorld tasks, and 50 tasks across ten unseen Android apps. [AppGen evaluation](docs/training.md#evaluate) · [Released checkpoint evaluation](repro/README.md)
+
+**Release results.** All nine benchmark suites have three valid runs. AndroidWorld scores **49.71 ± 0.90%** and unseen-app generalization scores **48.67 ± 4.16%** (mean ± sample standard deviation). The bundled records support offline verification. [Full benchmark results](repro/results/2026-12-10/summary.csv)
+
+**Training status.** The reconstructed recipe includes pinned inputs and a validated generation image. Full SFT and GRPO image validation, distributed training smoke tests, and confirmation of the released checkpoint’s exact training lineage remain open. [Validation status](docs/release_status.md) · [Provenance](docs/reproducibility.md)
+
+## Repository map
+
+| Area | What lives here |
+| --- | --- |
+| Environment generation and interaction | [main.py](main.py) runs the generator with the [catalog and configuration](config/) and [prompts](prompts/). The [simulator source](src/) implements rendering, state transitions, action parsing, and task verification. |
+| Data and training | [training/](training/) contains input locks, download and validation commands, and the SFT and GRPO entry points. The [verl integration](verl_integration/) connects the curriculum teacher to distributed rollouts and policy updates. |
+| Export and evaluation | The [checkpoint exporter](scripts/export_verl_fsdp_to_hf.py) merges actor shards and validates the model, tokenizer, processor, and prompt. [eval/](eval/) contains synthetic held-out and static benchmark evaluators. |
+| Android benchmarks and results | [benchmark/](benchmark/) and [data/](data/) supply Android tasks and app metadata. [repro/](repro/) contains the Docker launchers, frozen evaluator, and verification tools. [repro/results/](repro/results/) stores run records and summaries. |
 
 ## Models and training data
 
@@ -66,16 +71,7 @@ Start with [training](docs/training.md) and [data acquisition](docs/data.md).
 [Dockerfile.training](Dockerfile.training) provides separate `generation`, `sft`,
 and `grpo` targets. Their dependency locks are independent of evaluation.
 
-| Stage | Entry point |
-| --- | --- |
-| Generate AppGen environments | `main.py`, `src/`, `config/`, `prompts/` |
-| Fetch and verify models / SFT data | `python -m training.inputs` |
-| Fetch and audit environment pools | `python -m training.pools` |
-| Materialize the NGC SFT split | `python -m training.prepare_sft` |
-| SFT, including resume | `python -m training.sft` |
-| Adaptive UED-GRPO and documented controls | `python -m training.grpo`, `verl_integration/` |
-| Export a training checkpoint | `scripts/export_verl_fsdp_to_hf.py` |
-| Evaluate a local export on synthetic held-out tasks | `eval/eval_appgen.py` |
+The public training commands run as Python modules. Use `training.inputs` for models and SFT data, `training.pools` for environment pools, and `training.prepare_sft` to materialize the supervised split. Launch training with `python -m training.sft` or `python -m training.grpo`. The training guide gives the container mounts and full commands for each stage.
 
 The reconstructed SFT and GRPO recipes require two and eight assigned GPUs,
 respectively. Use CPU-only `--plan` commands before allocating training hardware.
